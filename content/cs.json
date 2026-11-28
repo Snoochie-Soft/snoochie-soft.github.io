@@ -191,7 +191,7 @@
       "kind": "Falešné chaty pro vtipy a příběhy",
       "line": "Napište falešnou textovou konverzaci pro vtip nebo příběh, upravte její vzhled a uložte ji jako obrázek. Jen pro zábavu.",
       "title": "Fake Chat Maker: falešné textové zprávy pro vtipy",
-      "description": "Vytvořte falešnou textovou konverzaci, upravte její vzhled a uložte ji jako obrázek. Tři styly chatu, vlastní pozadí, bez účtu, funguje offline. Jen pro zábavu.",
+      "description": "Vytvořte falešnou textovou konverzaci, upravte její vzhled a uložte ji jako obrázek. Devět stylů chatu, vlastní pozadí, bez účtu, funguje offline. Jen pro zábavu.",
       "appLanguage": "Angličtina",
       "sticker": "Bez účtu · offline",
       "stamps": ["Bez účtu", "Funguje offline", "Bez limitu zpráv"],
@@ -199,7 +199,7 @@
         "Napište obě strany konverzace. Klepnutím na bublinu ji upravíte, dlouhým stisknutím změníte odesílatele",
         "Změňte čas a značky doručeno nebo přečteno",
         "Přetažením změníte pořadí zpráv, libovolnou změnu vrátíte zpět nebo znovu provedete",
-        "Tři styly chatu a vlastní pozadí: barva, přechod nebo fotka",
+        "Devět stylů chatu a vlastní pozadí: barva, přechod nebo fotka",
         "Uložte chat jako obrázek a sdílejte ho, nebo ho zálohujte do souboru"
       ],
       "sideB": [

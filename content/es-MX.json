@@ -191,7 +191,7 @@
       "kind": "Chats falsos para bromas e historias",
       "line": "Escribe una conversación de texto falsa para una broma o una historia, dale estilo y guárdala como imagen. Hecha solo para divertirse.",
       "title": "Fake Chat Maker: mensajes de texto falsos para bromas",
-      "description": "Crea una conversación de texto falsa, dale estilo y guárdala como imagen. Tres estilos de chat, tu propio fondo, sin cuenta, sin internet. Solo por diversión.",
+      "description": "Crea una conversación de texto falsa, dale estilo y guárdala como imagen. Nueve estilos de chat, tu propio fondo, sin cuenta, sin internet. Solo por diversión.",
       "appLanguage": "Inglés",
       "sticker": "Sin cuenta · sin internet",
       "stamps": ["Sin cuenta", "Funciona sin internet", "Sin límite de mensajes"],
@@ -199,7 +199,7 @@
         "Escribe ambos lados de un chat. Toca una burbuja para editarla, mantenla presionada para cambiar el remitente",
         "Cambia la hora y las palomitas de entregado o leído",
         "Arrastra para reordenar los mensajes, deshaz y rehaz cualquier cambio",
-        "Tres estilos de chat y tu propio fondo: color, degradado o una foto",
+        "Nueve estilos de chat y tu propio fondo: color, degradado o una foto",
         "Guarda el chat como imagen y compártelo, o respáldalo en un archivo"
       ],
       "sideB": [

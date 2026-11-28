@@ -191,7 +191,7 @@
       "kind": "Chat palsu untuk lelucon dan cerita",
       "line": "Tulis percakapan teks palsu untuk lelucon atau cerita, atur gayanya, lalu simpan sebagai gambar. Dibuat hanya untuk bersenang-senang.",
       "title": "Fake Chat Maker: pesan teks palsu untuk lelucon",
-      "description": "Buat percakapan teks palsu, atur gayanya, dan simpan sebagai gambar. Tiga gaya chat, latar sendiri, tanpa akun, offline. Hanya untuk bersenang-senang.",
+      "description": "Buat percakapan teks palsu, atur gayanya, dan simpan sebagai gambar. Sembilan gaya chat, latar sendiri, tanpa akun, offline. Hanya untuk bersenang-senang.",
       "appLanguage": "Inggris",
       "sticker": "Tanpa akun · bisa offline",
       "stamps": ["Tanpa akun", "Bisa offline", "Tanpa batas pesan"],
@@ -199,7 +199,7 @@
         "Tulis kedua sisi chat. Ketuk balon untuk mengeditnya, tekan lama untuk berganti pengirim",
         "Ubah waktu serta tanda terkirim atau terbaca",
         "Seret untuk mengurutkan ulang pesan, batalkan dan ulangi perubahan apa pun",
-        "Tiga gaya chat dan latar belakang sendiri: warna, gradasi, atau foto",
+        "Sembilan gaya chat dan latar belakang sendiri: warna, gradasi, atau foto",
         "Simpan chat sebagai gambar lalu bagikan, atau cadangkan ke sebuah file"
       ],
       "sideB": [

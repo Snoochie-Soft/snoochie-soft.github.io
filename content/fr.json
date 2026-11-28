@@ -191,7 +191,7 @@
       "kind": "Fausses discussions : blagues, histoires",
       "line": "Écrivez une fausse conversation par messages pour une blague ou une histoire, mettez-la en forme et enregistrez-la comme image. Uniquement pour s’amuser.",
       "title": "Fake Chat Maker : faux messages pour blagues",
-      "description": "Créez une fausse conversation, mettez-la en forme et enregistrez-la en image. Trois styles, votre fond, sans compte, hors ligne. Uniquement pour s’amuser.",
+      "description": "Créez une fausse conversation, mettez-la en forme et enregistrez-la en image. Neuf styles, votre fond, sans compte, hors ligne. Uniquement pour s’amuser.",
       "appLanguage": "Anglais",
       "sticker": "Pas de compte · hors ligne",
       "stamps": ["Pas de compte", "Fonctionne hors ligne", "Messages illimités"],
@@ -199,7 +199,7 @@
         "Écrivez les deux côtés d’une conversation. Touchez une bulle pour la modifier, appuyez longuement pour changer d’expéditeur",
         "Changez l’heure et les coches de réception ou de lecture",
         "Glissez pour réordonner les messages, annulez et rétablissez chaque modification",
-        "Trois styles de conversation et votre propre fond : couleur, dégradé ou photo",
+        "Neuf styles de conversation et votre propre fond : couleur, dégradé ou photo",
         "Enregistrez la conversation comme image et partagez-la, ou sauvegardez-la dans un fichier"
       ],
       "sideB": [

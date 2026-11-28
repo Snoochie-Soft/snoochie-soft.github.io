@@ -51,6 +51,7 @@ try {
     const jobs = [["home", `<div class="og"><div class="mark"><img src="/${cat.site.studioMark}" alt="">${esc(t.site.studio)}</div><h1>${esc(t.home.h1)}</h1>
       <div class="row">${cat.apps.map((a) => `<div class="s">${cover(ctx, a, { lazy: false })}</div>`).join("")}</div></div>`]];
     for (const a of cat.apps) {
+      if (a.id === "fakechat") continue; // hand-made: node tools/og-fakechat.mjs
       const at = t.apps[a.id];
       jobs.push([a.id, `<div class="og app"><div class="mark"><img src="/${cat.site.studioMark}" alt="">${esc(t.site.studio)}</div>
         <h1>${esc(at.name)}</h1><p>${esc(at.kind)}</p>

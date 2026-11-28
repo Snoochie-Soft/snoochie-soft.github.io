@@ -191,7 +191,7 @@
       "kind": "Fałszywe czaty do żartów i opowieści",
       "line": "Napisz fałszywą rozmowę tekstową do żartu lub opowieści, nadaj jej styl i zapisz jako obrazek. Tylko dla zabawy.",
       "title": "Fake Chat Maker: fałszywe wiadomości tekstowe do żartów",
-      "description": "Stwórz fałszywą rozmowę tekstową, nadaj jej styl i zapisz jako obrazek. Trzy style czatu, własne tło, bez konta, działa offline. Tylko dla zabawy.",
+      "description": "Stwórz fałszywą rozmowę tekstową, nadaj jej styl i zapisz jako obrazek. Dziewięć stylów czatu, własne tło, bez konta, działa offline. Tylko dla zabawy.",
       "appLanguage": "Angielski",
       "sticker": "Bez konta · działa offline",
       "stamps": ["Bez konta", "Działa offline", "Bez limitu wiadomości"],
@@ -199,7 +199,7 @@
         "Pisz obie strony rozmowy. Stuknij dymek, by go edytować, przytrzymaj, by zmienić nadawcę",
         "Zmieniaj godzinę oraz znaczniki dostarczenia i odczytu",
         "Przeciągaj, by zmienić kolejność wiadomości, cofaj i ponawiaj każdą zmianę",
-        "Trzy style czatu i własne tło: kolor, gradient lub zdjęcie",
+        "Dziewięć stylów czatu i własne tło: kolor, gradient lub zdjęcie",
         "Zapisz rozmowę jako obrazek i udostępnij ją albo zrób kopię zapasową do pliku"
       ],
       "sideB": [

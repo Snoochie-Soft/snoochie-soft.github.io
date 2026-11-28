@@ -191,7 +191,7 @@
       "kind": "Fake-Chats für Witze und Geschichten",
       "line": "Schreib eine gefälschte Textunterhaltung für einen Witz oder eine Geschichte, gestalte sie und speichere sie als Bild. Nur zum Spaß gemacht.",
       "title": "Fake Chat Maker: gefälschte Textnachrichten für Witze",
-      "description": "Erstelle eine gefälschte Textunterhaltung, gestalte sie und speichere sie als Bild. Drei Chat-Stile, eigener Hintergrund, kein Konto, offline. Nur zum Spaß.",
+      "description": "Erstelle eine gefälschte Textunterhaltung, gestalte sie und speichere sie als Bild. Neun Chat-Stile, eigener Hintergrund, kein Konto, offline. Nur zum Spaß.",
       "appLanguage": "Englisch",
       "sticker": "Kein Konto · offline",
       "stamps": ["Kein Konto", "Funktioniert offline", "Ohne Nachrichtenlimit"],
@@ -199,7 +199,7 @@
         "Schreib beide Seiten eines Chats. Tippe auf eine Sprechblase, um sie zu bearbeiten, halte sie gedrückt, um den Absender zu wechseln",
         "Ändere die Uhrzeit und die Haken für zugestellt oder gelesen",
         "Nachrichten per Ziehen umsortieren, jede Änderung rückgängig machen und wiederholen",
-        "Drei Chat-Stile und ein eigener Hintergrund: Farbe, Farbverlauf oder ein Foto",
+        "Neun Chat-Stile und ein eigener Hintergrund: Farbe, Farbverlauf oder ein Foto",
         "Speichere den Chat als Bild und teile ihn, oder sichere ihn in einer Datei"
       ],
       "sideB": [

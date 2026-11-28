@@ -191,7 +191,7 @@
       "kind": "Fake chats for jokes and stories",
       "line": "Write a fake text conversation for a joke or a story, style it and save it as a picture. Made for fun only.",
       "title": "Fake Chat Maker: fake text messages for jokes",
-      "description": "Make a fake text conversation, style it and save it as a picture. Three chat styles, your own background, no account, works offline. For fun only.",
+      "description": "Make a fake text conversation, style it and save it as a picture. Nine chat styles, your own background, no account, works offline. For fun only.",
       "appLanguage": "English",
       "sticker": "No account · works offline",
       "stamps": ["No account", "Works offline", "No message limits"],
@@ -199,7 +199,7 @@
         "Write both sides of a chat. Tap a bubble to edit it, long press to switch the sender",
         "Change the time and the delivered or read ticks",
         "Drag to reorder messages, undo and redo any change",
-        "Three chat styles and your own background: colour, gradient or a photo",
+        "Nine chat styles and your own background: colour, gradient or a photo",
         "Save the chat as a picture and share it, or back it up to a file"
       ],
       "sideB": [

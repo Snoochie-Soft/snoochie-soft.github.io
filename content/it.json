@@ -191,7 +191,7 @@
       "kind": "Chat finte per scherzi e storie",
       "line": "Scrivi una finta conversazione di messaggi per uno scherzo o una storia, dalle uno stile e salvala come immagine. Solo per divertimento.",
       "title": "Fake Chat Maker: finti messaggi di testo per scherzi",
-      "description": "Crea una finta conversazione, dalle uno stile e salvala come immagine. Tre stili di chat, sfondo personalizzato, senza account, offline. Solo per divertimento.",
+      "description": "Crea una finta conversazione, dalle uno stile e salvala come immagine. Nove stili di chat, sfondo personalizzato, senza account, offline. Solo per divertimento.",
       "appLanguage": "Inglese",
       "sticker": "Senza account · offline",
       "stamps": ["Senza account", "Funziona offline", "Messaggi senza limiti"],
@@ -199,7 +199,7 @@
         "Scrivi entrambe le parti di una chat. Tocca un fumetto per modificarlo, tieni premuto per cambiare il mittente",
         "Cambia l'orario e le spunte di consegna o di lettura",
         "Trascina per riordinare i messaggi, annulla e ripristina qualsiasi modifica",
-        "Tre stili di chat e uno sfondo tutto tuo: colore, sfumatura o una foto",
+        "Nove stili di chat e uno sfondo tutto tuo: colore, sfumatura o una foto",
         "Salva la chat come immagine e condividila, oppure fanne un backup in un file"
       ],
       "sideB": [
