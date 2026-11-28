@@ -43,7 +43,7 @@ for (const l of LANGS_BUILT) for (const a of cat.apps) {
 
 const written = [];
 // Hand-ported pages (static HTML in the repo, not produced by templates.mjs). The build must never overwrite them.
-const HANDMADE = new Set(["index.html", "mossy/index.html", "szybciej-sie-nie-da/index.html", "pug-bubble-dig/index.html"]);
+const HANDMADE = new Set(["index.html", "mossy/index.html", "szybciej-sie-nie-da/index.html", "pug-bubble-dig/index.html", "fakechat/index.html"]);
 // Translations of the hand-made pages (/<lang>/index.html, /<lang>/mossy/index.html ...) come from tools/i18n-pages.mjs.
 const LANG_DIRS = Object.values(cat.languages).map((l) => l.dir).filter(Boolean);
 const stripLang = (rel) => { const d = LANG_DIRS.find((x) => rel.startsWith(x + "/")); return d ? rel.slice(d.length + 1) : rel; };
