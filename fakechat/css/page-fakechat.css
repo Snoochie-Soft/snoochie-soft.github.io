@@ -12,7 +12,7 @@ ul{list-style:none;padding:0}
 .skip{position:fixed;left:12px;top:-70px;z-index:100;background:var(--ink);color:var(--np);padding:10px 16px;font:600 14px/1 "Archivo Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
 .skip:focus{top:12px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(14px,3vw,36px)}
-.cond{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.98;overflow-wrap:break-word;hyphens:auto}
+.cond{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.98;overflow-wrap:break-word;hyphens:auto;text-wrap:balance}
 .lab{font:600 13px/1 "Archivo Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 
 /* top strip, ticker */
@@ -21,7 +21,7 @@ ul{list-style:none;padding:0}
 .strip a:hover{background:var(--hi)}
 .strip .vol{margin-right:auto}
 .strip nav{display:flex;gap:6px 22px;flex-wrap:wrap}
-.strip .i18n-dd{margin:0 0 6px;font:600 13px/1 "Archivo Narrow",sans-serif}
+.strip .i18n-dd{margin:0;font:600 13px/1 "Archivo Narrow",sans-serif}
 .strip .i18n-dd>summary{border:1px solid var(--ink);border-radius:0;padding:5px 9px;letter-spacing:.14em;text-transform:uppercase}
 .strip .i18n-dd>summary:hover,.strip .i18n-dd>summary:focus-visible{background:var(--hi)}
 .strip .i18n-dd>ul{background:var(--ink);color:var(--np);border:2px solid var(--ink);border-radius:0;box-shadow:5px 5px 0 rgba(24,22,19,.25);font-family:"Archivo Narrow",sans-serif}
@@ -40,7 +40,7 @@ ul{list-style:none;padding:0}
 .np{font:700 clamp(52px,9.6vw,138px)/.95 "UnifrakturCook","Old English Text MT",serif;letter-spacing:0;overflow-wrap:break-word}
 .mid h1{font-size:clamp(17px,2.1vw,27px);letter-spacing:.12em;line-height:1.1;margin-top:8px;padding:6px 0;border-block:1px solid var(--rule)}
 .ear{border:2px solid var(--rule);padding:10px 12px;text-align:center;font-size:15px;line-height:1.35;max-width:210px;background:rgba(255,255,255,.35)}
-.ear .big{font:400 26px/1 "Anton",sans-serif;text-transform:uppercase;margin-top:4px;overflow-wrap:break-word;hyphens:auto}
+.ear .big{font:400 clamp(20px,1.9vw,26px)/1.05 "Anton",sans-serif;text-transform:uppercase;margin-top:4px;overflow-wrap:break-word;hyphens:auto}
 .ear .big+p{margin-top:4px}
 .ear.r{justify-self:end}
 .dateline{display:flex;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:7px 0}
@@ -55,7 +55,7 @@ ul{list-style:none;padding:0}
 .story h2{font-size:clamp(42px,4.9vw,72px);line-height:1.06;margin-bottom:16px;text-wrap:balance}
 /* The highlight is clamped to the cap height of Anton (content area is 1.51em tall, far more than the line pitch), so it never covers the line above */
 .story h2 mark{background:linear-gradient(transparent 9%,var(--hi) 9%,var(--hi) 85%,transparent 85%);color:inherit;padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.deck{font-size:clamp(19px,1.8vw,23px);font-style:italic;line-height:1.35;margin-bottom:16px}
+.deck{font-size:clamp(19px,1.8vw,23px);font-style:italic;line-height:1.4;margin-bottom:16px}
 .by{color:var(--mut);margin-bottom:18px;line-height:1.3}
 .cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .cta img{height:54px;width:auto}
@@ -63,7 +63,7 @@ ul{list-style:none;padding:0}
 .btn:hover{background:#fff27a}
 .btn:active{transform:translate(4px,4px);box-shadow:none}
 .photo{border:2px solid var(--ink);background:#fff;padding:10px;rotate:1.2deg;box-shadow:6px 6px 0 rgba(24,22,19,.25)}
-.photo .ph{height:430px;border:2px solid var(--ink);filter:grayscale(.35) contrast(1.05)}
+.photo .ph{height:510px;border:2px solid var(--ink);filter:grayscale(.35) contrast(1.05)}
 .photo figcaption{font-size:14px;font-style:italic;color:var(--mut);padding-top:8px;line-height:1.3}
 .photo .fc-tabs{margin-top:10px;color:var(--ink)}
 .box{border:2px solid var(--ink);padding:16px 16px 18px;background:rgba(255,255,255,.4)}
@@ -81,10 +81,9 @@ ul{list-style:none;padding:0}
 
 /* three columns */
 .rulebar{border-top:3px double var(--rule);margin-top:26px;padding-top:6px}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:18px 0 10px}
-.art{padding:0 clamp(14px,2.2vw,28px);border-left:1px solid var(--rule);scroll-margin-top:12px}
-.art:first-child{padding-left:0;border-left:0}
-.art:last-child{padding-right:0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,4.4vw,56px);padding:18px 0 10px}
+.art{position:relative;display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start;scroll-margin-top:12px}
+.art+.art::before{content:"";position:absolute;inset:0 auto 0 calc(clamp(28px,4.4vw,56px) / -2);border-left:1px solid var(--rule)}
 .art h2{font-size:clamp(32px,3.4vw,46px);margin:8px 0 12px}
 .fig{border:1px solid var(--ink);margin-bottom:12px;background:#fff;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
 /* the store screens (600x1067) without the caption baked into the top 195px */
@@ -126,7 +125,11 @@ footer .i18n-langs a[aria-current]{box-shadow:inset 0 0 0 1px var(--np)}
   .side{padding-left:0;margin-top:26px}
   .mast{grid-template-columns:minmax(0,1fr)}
   .ear{display:none}
-  .art{border-left:0;padding:0 0 26px}
+  .ear.r{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px;max-width:none;justify-self:stretch;border-width:1px 0;padding:7px 0;background:none;font-size:15px}
+  .ear.r .lab,.ear.r .big,.ear.r p{margin:0}
+  .ear.r .big{font-size:18px}
+  .art{display:block;grid-row:auto;padding:0 0 26px}
+  .art+.art::before{display:none}
   .photo{max-width:380px;rotate:0deg}
 }
 @media (max-width:640px){
@@ -146,13 +149,13 @@ footer .i18n-langs a[aria-current]{box-shadow:inset 0 0 0 1px var(--np)}
 /* Japanese and Korean: the Latin faces carry no CJK glyphs, so headlines and labels fall back to a bold gothic, text to a serif */
 :lang(ja) body{font-family:"Newsreader","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","MS PMincho",serif}
 :lang(ko) body{font-family:"Newsreader","Apple Myungjo","Nanum Myeongjo","Noto Serif KR","Batang",serif}
-:lang(ja) :is(.cond,.lab,.btn,.tick,.ear .big,.ad h3,.corr h2,.skip,.strip .i18n-dd){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Meiryo",sans-serif;font-weight:800;text-transform:none;letter-spacing:.03em;line-height:1.25}
-:lang(ko) :is(.cond,.lab,.btn,.tick,.ear .big,.ad h3,.corr h2,.skip,.strip .i18n-dd){font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif;font-weight:800;text-transform:none;letter-spacing:.02em;line-height:1.25}
+:lang(ja) :is(.cond,.lab,.btn,.tick,.ear .big,.ad h3,.corr h2,.skip,.strip .i18n-dd,.pick button){font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Meiryo",sans-serif;font-weight:800;text-transform:none;letter-spacing:.03em;line-height:1.25}
+:lang(ko) :is(.cond,.lab,.btn,.tick,.ear .big,.ad h3,.corr h2,.skip,.strip .i18n-dd,.pick button){font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",sans-serif;font-weight:800;text-transform:none;letter-spacing:.02em;line-height:1.25}
 :is(:lang(ja),:lang(ko)) .lab{letter-spacing:.06em;font-size:13px}
 :is(:lang(ja),:lang(ko)) .story h2 mark{background:var(--hi)}
 
 /* Latin languages with accents on capitals (Ä, Ü, Ł, Ś, Ç, Ş…): Anton needs more leading than the English headline, or the marks hit the line above */
-:is(:lang(de),:lang(pl),:lang(fr),:lang(es),:lang(pt),:lang(it),:lang(cs),:lang(tr)) :is(.cond,.ad h3){line-height:1.12}
+:is(:lang(de),:lang(pl),:lang(fr),:lang(es),:lang(pt),:lang(it),:lang(cs),:lang(tr)) :is(.cond,.ad h3,.ear .big){line-height:1.12}
 :is(:lang(de),:lang(pl),:lang(fr),:lang(es),:lang(pt),:lang(it),:lang(cs),:lang(tr)) .story h2{line-height:1.2}
 :is(:lang(ja),:lang(ko)) .art p::first-letter{all:unset}
 :lang(ja) .deck,:lang(ko) .deck{font-style:normal}
@@ -196,3 +199,84 @@ footer .i18n-langs a[aria-current]{box-shadow:inset 0 0 0 1px var(--np)}
 @keyframes fcpop{from{transform:scale(1.06);opacity:0}to{transform:none;opacity:1}}
 @keyframes fcdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:.9;transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.fc,.fc-h,.fc-m{transition:none}.fc-m,.fc-t b{animation:none}}
+
+/* ticker: a pause button (WCAG 2.2.2); shown by the script, only while the ticker moves */
+.tickbar{position:relative}
+.tk-pause{position:absolute;top:0;right:0;bottom:0;width:44px;margin:0;padding:0;border:0;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center}
+.tk-pause::after{content:"";position:absolute;right:100%;top:0;bottom:0;width:18px;background:linear-gradient(90deg,transparent,var(--red));pointer-events:none}
+.tk-pause[hidden]{display:none}
+.tk-pause::before{content:"";width:10px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+.tk-pause[aria-pressed=true]::before{width:0;height:0;border:0;border-left:11px solid currentColor;border-block:7px solid transparent}
+.tk-pause:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.tickbar.paused .tk-track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.tk-pause{display:none}}
+
+/* cover stories: the headline, the deck, the chat and the caption change together (Battery, Sam, Coach, Landlord, Boss) */
+.kickrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.kickrow .kick{margin:0}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pick[hidden]{display:none}
+.pick .lab{color:var(--mut);margin-right:4px}
+.pick button{font:600 13px/1 "Archivo Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:10px 12px;min-height:40px;cursor:pointer}
+.pick button:hover{background:var(--hi)}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--np)}
+/* all headlines sit in one grid cell, so the tallest one sets the height and nothing below moves; without scripts only the first shows */
+.hl{display:grid}
+.hl-i{min-width:0}
+.hl-i:not(.on){display:none}
+.hl.js .hl-i{display:block;grid-area:1/1;visibility:hidden}
+.hl.js .hl-i.on{visibility:visible}
+.hl.sw .hl-i.on{animation:hlin .3s ease-out}
+@keyframes hlin{from{opacity:0;transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.hl.sw .hl-i.on{animation:none}}
+.photo figcaption .ex{font-style:normal;font-weight:600}
+.js-only{display:none}
+.js .js-only{display:inline}
+/* the example chat starts empty when the script is going to type it (no flash of the finished chat); if the script never comes, it shows after 3 s */
+.js #demo[data-animate] .fc-l[data-static]{visibility:hidden;animation:fcreveal 0s 3s forwards}
+@keyframes fcreveal{to{visibility:visible}}
+/* the frame holds all six messages of every chat; the headlines are longer than before, so a bit smaller on desktop */
+@media (min-width:981px){
+  .story h2{font-size:clamp(40px,4.3vw,64px)}
+}
+@media (min-width:981px) and (max-width:1180px){.photo .ph{height:570px}}
+/* "Them" pressed was nearly invisible in Mono; Riso timestamps on orange were too faint */
+.fc[data-style=mono] .fc-w button[data-w=t][aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--line)}
+.fc[data-style=riso] .fc-m small{opacity:.88}
+/* the app screenshots are colour plates: every chat is in another look, so the grayscale newspaper filter would hide the point */
+.fig.crop-shot{filter:saturate(.95) contrast(1.02);mix-blend-mode:normal}
+/* the cover chat: every story opens in its own look, like a different chat app (the app has the same looks; Ink / Riso / Mono stay as the visitor's own picks) */
+.photo .ph{filter:contrast(1.02)}
+.fc-h i{background:var(--av,#cdb8ff);color:var(--avfg,#1a1714)}
+.fc-c{background:var(--cbg,rgba(255,255,255,.4))}
+.fc-c input{background:var(--inbg,rgba(255,255,255,.65));color:var(--infg,#1a1714)}
+.fc-c input::placeholder{color:var(--ph,#6b645a)}
+.fc-c :focus-visible{outline-color:var(--fo,#1a1714)}
+.fc[data-style=velvet]{--bg:#0b0b0d;--hd:#17171b;--hdfg:#f2f2f5;--me:#6d35e8;--mefg:#fff;--th:#26262c;--thfg:#f2f2f5;--line:#34343c;--bw:0px;--av:#ff9fc2;--cbg:#141417;--inbg:#26262c;--infg:#f2f2f5;--ph:#9a9aa6;--fo:#fff}
+.fc[data-style=harbor]{--bg:#fff;--hd:#fff;--hdfg:#1a1714;--me:#1a68d0;--mefg:#fff;--th:#ececef;--thfg:#1a1714;--line:#dcdce3;--bw:0px;--av:#1a68d0;--avfg:#fff;--cbg:#fff;--inbg:#f1f1f4}
+.fc[data-style=meadow]{--bg:#eae2d7;--hd:#0f6b5e;--hdfg:#fff;--me:#d7f7c6;--mefg:#1a1714;--th:#fff;--thfg:#1a1714;--line:#d2c8b8;--bw:0px;--av:#d8efe9;--avfg:#0f6b5e;--cbg:#f3efe8;--inbg:#fff}
+.fc[data-style=sunny]{--bg:#fff;--hd:#fff;--hdfg:#1a1714;--me:#ffd600;--mefg:#1a1714;--th:#efeff1;--thfg:#1a1714;--line:#dcdce3;--bw:0px;--av:#e0a800;--avfg:#1a1714;--cbg:#fff;--inbg:#f1f1f4}
+.fc[data-style=dusk]{--bg:#fff;--hd:#5a2fd6;--hdfg:#fff;--me:#5a2fd6;--mefg:#fff;--th:#ececf1;--thfg:#1a1714;--line:#dcd8ec;--bw:0px;--av:#d9ccff;--avfg:#3a1fa0;--cbg:#faf9fd;--inbg:#fff}
+.fc[data-style=velvet] .fc-c,.fc[data-style=harbor] .fc-c,.fc[data-style=meadow] .fc-c,.fc[data-style=sunny] .fc-c,.fc[data-style=dusk] .fc-c{border-top-width:1px}
+.fc[data-style=harbor] .fc-h,.fc[data-style=sunny] .fc-h{box-shadow:0 1px 0 var(--line)}
+.fc[data-style=velvet] .fc-w button[data-w=t][aria-pressed=true],.fc[data-style=harbor] .fc-w button[data-w=t][aria-pressed=true],.fc[data-style=sunny] .fc-w button[data-w=t][aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--line)}
+/* page 5 label above the classifieds */
+.cls>.lab{display:block;text-align:center;margin-bottom:6px}
+/* top strip links: a 25 px tall hit area instead of the 13 px text box */
+.strip nav a,.strip .back{display:inline-block;padding:6px 0}
+/* tablets: figure on the left, text on the right (one very wide screenshot per article was too much) */
+@media (min-width:641px) and (max-width:980px){
+  .art{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:24px;align-items:start}
+  .art>.lab,.art>h2{grid-column:1/-1}
+  .art>.fig{grid-column:1;grid-row:3/span 2;margin-bottom:0}
+  .art>p:not(.cap){grid-column:2;grid-row:3}
+  .art>.cap{grid-column:2;grid-row:4}
+}
+/* narrow screens: bigger touch targets in the top strip */
+@media (max-width:640px){
+  .strip{gap:0 16px}
+  .strip nav a,.strip .back{padding:12px 2px}
+  .strip nav{gap:0 8px}
+  .strip .i18n-dd>summary{padding:12px 10px}
+}
+.fc[data-style=velvet] .fc-m.me small{opacity:.92}

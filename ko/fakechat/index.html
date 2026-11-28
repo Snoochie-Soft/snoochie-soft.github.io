@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="/css/i18n.css">
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="/ko/fakechat/#main">본문으로 건너뛰기</a>
 <header><div class="wrap strip lab">
 <a class="back" href="/ko/" aria-label="Snoochie Soft로 돌아가기">← <span>Snoochie Soft</span></a>
@@ -56,11 +57,11 @@
 <nav aria-label="섹션"><a href="/ko/fakechat/#write">작성</a><a href="/ko/fakechat/#style">스타일</a><a href="/ko/fakechat/#save">저장</a><a href="/ko/fakechat/#ads">작은 글씨</a><a href="https://play.google.com/store/apps/details?id=pl.snoochiesoft.fakechat">앱 받기</a></nav>
 <!--i18n-dd--><details class="lang i18n-dd" translate="no"><summary aria-label="언어: 한국어"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-8.5 9h17M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></svg><span>KO</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/fakechat/" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a></li><li><a href="/pl/fakechat/" hreflang="pl" lang="pl"><span>Polski</span><span class="code">PL</span></a></li><li><a href="/de/fakechat/" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a></li><li><a href="/fr/fakechat/" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a></li><li><a href="/es/fakechat/" hreflang="es" lang="es"><span>Español</span><span class="code">ES</span></a></li><li><a href="/es-mx/fakechat/" hreflang="es-MX" lang="es-MX"><span>Español (México)</span><span class="code">ES-MX</span></a></li><li><a href="/pt-br/fakechat/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span><span class="code">PT</span></a></li><li><a href="/it/fakechat/" hreflang="it" lang="it"><span>Italiano</span><span class="code">IT</span></a></li><li><a href="/cs/fakechat/" hreflang="cs" lang="cs"><span>Čeština</span><span class="code">CS</span></a></li><li><a href="/tr/fakechat/" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></li><li><a href="/ja/fakechat/" hreflang="ja" lang="ja"><span>日本語</span><span class="code">JA</span></a></li><li><a href="/ko/fakechat/" hreflang="ko" lang="ko" aria-current="page"><span>한국어</span><span class="code">KO</span></a></li><li><a href="/id/fakechat/" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a></li></ul></details><script>(function(){if(window.__i18ndd)return;window.__i18ndd=1;var q=function(){return document.querySelectorAll("details.i18n-dd[open]")};document.addEventListener("click",function(e){q().forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener("keydown",function(e){if(e.key==="Escape")q().forEach(function(d){d.open=false})})})();</script><!--/i18n-dd-->
 </div></header>
-<div class="tick" aria-hidden="true"><div class="tk"><span>속보: 계정이 필요 없습니다</span><span>오프라인 작동</span><span>채팅·메시지 수 제한 없음</span><span>입력하는 동안 광고는 나타나지 않습니다</span><span>실제 메시지는 전송되지 않았습니다</span></div></div>
+<div class="tickbar"><div class="tick" aria-hidden="true"><div class="tk"><span>속보: 계정이 필요 없습니다</span><span>염소 사태: 전개 중</span><span>오전 6시, 실존 확인</span><span>배터리 1%에도 오프라인 작동</span><span>충전기, 1분 늦게 발견</span><span>“잠깐 통화”, 2시간째 돌입</span><span>실제 메시지는 전송되지 않았습니다</span></div></div><button class="tk-pause" type="button" aria-label="속보 띠 일시정지" aria-pressed="false" hidden></button></div>
 
 <main id="main"><div class="wrap">
  <div class="mast">
-  <div class="ear"><p class="lab">오늘</p><p class="big">장난 확률: 높음</p></div>
+  <div class="ear"><p class="lab">오늘</p><p class="big">답장 확률: 100%</p></div>
   <div class="mid"><p class="np" translate="no" lang="en">The Daily Fake</p><h1 class="cond">Fake Chat Maker &amp; Text Message</h1></div>
   <div class="ear r"><p class="lab">가격</p><p class="big">무료</p><p>작은 결제 한 번으로 광고 제거</p></div>
  </div>
@@ -68,28 +69,33 @@
 
  <div class="front">
   <div class="main">
-   <span class="kick lab">1면 · 단독</span>
+   <div class="kickrow"><span class="kick lab">1면 · 단독</span><div class="pick" role="group" aria-label="채팅 고르기" hidden><span class="lab">채팅 고르기</span></div></div>
    <div class="story">
     <div>
-     <h2 class="cond">엄마, <mark>강아지</mark>의 비밀을 알게 되다</h2>
-     <p class="deck">동네 주민이 대화 전체를 혼자 썼습니다. 양쪽 모두. 1분 남짓 만에.</p>
-     <p class="by lab">우리 앱 제공 · 이미지로 저장됨</p>
+     <div class="hl" id="hl">
+     <div class="hl-i on" data-story="battery"><h2 class="cond">휴대폰 배터리의 <mark>마지막 말</mark> 공개</h2><p class="deck">1%가 되자 마침내 참아 온 말을 털어놓았다. 메모까지 있었다.</p></div>
+     <div class="hl-i" data-story="sam" data-look="harbor"><h2 class="cond">남성, 낯선 사람에게 손 흔들고 <mark>끝까지 간다</mark></h2><p class="deck">버스 정류장에서 흔든 손이 목요일 점심이 됐다. 상대 남성은 디저트를 가져온다.</p><p class="nm" hidden>Sam</p><p class="ex" hidden>증거 B: 악수 장면, 보도된 그대로.</p><ol class="chat" hidden><li class="th"><span>버스 정류장에서 너 봤어</span><small>17:41</small></li><li class="me"><span>내 뒤에 있는 사람한테 손 흔드는 사람한테 나도 같이 손 흔들었어</span><small>17:43</small></li><li class="th"><span>레전드네. 끝까지 간 거야?</span><small>17:45</small></li><li class="me"><span>가서 악수까지 했어</span><small>17:47</small></li><li class="th"><span>그래서?</span><small>17:48</small></li><li class="me"><span>목요일에 같이 점심 먹기로 했어</span><small>17:50</small></li></ol></div>
+     <div class="hl-i" data-story="coach" data-look="meadow"><h2 class="cond">오전 6시는 존재한다, <mark>코치 확인</mark></h2><p class="deck">훈련은 정각 6시에 시작한다. 코치는 5시 45분에 도착한다. 해에게는 아직 전달되지 않았다.</p><p class="nm" hidden>코치</p><p class="ex" hidden>증거 C: 5시 45분, 인용 그대로.</p><ol class="chat" hidden><li class="th"><span>내일 훈련. 오전 6시 정각.</span><small>21:10</small></li><li class="me"><span>오전 6시라는 게 있어요??</span><small>21:12</small></li><li class="th"><span>있다. 나는 5시 45분에 와 있겠다.</span><small>21:14</small></li><li class="me"><span>5시 45분이 진짜 있는 시간이에요</span><small>21:16</small></li><li class="th"><span>물 챙겨 와.</span><small>21:18</small></li><li class="me"><span>눈물 챙겨 갈게요</span><small>21:20</small></li></ol></div>
+     <div class="hl-i" data-story="landlord" data-look="sunny"><h2 class="cond">집주인, <mark>염소</mark>에 대해 문의</h2><p class="deck">이웃들은 매애 소리가 난다고 신고했다. 세입자는 노래였다고 한다. 염소는 입장을 밝히지 않았다.</p><p class="nm" hidden>집주인</p><p class="ex" hidden>증거 D: 현관 매트, 일부 섭취됨.</p><ol class="chat" hidden><li class="th"><span>잠깐 여쭤볼 게 있는데요. 집에 염소 있나요?</span><small>19:30</small></li><li class="me"><span>왜 물어보세요</span><small>19:32</small></li><li class="th"><span>이웃들이 매애 소리가 난다고 하더군요.</span><small>19:34</small></li><li class="me"><span>그거 저예요. 노래 부른 건데</span><small>19:36</small></li><li class="th"><span>그럼 현관 매트는 누가 먹고 있죠?</span><small>19:38</small></li><li class="me"><span>WELCOME이라고 적혀 있었거든요. 걔가 곧이곧대로 받아들였어요</span><small>19:40</small></li></ol></div>
+     <div class="hl-i" data-story="boss" data-look="dusk"><h2 class="cond">“잠깐 통화”, <mark>2시간째</mark> 돌입</h2><p class="deck">5분으로 시작했다. 상사에게는 생각이 열한 개 있다. 직원은 괜찮다고 전해졌다.</p><p class="nm" hidden>상사</p><p class="ex" hidden>증거 E: 처음 5분. 앞으로 많을 5분 중.</p><ol class="chat" hidden><li class="th"><span>잠깐 통화 5분 가능해요?</span><small>15:02</small></li><li class="me"><span>누구 다쳤어요</span><small>15:03</small></li><li class="th"><span>아니요! 생각이 몇 개 있어서요.</span><small>15:04</small></li><li class="me"><span>몇 개나요</span><small>15:05</small></li><li class="th"><span>열한 개요. 첫 번째부터 시작할게요.</span><small>15:06</small></li><li class="me"><span>지금 네 번째예요</span><small>16:52</small></li></ol></div>
+     </div>
+     <p class="by lab">양쪽 대사 모두 한 사람이 입력 · 이미지로 저장됨</p>
      <div class="cta"><a href="https://play.google.com/store/apps/details?id=pl.snoochiesoft.fakechat"><img src="../img/badges/play-ko.png" alt="Google Play에서 다운로드" width="181" height="54"></a><a class="btn" href="/ko/fakechat/#write">계속 읽기</a></div>
     </div>
     <figure class="photo">
-     <div class="ph"><div class="fc" id="demo" data-style="mono" data-animate>
-      <div class="fc-h"><i aria-hidden="true"></i><span>엄마</span></div>
-      <div class="fc-l" role="log" aria-live="off" aria-label="예시 채팅">
-       <div class="fc-m th"><span>바자회 때문에 만든 라자냐, 네가 먹었니?</span><small>09:02</small></div>
-       <div class="fc-m me"><span>“먹었다”의 정의를 말해 봐</span><small>09:04</small></div>
-       <div class="fc-m th"><span>포크 모양 구멍이 나 있던데.</span><small>09:06</small></div>
-       <div class="fc-m me"><span>강아지가 새로운 재주를 배우는 중이야</span><small>09:08</small></div>
-       <div class="fc-m th"><span>우리 집엔 강아지 없잖아.</span><small>09:10</small></div>
-       <div class="fc-m me"><span>…아직은</span><small>09:12</small></div>
+     <div class="ph"><div class="fc" id="demo" data-style="velvet" data-animate>
+      <div class="fc-h"><i aria-hidden="true">B</i><span>배터리</span></div>
+      <div class="fc-l" role="log" aria-live="off" aria-label="예시 채팅" data-static>
+       <div class="fc-m th"><span>나 1%야. 꼭 알려 줄 게 있어.</span><small>23:54</small></div>
+       <div class="fc-m me"><span>나중에 말하면 안 돼?</span><small>23:55</small></div>
+       <div class="fc-m th"><span>손전등이 화요일부터 켜져 있었어.</span><small>23:56</small></div>
+       <div class="fc-m me"><span>왜 아무 말도 안 했어</span><small>23:57</small></div>
+       <div class="fc-m th"><span>경고를 14번 보냈어. 넌 하나도 빼놓지 않고 밀어 버렸지.</span><small>23:58</small></div>
+       <div class="fc-m me"><span>그동안의 복무에 감사드립</span><small>23:59</small></div>
       </div>
-      <form class="fc-c" hidden><div class="fc-w"><button type="button" data-w="m" aria-pressed="true">나</button><button type="button" data-w="t" aria-pressed="false">상대</button></div><input type="text" maxlength="80" placeholder="나로 입력" aria-label="메시지 내용"><button class="go" aria-label="메시지 추가"></button></form>
+      <form class="fc-c" hidden><div class="fc-w"><button type="button" data-w="m" aria-pressed="true">나</button><button type="button" data-w="t" aria-pressed="false">상대</button></div><input type="text" maxlength="80" placeholder="메시지 입력" aria-label="메시지 내용"><button class="go" aria-label="메시지 추가"></button></form>
      </div></div>
-     <figcaption>증거 A: 이 채팅. 모든 말이 가짜입니다. 아래에 직접 입력해 보세요.</figcaption>
+     <figcaption><span class="ex">증거 A: 0% 직전의 마지막 채팅.</span> 모든 말이 가짜입니다.<span class="js-only"> 직접 입력해 보세요.</span></figcaption>
      <div class="fc-tabs" data-for="#demo" role="group" aria-label="채팅 스타일" hidden><button type="button" data-s="ink" translate="no">Ink</button><button type="button" data-s="riso" translate="no">Riso</button><button type="button" data-s="mono" translate="no">Mono</button></div>
     </figure>
    </div>
@@ -104,17 +110,17 @@
  <div class="rulebar"></div>
  <div class="cols">
   <article class="art" id="write"><span class="lab">2면 · 작성</span><h2 class="cond">모든 채팅의 양쪽 대사</h2>
-   <figure class="fig crop-shot"><img src="img/screen-editor.webp" alt="Mom과의 대화가 열린 채팅 편집기: Mom의 메시지는 보라색, 답장은 주황색이며 Me와 Them 버튼, 하단에 메시지 입력란이 있습니다." width="600" height="1067" loading="lazy"></figure>
-   <p>말풍선을 탭하면 수정, 길게 누르면 보낸 사람 전환. 시간과 전송 완료·읽음 표시를 바꿀 수 있습니다. 드래그로 메시지 순서를 바꾸고, 모든 변경을 실행 취소하거나 다시 실행할 수 있어요.</p><p class="cap">그림 1: Mom과의 대화가 열린 편집기.</p></article>
-  <article class="art" id="style"><span class="lab">3면 · 스타일</span><h2 class="cond">세 가지 스타일, 나만의 배경</h2>
-   <figure class="fig crop-shot"><img src="img/screen-style.webp" alt="스타일 패널: Ink, Riso, Mono 세 가지 채팅 스타일, 배경색 격자, 아바타 색상 한 줄." width="600" height="1067" loading="lazy"></figure>
-   <p>Ink, Riso, Mono 중에서 고르세요. 그다음 배경을 선택합니다: 색상, 그라데이션 또는 내 사진. 마음이 바뀌면 언제든 바꿀 수 있어요.</p><p class="cap">그림 2: 스타일 패널.</p></article>
+   <figure class="fig crop-shot"><img src="img/screen-editor.webp" alt="앱의 채팅 편집기에 초록색 메신저 스타일의 코치와의 대화가 열려 있습니다: 실행 취소와 다시 실행, 스타일 및 정렬 버튼, 오전 6시 훈련에 관한 첫 메시지들." width="600" height="1067" loading="lazy"></figure>
+   <p>말풍선을 탭하면 수정, 길게 누르면 보낸 사람 전환. 시간과 전송 완료·읽음 표시를 바꿀 수 있습니다. 드래그로 메시지 순서를 바꾸고, 모든 변경을 실행 취소하거나 다시 실행할 수 있어요.</p><p class="cap">그림 1: 코치와의 대화가 열린 편집기.</p></article>
+  <article class="art" id="style"><span class="lab">3면 · 스타일</span><h2 class="cond">아홉 가지 스타일, 나만의 배경</h2>
+   <figure class="fig crop-shot"><img src="img/screen-style.webp" alt="앱의 스타일 패널: 위쪽에 Pebble, Bubblegum, Mist, BlueDolphin, RainbowGraph 등 고를 수 있는 아홉 가지 스타일, 그 아래에 배경색, 그라데이션, 사진 탭." width="600" height="1067" loading="lazy"></figure>
+   <p>클래식부터 다른 채팅 앱 같은 느낌까지 아홉 가지 스타일. 그다음 배경을 선택합니다: 색상, 그라데이션 또는 내 사진. 마음이 바뀌면 언제든 바꿀 수 있어요.</p><p class="cap">그림 2: 스타일 패널.</p></article>
   <article class="art" id="save"><span class="lab">4면 · 저장</span><h2 class="cond">이미지로 저장</h2>
-   <figure class="fig crop-shot"><img src="img/screen-home.webp" alt="Your fakes: 저장된 채팅 네 개가 Mom, Sam, Coach Dana, Landlord 카드로 표시되고, 하단에 New fake 버튼이 있습니다." width="600" height="1067" loading="lazy"></figure>
+   <figure class="fig crop-shot"><img src="img/screen-home.webp" alt="내 가짜들: 저장된 채팅이 카드로 표시된 앱 홈 화면. 코치, 배터리, Sam, 집주인이 각각 다른 스타일로 보입니다." width="600" height="1067" loading="lazy"></figure>
    <p>채팅을 이미지로 저장해 공유하거나, 파일로 백업하세요. 친구들에게 장난을 치거나, 스토리 게시물, 영상·학교 과제·발표용 목업을 만들 때 좋습니다.</p><p class="cap">그림 3: 가짜 대화를 모두 보관.</p></article>
  </div>
 
- <section class="cls" id="ads"><h2 class="cond">작은 글씨와 작은 광고</h2>
+ <section class="cls" id="ads"><span class="lab">5면 · 작은 글씨</span><h2 class="cond">작은 글씨와 작은 광고</h2>
   <div class="ads">
    <div class="ad"><h3>계정 없음</h3><p>로그인이 전혀 필요 없습니다. 앱을 열고 바로 쓰기 시작하세요.</p></div>
    <div class="ad"><h3>오프라인 작동</h3><p>작성, 스타일 변경, 저장에 인터넷 연결이 필요 없습니다.</p></div>
@@ -130,7 +136,7 @@
  <div class="corr"><h2>정정 보도</h2><p>재미와 창작 스토리텔링 용도로만 제공됩니다. 어떤 메신저 앱이나 회사와도 제휴, 보증, 연결 관계가 없습니다. 스크린샷을 남을 속이거나 괴롭히거나 해치는 데 사용하지 마세요.</p></div>
  <nav class="lab" aria-label="법적 고지 및 문의"><a href="/ko/fakechat/privacy/">개인정보 처리방침</a><a href="/ko/fakechat/terms/">이용약관</a><a href="/ko/legal/">법적 고지</a><a href="/ko/">Snoochie Soft의 모든 앱</a><a href="mailto:SnoochieSoft@proton.me">SnoochieSoft@proton.me</a></nav>
  <nav class="lab" aria-label="스튜디오의 다른 앱"><span>스튜디오의 다른 앱</span><a href="/ko/mossy/">Mossy</a><a href="/ko/szybciej-sie-nie-da/">Szybciej Się Nie Da</a><a href="/ko/loopclass/">Loopclass</a><a href="/ko/audio-transcriber/">Offline Audio Transcriber</a></nav>
- <div class="row"><span>© 2026 Snoochie Soft · Bydgoszcz, 폴란드</span><span>Fake Chat Maker &amp; Text Message · Android · Google Play · package pl.snoochiesoft.fakechat</span></div>
+ <div class="row"><span>© 2026 Snoochie Soft · Bydgoszcz, 폴란드</span><span>Fake Chat Maker &amp; Text Message · Android · Google Play · pl.snoochiesoft.fakechat</span></div>
 <!--i18n-langs--><div class="i18n-langs" role="navigation" aria-label="언어"><span class="i18n-l">언어</span><a href="/fakechat/" hreflang="en" lang="en" title="English">EN</a><a href="/pl/fakechat/" hreflang="pl" lang="pl" title="Polski">PL</a><a href="/de/fakechat/" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/fr/fakechat/" hreflang="fr" lang="fr" title="Français">FR</a><a href="/es/fakechat/" hreflang="es" lang="es" title="Español">ES</a><a href="/es-mx/fakechat/" hreflang="es-MX" lang="es-MX" title="Español (México)">ES-MX</a><a href="/pt-br/fakechat/" hreflang="pt-BR" lang="pt-BR" title="Português (Brasil)">PT</a><a href="/it/fakechat/" hreflang="it" lang="it" title="Italiano">IT</a><a href="/cs/fakechat/" hreflang="cs" lang="cs" title="Čeština">CS</a><a href="/tr/fakechat/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="/ja/fakechat/" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/ko/fakechat/" hreflang="ko" lang="ko" title="한국어" aria-current="page">KO</a><a href="/id/fakechat/" hreflang="id" lang="id" title="Bahasa Indonesia">ID</a></div><!--/i18n-langs-->
 </div></footer>
 <script src="js/page-fakechat.js"></script>

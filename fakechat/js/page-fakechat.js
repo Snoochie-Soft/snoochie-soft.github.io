@@ -1,5 +1,6 @@
 /* Fake Chat Maker page: the news ticker and the example chat. The chat text lives in the HTML (so it is translated and readable
-   without scripts); this file turns it into the live demo: it types itself, takes your own messages, switches Ink / Riso / Mono. */
+   without scripts); this file turns it into the live demo: it types itself once, takes your own messages, switches Ink / Riso / Mono,
+   and switches the cover story (headline, deck, chat and caption) when you pick another chat. */
 (function () {
   "use strict";
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -11,7 +12,7 @@
     return '<svg viewBox="0 0 256 256" width="' + size + '" height="' + size + '" fill="currentColor" aria-hidden="true" focusable="false">' + path + "</svg>";
   }
 
-  /* ---- ticker: repeat the strip until it is wider than the window, then slide it by exactly one strip */
+  /* ---- ticker: repeat the strip until it is wider than the window, then slide it by exactly one strip; a button pauses it */
   var tick = document.querySelector(".tick"), strip = tick && tick.querySelector(".tk");
   if (strip && !reduce) {
     var track = document.createElement("div");
@@ -30,19 +31,45 @@
     window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(fit, 200); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); else fit();
     fit();
+    var bar = tick.parentNode, pause = bar && bar.querySelector(".tk-pause");
+    if (pause) {
+      pause.hidden = false;
+      pause.addEventListener("click", function () {
+        pause.setAttribute("aria-pressed", bar.classList.toggle("paused") ? "true" : "false");
+      });
+    }
   }
 
   /* ---- the example chat */
   var el = document.getElementById("demo");
   if (!el) return;
   var list = el.querySelector(".fc-l"), form = el.querySelector(".fc-c"), head = el.querySelector(".fc-h");
-  var msgs = [].map.call(list.querySelectorAll(".fc-m"), function (m) {
-    return { me: m.classList.contains("me"), text: m.querySelector("span").textContent, time: m.querySelector("small").textContent.trim() };
-  });
   var who = head && head.querySelector("span"), ini = head && head.querySelector("i");
-  if (who && ini) ini.textContent = (Array.from ? Array.from(who.textContent.trim())[0] : who.textContent.trim().charAt(0) || "").toUpperCase();
+  var exEl = el.closest("figure") && el.closest("figure").querySelector(".ex");
+  function initial(name) {
+    var s = (name || "").trim();
+    return (Array.from ? Array.from(s)[0] || "" : s.charAt(0)).toUpperCase();
+  }
+  function read(nodes) {
+    return [].map.call(nodes, function (m) {
+      return { me: m.classList.contains("me"), text: m.querySelector("span").textContent, time: m.querySelector("small").textContent.trim() };
+    });
+  }
 
-  var timers = [], user = false, side = "m";
+  /* the stories: number 0 is the live chat on the page, the others are kept in the headline block (.hl-i) */
+  var hl = document.getElementById("hl");
+  var items = hl ? [].slice.call(hl.querySelectorAll(".hl-i")) : [];
+  var stories = items.map(function (it, i) {
+    if (i === 0) return { name: who ? who.textContent.trim() : "", ex: exEl ? exEl.textContent : "", look: el.getAttribute("data-style"), msgs: read(list.querySelectorAll(".fc-m")) };
+    var nm = it.querySelector(".nm"), ex = it.querySelector(".ex");
+    return { name: nm ? nm.textContent.trim() : "", ex: ex ? ex.textContent : "", look: it.getAttribute("data-look"), msgs: read(it.querySelectorAll(".chat li")) };
+  });
+  if (!stories.length) stories = [{ name: who ? who.textContent.trim() : "", ex: "", msgs: read(list.querySelectorAll(".fc-m")) }];
+  var msgs = stories[0].msgs.slice();
+  if (who && ini) ini.textContent = initial(who.textContent);
+
+  /* user: the reader has typed a message of their own (the demo stops for good); done: the chat has been typed to the end */
+  var timers = [], user = false, side = "m", cur = 0, onscreen = false, done = false;
   function add(m) {
     var d = document.createElement("div");
     d.className = "fc-m " + (m.me ? "me" : "th");
@@ -55,13 +82,14 @@
     list.scrollTop = list.scrollHeight;
   }
   function clear() { timers.forEach(clearTimeout); timers = []; }
-  function showAll() { clear(); list.innerHTML = ""; msgs.forEach(add); }
+  function showAll() { clear(); list.innerHTML = ""; msgs.forEach(add); done = true; }
+  /* types the chat once; leaving the screen halfway starts it again from the top next time, finishing it leaves the whole chat in place */
   function play() {
-    clear(); list.innerHTML = "";
+    clear(); list.innerHTML = ""; done = false;
     var i = 0;
     (function next() {
       if (user) return;
-      if (i >= msgs.length) { timers.push(setTimeout(play, 4200)); return; }
+      if (i >= msgs.length) { done = true; return; }
       var m = msgs[i++];
       if (!m.me) {
         var dots = document.createElement("div");
@@ -73,33 +101,39 @@
     })();
   }
 
-  if (el.hasAttribute("data-animate") && !reduce) {
+  var animate = el.hasAttribute("data-animate") && !reduce;
+  if (animate) {
+    list.innerHTML = "";
+    list.removeAttribute("data-static");
     if ("IntersectionObserver" in window) {
       /* type only while the chat is on screen */
       new IntersectionObserver(function (es) {
-        if (user) return;
-        if (es[es.length - 1].isIntersecting) play(); else clear();
+        onscreen = es[es.length - 1].isIntersecting;
+        if (user || done) return;
+        if (onscreen) play(); else clear();
       }, { threshold: 0.25 }).observe(el);
-    } else play();
-  } else showAll();
+    } else { onscreen = true; play(); }
+  } else { list.removeAttribute("data-static"); showAll(); }
 
   /* composer: write as "me" or "them". The first message of your own stops the demo and keeps the whole example. */
+  var resetComposer = function () {};
   if (form) {
     form.hidden = false;
     var input = form.querySelector("input"), toggles = form.querySelectorAll(".fc-w button");
+    var pressSide = function (b) {
+      side = b.getAttribute("data-w");
+      [].forEach.call(toggles, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    };
     [].forEach.call(toggles, function (b) {
-      b.addEventListener("click", function () {
-        side = b.getAttribute("data-w");
-        [].forEach.call(toggles, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        input.focus();
-      });
+      b.addEventListener("click", function () { pressSide(b); input.focus(); });
     });
+    resetComposer = function () { input.value = ""; if (toggles.length) pressSide(toggles[0]); };
     var go = form.querySelector("button.go");
     if (go) go.innerHTML = icon(SEND, 18);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var v = input.value.trim();
-      if (!v) return;
+      if (!v) { input.value = ""; return; }
       if (!user) { user = true; showAll(); }
       var last = msgs.length ? msgs[msgs.length - 1].time : "09:12";
       var p = last.split(":"), mins = (+p[0]) * 60 + (+p[1]) + 2;
@@ -108,17 +142,51 @@
     });
   }
 
-  /* look switcher: Ink, Riso, Mono */
+  /* story picker: Battery, Sam, Coach, Landlord, Boss. Switching drops what you typed and starts the other chat;
+     picking the chat that is already open plays it again. */
+  var pick = document.querySelector(".pick");
+  if (pick && items.length > 1) {
+    hl.classList.add("js");
+    var pbs = [];
+    var setStory = function (i) {
+      if (i === cur && user) return;
+      cur = i; user = false; clear();
+      hl.classList.add("sw");
+      items.forEach(function (it, k) { it.classList.toggle("on", k === i); });
+      pbs.forEach(function (x, k) { x.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      var s = stories[i];
+      if (who) who.textContent = s.name;
+      if (ini) ini.textContent = initial(s.name);
+      if (s.look) { el.setAttribute("data-style", s.look); syncTabs(); } /* each story is another "app" */
+      if (exEl && s.ex) exEl.textContent = s.ex;
+      msgs = s.msgs.slice();
+      resetComposer();
+      if (!animate) showAll();
+      else if (onscreen) play();
+      else { list.innerHTML = ""; done = false; } /* typed when the chat scrolls into view */
+    };
+    stories.forEach(function (s, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = s.name;
+      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      b.addEventListener("click", function () { setStory(i); });
+      pick.appendChild(b); pbs.push(b);
+    });
+    pick.hidden = false;
+  }
+
+  /* look switcher: Ink, Riso, Mono (the story looks are not in it, so none is pressed while a story look is on) */
   var tabs = document.querySelector('.fc-tabs[data-for="#demo"]');
+  var bs = tabs ? tabs.querySelectorAll("button") : [];
+  function syncTabs() {
+    [].forEach.call(bs, function (x) { x.setAttribute("aria-pressed", el.getAttribute("data-style") === x.getAttribute("data-s") ? "true" : "false"); });
+  }
   if (tabs) {
     tabs.hidden = false;
-    var bs = tabs.querySelectorAll("button");
+    syncTabs();
     [].forEach.call(bs, function (b) {
-      b.setAttribute("aria-pressed", el.getAttribute("data-style") === b.getAttribute("data-s") ? "true" : "false");
-      b.addEventListener("click", function () {
-        el.setAttribute("data-style", b.getAttribute("data-s"));
-        [].forEach.call(bs, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-      });
+      b.addEventListener("click", function () { el.setAttribute("data-style", b.getAttribute("data-s")); syncTabs(); });
     });
   }
 })();

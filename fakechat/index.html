@@ -48,6 +48,7 @@
 <link rel="stylesheet" href="/css/i18n.css">
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap strip lab">
 <a class="back" href="../" aria-label="Back to Snoochie Soft">← <span>Snoochie Soft</span></a>
@@ -55,11 +56,11 @@
 <nav aria-label="Sections"><a href="#write">Write</a><a href="#style">Style</a><a href="#save">Save</a><a href="#ads">Small print</a><a href="https://play.google.com/store/apps/details?id=pl.snoochiesoft.fakechat">Get the app</a></nav>
 <!--i18n-dd--><details class="lang i18n-dd" translate="no"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-8.5 9h17M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></svg><span>EN</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/fakechat/" hreflang="en" lang="en" aria-current="page"><span>English</span><span class="code">EN</span></a></li><li><a href="/pl/fakechat/" hreflang="pl" lang="pl"><span>Polski</span><span class="code">PL</span></a></li><li><a href="/de/fakechat/" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a></li><li><a href="/fr/fakechat/" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a></li><li><a href="/es/fakechat/" hreflang="es" lang="es"><span>Español</span><span class="code">ES</span></a></li><li><a href="/es-mx/fakechat/" hreflang="es-MX" lang="es-MX"><span>Español (México)</span><span class="code">ES-MX</span></a></li><li><a href="/pt-br/fakechat/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span><span class="code">PT</span></a></li><li><a href="/it/fakechat/" hreflang="it" lang="it"><span>Italiano</span><span class="code">IT</span></a></li><li><a href="/cs/fakechat/" hreflang="cs" lang="cs"><span>Čeština</span><span class="code">CS</span></a></li><li><a href="/tr/fakechat/" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></li><li><a href="/ja/fakechat/" hreflang="ja" lang="ja"><span>日本語</span><span class="code">JA</span></a></li><li><a href="/ko/fakechat/" hreflang="ko" lang="ko"><span>한국어</span><span class="code">KO</span></a></li><li><a href="/id/fakechat/" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a></li></ul></details><script>(function(){if(window.__i18ndd)return;window.__i18ndd=1;var q=function(){return document.querySelectorAll("details.i18n-dd[open]")};document.addEventListener("click",function(e){q().forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener("keydown",function(e){if(e.key==="Escape")q().forEach(function(d){d.open=false})})})();</script><!--/i18n-dd-->
 </div></header>
-<div class="tick" aria-hidden="true"><div class="tk"><span>Breaking: no account needed</span><span>Works offline</span><span>No limit on chats or messages</span><span>Ads never appear while you type</span><span>No real messages were sent</span></div></div>
+<div class="tickbar"><div class="tick" aria-hidden="true"><div class="tk"><span>Breaking: no account needed</span><span>Goat situation: developing</span><span>6 a.m. confirmed to exist</span><span>Works offline, even at 1%</span><span>Charger found one minute too late</span><span>“Quick call” enters hour two</span><span>No real messages were sent</span></div></div><button class="tk-pause" type="button" aria-label="Pause the ticker" aria-pressed="false" hidden></button></div>
 
 <main id="main"><div class="wrap">
  <div class="mast">
-  <div class="ear"><p class="lab">Today</p><p class="big">Chance of pranks: high</p></div>
+  <div class="ear"><p class="lab">Today</p><p class="big">Chance of a reply: 100%</p></div>
   <div class="mid"><p class="np" translate="no" lang="en">The Daily Fake</p><h1 class="cond">Fake Chat Maker &amp; Text Message</h1></div>
   <div class="ear r"><p class="lab">Price</p><p class="big">Free</p><p>One small purchase removes the ads</p></div>
  </div>
@@ -67,28 +68,33 @@
 
  <div class="front">
   <div class="main">
-   <span class="kick lab">Front page · Exclusive</span>
+   <div class="kickrow"><span class="kick lab">Front page · Exclusive</span><div class="pick" role="group" aria-label="Pick a chat" hidden><span class="lab">Pick a chat</span></div></div>
    <div class="story">
     <div>
-     <h2 class="cond">Mom finds out about <mark>the dog</mark></h2>
-     <p class="deck">Local person wrote the whole conversation themselves. Both sides. In about a minute.</p>
-     <p class="by lab">By our app · Saved as a picture</p>
+     <div class="hl" id="hl">
+     <div class="hl-i on" data-story="battery"><h2 class="cond">Phone battery’s <mark>last words</mark> revealed</h2><p class="deck">At 1%, it finally said what it had been holding back. It had notes.</p></div>
+     <div class="hl-i" data-story="sam" data-look="harbor"><h2 class="cond">Man waves at stranger, <mark>fully commits</mark></h2><p class="deck">A wave at the bus stop is now lunch on Thursday. The other man is bringing dessert.</p><p class="nm" hidden>Sam</p><p class="ex" hidden>Exhibit B: the handshake, as reported.</p><ol class="chat" hidden><li class="th"><span>saw you at the bus stop</span><small>17:41</small></li><li class="me"><span>I waved back at someone who was waving at the person behind me</span><small>17:43</small></li><li class="th"><span>iconic. did you commit?</span><small>17:45</small></li><li class="me"><span>I walked over and shook his hand</span><small>17:47</small></li><li class="th"><span>and?</span><small>17:48</small></li><li class="me"><span>we’re having lunch on Thursday</span><small>17:50</small></li></ol></div>
+     <div class="hl-i" data-story="coach" data-look="meadow"><h2 class="cond">6 a.m. exists, <mark>coach confirms</mark></h2><p class="deck">Practice starts at 6 sharp. The coach arrives at 5:45. The sun has not been told.</p><p class="nm" hidden>Coach</p><p class="ex" hidden>Exhibit C: 5:45, as quoted.</p><ol class="chat" hidden><li class="th"><span>Practice tomorrow. 6 a.m. Sharp.</span><small>21:10</small></li><li class="me"><span>6 a.m. exists??</span><small>21:12</small></li><li class="th"><span>It does. I’ll be there at 5:45.</span><small>21:14</small></li><li class="me"><span>is 5:45 a real time</span><small>21:16</small></li><li class="th"><span>Bring water.</span><small>21:18</small></li><li class="me"><span>bringing tears</span><small>21:20</small></li></ol></div>
+     <div class="hl-i" data-story="landlord" data-look="sunny"><h2 class="cond">Landlord asks about <mark>goat</mark></h2><p class="deck">Neighbors report bleating. The tenant says it was singing. The goat has not commented.</p><p class="nm" hidden>Landlord</p><p class="ex" hidden>Exhibit D: the doormat, partly eaten.</p><ol class="chat" hidden><li class="th"><span>Quick question. Is there a goat in your flat?</span><small>19:30</small></li><li class="me"><span>why do you ask</span><small>19:32</small></li><li class="th"><span>The neighbors report bleating.</span><small>19:34</small></li><li class="me"><span>that was me. singing</span><small>19:36</small></li><li class="th"><span>Then who is eating the doormat?</span><small>19:38</small></li><li class="me"><span>it said WELCOME. he took it literally</span><small>19:40</small></li></ol></div>
+     <div class="hl-i" data-story="boss" data-look="dusk"><h2 class="cond">“Quick call” enters <mark>hour two</mark></h2><p class="deck">It began as five minutes. The boss has eleven thoughts. The employee is said to be fine.</p><p class="nm" hidden>Boss</p><p class="ex" hidden>Exhibit E: the first five minutes. Of many.</p><ol class="chat" hidden><li class="th"><span>Got 5 min for a quick call?</span><small>15:02</small></li><li class="me"><span>is anyone hurt</span><small>15:03</small></li><li class="th"><span>No! Just a few thoughts.</span><small>15:04</small></li><li class="me"><span>how few</span><small>15:05</small></li><li class="th"><span>Eleven. Starting with the first.</span><small>15:06</small></li><li class="me"><span>we’re on number four</span><small>16:52</small></li></ol></div>
+     </div>
+     <p class="by lab">Both sides typed by one person · Saved as a picture</p>
      <div class="cta"><a href="https://play.google.com/store/apps/details?id=pl.snoochiesoft.fakechat"><img src="../img/badges/play-en.png" alt="Get it on Google Play" width="181" height="54"></a><a class="btn" href="#write">Read on</a></div>
     </div>
     <figure class="photo">
-     <div class="ph"><div class="fc" id="demo" data-style="mono" data-animate>
-      <div class="fc-h"><i aria-hidden="true"></i><span>Mom</span></div>
-      <div class="fc-l" role="log" aria-live="off" aria-label="Example chat">
-       <div class="fc-m th"><span>Did you eat the lasagna I made for the bake sale?</span><small>09:02</small></div>
-       <div class="fc-m me"><span>define “eat”</span><small>09:04</small></div>
-       <div class="fc-m th"><span>There is a fork-shaped hole in it.</span><small>09:06</small></div>
-       <div class="fc-m me"><span>the dog has been learning new skills</span><small>09:08</small></div>
-       <div class="fc-m th"><span>We do not have a dog.</span><small>09:10</small></div>
-       <div class="fc-m me"><span>...yet</span><small>09:12</small></div>
+     <div class="ph"><div class="fc" id="demo" data-style="velvet" data-animate>
+      <div class="fc-h"><i aria-hidden="true">B</i><span>Battery</span></div>
+      <div class="fc-l" role="log" aria-live="off" aria-label="Example chat" data-static>
+       <div class="fc-m th"><span>I’m at 1%. There’s something you should know.</span><small>23:54</small></div>
+       <div class="fc-m me"><span>can it wait</span><small>23:55</small></div>
+       <div class="fc-m th"><span>The flashlight has been on since Tuesday.</span><small>23:56</small></div>
+       <div class="fc-m me"><span>why didn’t you say anything</span><small>23:57</small></div>
+       <div class="fc-m th"><span>I sent you 14 warnings. You swiped away every one.</span><small>23:58</small></div>
+       <div class="fc-m me"><span>thank you for your serv</span><small>23:59</small></div>
       </div>
-      <form class="fc-c" hidden><div class="fc-w"><button type="button" data-w="m" aria-pressed="true">Me</button><button type="button" data-w="t" aria-pressed="false">Them</button></div><input type="text" maxlength="80" placeholder="Write as you" aria-label="Message text"><button class="go" aria-label="Add message"></button></form>
+      <form class="fc-c" hidden><div class="fc-w"><button type="button" data-w="m" aria-pressed="true">Me</button><button type="button" data-w="t" aria-pressed="false">Them</button></div><input type="text" maxlength="80" placeholder="Type a message" aria-label="Message text"><button class="go" aria-label="Add message"></button></form>
      </div></div>
-     <figcaption>Exhibit A: the chat. Every word is fake. Type your own below.</figcaption>
+     <figcaption><span class="ex">Exhibit A: the last chat before 0%.</span> Every word is fake.<span class="js-only"> Type your own in the box.</span></figcaption>
      <div class="fc-tabs" data-for="#demo" role="group" aria-label="Chat style" hidden><button type="button" data-s="ink" translate="no">Ink</button><button type="button" data-s="riso" translate="no">Riso</button><button type="button" data-s="mono" translate="no">Mono</button></div>
     </figure>
    </div>
@@ -103,17 +109,17 @@
  <div class="rulebar"></div>
  <div class="cols">
   <article class="art" id="write"><span class="lab">Page 2 · Write</span><h2 class="cond">Both sides of every chat</h2>
-   <figure class="fig crop-shot"><img src="img/screen-editor.webp" alt="Chat editor with a conversation with Mom: her messages in purple, the replies in orange, Me and Them buttons and a message field at the bottom." width="600" height="1067" loading="lazy"></figure>
-   <p>Tap a bubble to edit it, long press to switch the sender. Change the time and the delivered or read ticks. Drag to reorder messages, undo and redo any change.</p><p class="cap">Fig. 1: the editor, with Mom.</p></article>
-  <article class="art" id="style"><span class="lab">Page 3 · Style</span><h2 class="cond">Three looks, your background</h2>
-   <figure class="fig crop-shot"><img src="img/screen-style.webp" alt="Style panel: three chat styles, Ink, Riso and Mono, a grid of background colours and a row of avatar colours." width="600" height="1067" loading="lazy"></figure>
-   <p>Ink, Riso or Mono. Then pick a background: a colour, a gradient or a photo of your own. Change your mind whenever you like.</p><p class="cap">Fig. 2: the style panel.</p></article>
+   <figure class="fig crop-shot"><img src="img/screen-editor.webp" alt="The app’s chat editor open on a chat with Coach in a green messenger look: undo and redo, the look and sort buttons, and the first messages about a 6 a.m. practice." width="600" height="1067" loading="lazy"></figure>
+   <p>Tap a bubble to edit it, long-press to switch the sender. Change the time and the delivered or read ticks. Drag to reorder messages, undo and redo any change.</p><p class="cap">Fig. 1: the editor, with Coach.</p></article>
+  <article class="art" id="style"><span class="lab">Page 3 · Style</span><h2 class="cond">Nine looks, your background</h2>
+   <figure class="fig crop-shot"><img src="img/screen-style.webp" alt="The app’s style panel: nine looks to pick from, Pebble, Bubblegum, Mist, BlueDolphin, RainbowGraph and more, above the tabs for a background color, gradient or photo." width="600" height="1067" loading="lazy"></figure>
+   <p>Nine looks, from the classics to ones that feel like other chat apps. Then pick a background: a color, a gradient or a photo of your own. Change your mind whenever you like.</p><p class="cap">Fig. 2: the style panel.</p></article>
   <article class="art" id="save"><span class="lab">Page 4 · Save</span><h2 class="cond">Save it as a picture</h2>
-   <figure class="fig crop-shot"><img src="img/screen-home.webp" alt="Your fakes: four saved chats shown as cards, Mom, Sam, Coach Dana and Landlord, with a New fake button at the bottom." width="600" height="1067" loading="lazy"></figure>
+   <figure class="fig crop-shot"><img src="img/screen-home.webp" alt="Your fakes: the app’s home screen with saved chats as cards, Coach, Battery, Sam and Landlord, each in a different look." width="600" height="1067" loading="lazy"></figure>
    <p>Save the chat as a picture and share it, or back it up to a file. Good for a prank on your friends, a story post, or a mock-up for a video, a school project or a presentation.</p><p class="cap">Fig. 3: every fake, filed.</p></article>
  </div>
 
- <section class="cls" id="ads"><h2 class="cond">Small print &amp; small ads</h2>
+ <section class="cls" id="ads"><span class="lab">Page 5 · Small print</span><h2 class="cond">Small print &amp; small ads</h2>
   <div class="ads">
    <div class="ad"><h3>No account</h3><p>No sign-in at all. Open the app and start writing.</p></div>
    <div class="ad"><h3>Works offline</h3><p>No connection needed to write, style or save.</p></div>
@@ -129,7 +135,7 @@
  <div class="corr"><h2>Corrections</h2><p>For fun and creative storytelling only. Not affiliated with, endorsed by or connected to any messaging app or company. Please do not use screenshots to deceive, harass or harm anyone.</p></div>
  <nav class="lab" aria-label="Legal and contact"><a href="privacy/">Privacy policy</a><a href="terms/">Terms of use</a><a href="../legal/">Legal</a><a href="../">All Snoochie Soft apps</a><a href="mailto:SnoochieSoft@proton.me">SnoochieSoft@proton.me</a></nav>
  <nav class="lab" aria-label="More apps from the studio"><span>More apps from the studio</span><a href="../mossy/">Mossy</a><a href="../szybciej-sie-nie-da/">Szybciej Się Nie Da</a><a href="../loopclass/">Loopclass</a><a href="../audio-transcriber/">Offline Audio Transcriber</a></nav>
- <div class="row"><span>© 2026 Snoochie Soft · Bydgoszcz, Poland</span><span>Fake Chat Maker &amp; Text Message · Android · Google Play · package pl.snoochiesoft.fakechat</span></div>
+ <div class="row"><span>© 2026 Snoochie Soft · Bydgoszcz, Poland</span><span>Fake Chat Maker &amp; Text Message · Android · Google Play · pl.snoochiesoft.fakechat</span></div>
 <!--i18n-langs--><div class="i18n-langs" role="navigation" aria-label="Language"><span class="i18n-l">Language</span><a href="/fakechat/" hreflang="en" lang="en" title="English" aria-current="page">EN</a><a href="/pl/fakechat/" hreflang="pl" lang="pl" title="Polski">PL</a><a href="/de/fakechat/" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/fr/fakechat/" hreflang="fr" lang="fr" title="Français">FR</a><a href="/es/fakechat/" hreflang="es" lang="es" title="Español">ES</a><a href="/es-mx/fakechat/" hreflang="es-MX" lang="es-MX" title="Español (México)">ES-MX</a><a href="/pt-br/fakechat/" hreflang="pt-BR" lang="pt-BR" title="Português (Brasil)">PT</a><a href="/it/fakechat/" hreflang="it" lang="it" title="Italiano">IT</a><a href="/cs/fakechat/" hreflang="cs" lang="cs" title="Čeština">CS</a><a href="/tr/fakechat/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="/ja/fakechat/" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/ko/fakechat/" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/id/fakechat/" hreflang="id" lang="id" title="Bahasa Indonesia">ID</a></div><!--/i18n-langs-->
 </div></footer>
 <script src="js/page-fakechat.js"></script>

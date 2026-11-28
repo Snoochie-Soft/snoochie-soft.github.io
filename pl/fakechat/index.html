@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="/css/i18n.css">
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="/pl/fakechat/#main">Przejdź do treści</a>
 <header><div class="wrap strip lab">
 <a class="back" href="/pl/" aria-label="Wróć do Snoochie Soft">← <span>Snoochie Soft</span></a>
@@ -56,11 +57,11 @@
 <nav aria-label="Sekcje"><a href="/pl/fakechat/#write">Pisz</a><a href="/pl/fakechat/#style">Styl</a><a href="/pl/fakechat/#save">Zapisz</a><a href="/pl/fakechat/#ads">Drobny druk</a><a href="https://play.google.com/store/apps/details?id=pl.snoochiesoft.fakechat">Pobierz apkę</a></nav>
 <!--i18n-dd--><details class="lang i18n-dd" translate="no"><summary aria-label="Język: Polski"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-8.5 9h17M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></svg><span>PL</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/fakechat/" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a></li><li><a href="/pl/fakechat/" hreflang="pl" lang="pl" aria-current="page"><span>Polski</span><span class="code">PL</span></a></li><li><a href="/de/fakechat/" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a></li><li><a href="/fr/fakechat/" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a></li><li><a href="/es/fakechat/" hreflang="es" lang="es"><span>Español</span><span class="code">ES</span></a></li><li><a href="/es-mx/fakechat/" hreflang="es-MX" lang="es-MX"><span>Español (México)</span><span class="code">ES-MX</span></a></li><li><a href="/pt-br/fakechat/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span><span class="code">PT</span></a></li><li><a href="/it/fakechat/" hreflang="it" lang="it"><span>Italiano</span><span class="code">IT</span></a></li><li><a href="/cs/fakechat/" hreflang="cs" lang="cs"><span>Čeština</span><span class="code">CS</span></a></li><li><a href="/tr/fakechat/" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></li><li><a href="/ja/fakechat/" hreflang="ja" lang="ja"><span>日本語</span><span class="code">JA</span></a></li><li><a href="/ko/fakechat/" hreflang="ko" lang="ko"><span>한국어</span><span class="code">KO</span></a></li><li><a href="/id/fakechat/" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a></li></ul></details><script>(function(){if(window.__i18ndd)return;window.__i18ndd=1;var q=function(){return document.querySelectorAll("details.i18n-dd[open]")};document.addEventListener("click",function(e){q().forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener("keydown",function(e){if(e.key==="Escape")q().forEach(function(d){d.open=false})})})();</script><!--/i18n-dd-->
 </div></header>
-<div class="tick" aria-hidden="true"><div class="tk"><span>Ostatnie wieści: konto niepotrzebne</span><span>Działa offline</span><span>Bez limitu czatów i wiadomości</span><span>Reklamy nigdy nie pojawiają się podczas pisania</span><span>Żadna prawdziwa wiadomość nie została wysłana</span></div></div>
+<div class="tickbar"><div class="tick" aria-hidden="true"><div class="tk"><span>Ostatnie wieści: konto niepotrzebne</span><span>Sytuacja z kozą: rozwojowa</span><span>Istnienie godziny 6 rano potwierdzone</span><span>Działa offline, nawet na 1%</span><span>Ładowarka znaleziona minutę za późno</span><span>„Krótka rozmowa” wchodzi w drugą godzinę</span><span>Żadna prawdziwa wiadomość nie została wysłana</span></div></div><button class="tk-pause" type="button" aria-label="Zatrzymaj pasek wiadomości" aria-pressed="false" hidden></button></div>
 
 <main id="main"><div class="wrap">
  <div class="mast">
-  <div class="ear"><p class="lab">Dziś</p><p class="big">Szansa na żarty: wysoka</p></div>
+  <div class="ear"><p class="lab">Dziś</p><p class="big">Szansa na odpowiedź: 100%</p></div>
   <div class="mid"><p class="np" translate="no" lang="en">The Daily Fake</p><h1 class="cond">Fake Chat Maker &amp; Text Message</h1></div>
   <div class="ear r"><p class="lab">Cena</p><p class="big">Za darmo</p><p>Jeden mały zakup usuwa reklamy</p></div>
  </div>
@@ -68,28 +69,33 @@
 
  <div class="front">
   <div class="main">
-   <span class="kick lab">Pierwsza strona · Wyłącznie u nas</span>
+   <div class="kickrow"><span class="kick lab">Pierwsza strona · Wyłącznie u nas</span><div class="pick" role="group" aria-label="Wybierz czat" hidden><span class="lab">Wybierz czat</span></div></div>
    <div class="story">
     <div>
-     <h2 class="cond">Mama odkrywa prawdę o <mark>psie</mark></h2>
-     <p class="deck">Lokalna osoba napisała całą rozmowę sama. Obie strony. W około minutę.</p>
-     <p class="by lab">Przez naszą aplikację · Zapisane jako obrazek</p>
+     <div class="hl" id="hl">
+     <div class="hl-i on" data-story="battery"><h2 class="cond">Ujawniono <mark>ostatnie słowa</mark> baterii telefonu</h2><p class="deck">Na 1% wreszcie powiedziała, co ją gryzło. Miała notatki.</p></div>
+     <div class="hl-i" data-story="sam" data-look="harbor"><h2 class="cond">Pomachał nieznajomemu, <mark>nie ma odwrotu</mark></h2><p class="deck">Machnięcie na przystanku to teraz obiad w czwartek. Drugi pan przynosi deser.</p><p class="nm" hidden>Sam</p><p class="ex" hidden>Dowód B: uścisk dłoni, według relacji.</p><ol class="chat" hidden><li class="th"><span>widziałem cię na przystanku</span><small>17:41</small></li><li class="me"><span>Odmachałem komuś, kto machał do osoby za mną</span><small>17:43</small></li><li class="th"><span>legenda. poszedłeś na całość?</span><small>17:45</small></li><li class="me"><span>Podszedłem i uścisnąłem mu dłoń</span><small>17:47</small></li><li class="th"><span>i?</span><small>17:48</small></li><li class="me"><span>w czwartek idziemy na obiad</span><small>17:50</small></li></ol></div>
+     <div class="hl-i" data-story="coach" data-look="meadow"><h2 class="cond">Szósta rano istnieje, <mark>potwierdza trener</mark></h2><p class="deck">Trening zaczyna się punktualnie o 6. Trener przychodzi o 5:45. Słońce nie zostało poinformowane.</p><p class="nm" hidden>Trener</p><p class="ex" hidden>Dowód C: 5:45, cytat dosłowny.</p><ol class="chat" hidden><li class="th"><span>Trening jutro. Szósta rano. Punktualnie.</span><small>21:10</small></li><li class="me"><span>szósta rano istnieje??</span><small>21:12</small></li><li class="th"><span>Istnieje. Będę o 5:45.</span><small>21:14</small></li><li class="me"><span>czy 5:45 to w ogóle godzina</span><small>21:16</small></li><li class="th"><span>Weź wodę.</span><small>21:18</small></li><li class="me"><span>zabieram łzy</span><small>21:20</small></li></ol></div>
+     <div class="hl-i" data-story="landlord" data-look="sunny"><h2 class="cond">Właściciel pyta o <mark>kozę</mark></h2><p class="deck">Sąsiedzi zgłaszają beczenie. Lokator twierdzi, że śpiewał. Koza nie komentuje.</p><p class="nm" hidden>Właściciel</p><p class="ex" hidden>Dowód D: wycieraczka, częściowo zjedzona.</p><ol class="chat" hidden><li class="th"><span>Krótkie pytanie. Czy ma Pan w mieszkaniu kozę?</span><small>19:30</small></li><li class="me"><span>a czemu pan pyta</span><small>19:32</small></li><li class="th"><span>Sąsiedzi zgłaszają beczenie.</span><small>19:34</small></li><li class="me"><span>to ja. śpiewałem</span><small>19:36</small></li><li class="th"><span>Więc kto zjada wycieraczkę?</span><small>19:38</small></li><li class="me"><span>pisało WITAJ. potraktował to dosłownie</span><small>19:40</small></li></ol></div>
+     <div class="hl-i" data-story="boss" data-look="dusk"><h2 class="cond">„Krótka rozmowa” wchodzi w <mark>drugą godzinę</mark></h2><p class="deck">Zaczęło się od pięciu minut. Szef ma jedenaście przemyśleń. Pracownik podobno ma się dobrze.</p><p class="nm" hidden>Szef</p><p class="ex" hidden>Dowód E: pierwsze pięć minut. Z wielu.</p><ol class="chat" hidden><li class="th"><span>Masz 5 minut na krótką rozmowę?</span><small>15:02</small></li><li class="me"><span>czy ktoś ucierpiał</span><small>15:03</small></li><li class="th"><span>Nie! Tylko kilka przemyśleń.</span><small>15:04</small></li><li class="me"><span>ile to kilka</span><small>15:05</small></li><li class="th"><span>Jedenaście. Zaczynając od pierwszego.</span><small>15:06</small></li><li class="me"><span>jesteśmy przy czwartym</span><small>16:52</small></li></ol></div>
+     </div>
+     <p class="by lab">Obie strony pisze jedna osoba · Zapisane jako obrazek</p>
      <div class="cta"><a href="https://play.google.com/store/apps/details?id=pl.snoochiesoft.fakechat"><img src="../img/badges/play-pl.png" alt="Pobierz z Google Play" width="181" height="54"></a><a class="btn" href="/pl/fakechat/#write">Czytaj dalej</a></div>
     </div>
     <figure class="photo">
-     <div class="ph"><div class="fc" id="demo" data-style="mono" data-animate>
-      <div class="fc-h"><i aria-hidden="true"></i><span>Mama</span></div>
-      <div class="fc-l" role="log" aria-live="off" aria-label="Przykładowy czat">
-       <div class="fc-m th"><span>Czy ktoś zjadł lasagne, którą zrobiłam na kiermasz?</span><small>09:02</small></div>
-       <div class="fc-m me"><span>zdefiniuj „zjadł”</span><small>09:04</small></div>
-       <div class="fc-m th"><span>W środku jest dziura w kształcie widelca.</span><small>09:06</small></div>
-       <div class="fc-m me"><span>pies uczy się nowych umiejętności</span><small>09:08</small></div>
-       <div class="fc-m th"><span>Nie mamy psa.</span><small>09:10</small></div>
-       <div class="fc-m me"><span>...jeszcze</span><small>09:12</small></div>
+     <div class="ph"><div class="fc" id="demo" data-style="velvet" data-animate>
+      <div class="fc-h"><i aria-hidden="true">B</i><span>Bateria</span></div>
+      <div class="fc-l" role="log" aria-live="off" aria-label="Przykładowy czat" data-static>
+       <div class="fc-m th"><span>Mam 1%. Muszę ci coś powiedzieć.</span><small>23:54</small></div>
+       <div class="fc-m me"><span>czy to może poczekać</span><small>23:55</small></div>
+       <div class="fc-m th"><span>Latarka jest włączona od wtorku.</span><small>23:56</small></div>
+       <div class="fc-m me"><span>czemu nic nie mówiłaś</span><small>23:57</small></div>
+       <div class="fc-m th"><span>Wysłałam ci 14 ostrzeżeń. Każde odrzuciłeś.</span><small>23:58</small></div>
+       <div class="fc-m me"><span>dziękuję za służb</span><small>23:59</small></div>
       </div>
-      <form class="fc-c" hidden><div class="fc-w"><button type="button" data-w="m" aria-pressed="true">Ja</button><button type="button" data-w="t" aria-pressed="false">Ktoś</button></div><input type="text" maxlength="80" placeholder="Pisz jako ty" aria-label="Treść wiadomości"><button class="go" aria-label="Dodaj wiadomość"></button></form>
+      <form class="fc-c" hidden><div class="fc-w"><button type="button" data-w="m" aria-pressed="true">Ja</button><button type="button" data-w="t" aria-pressed="false">Ktoś</button></div><input type="text" maxlength="80" placeholder="Wpisz wiadomość" aria-label="Treść wiadomości"><button class="go" aria-label="Dodaj wiadomość"></button></form>
      </div></div>
-     <figcaption>Dowód A: czat. Każde słowo jest fałszywe. Wpisz własne poniżej.</figcaption>
+     <figcaption><span class="ex">Dowód A: ostatni czat przed 0%.</span> Każde słowo jest fałszywe.<span class="js-only"> Wpisz własne w polu.</span></figcaption>
      <div class="fc-tabs" data-for="#demo" role="group" aria-label="Styl czatu" hidden><button type="button" data-s="ink" translate="no">Ink</button><button type="button" data-s="riso" translate="no">Riso</button><button type="button" data-s="mono" translate="no">Mono</button></div>
     </figure>
    </div>
@@ -104,17 +110,17 @@
  <div class="rulebar"></div>
  <div class="cols">
   <article class="art" id="write"><span class="lab">Strona 2 · Pisz</span><h2 class="cond">Obie strony każdej rozmowy</h2>
-   <figure class="fig crop-shot"><img src="img/screen-editor.webp" alt="Edytor czatu z rozmową z Mom: jej wiadomości na fioletowo, odpowiedzi na pomarańczowo, przyciski Me i Them oraz pole wiadomości na dole." width="600" height="1067" loading="lazy"></figure>
-   <p>Stuknij dymek, by go edytować, przytrzymaj, by zmienić nadawcę. Zmieniaj godzinę oraz znaczniki dostarczenia i odczytu. Przeciągaj, by zmienić kolejność wiadomości, cofaj i ponawiaj każdą zmianę.</p><p class="cap">Rys. 1: edytor, rozmowa z Mom.</p></article>
-  <article class="art" id="style"><span class="lab">Strona 3 · Styl</span><h2 class="cond">Trzy style, twoje tło</h2>
-   <figure class="fig crop-shot"><img src="img/screen-style.webp" alt="Panel stylu: trzy style czatu, Ink, Riso i Mono, siatka kolorów tła i rząd kolorów awatarów." width="600" height="1067" loading="lazy"></figure>
-   <p>Ink, Riso albo Mono. Potem wybierz tło: kolor, gradient albo własne zdjęcie. Możesz zmienić zdanie, kiedy chcesz.</p><p class="cap">Rys. 2: panel stylu.</p></article>
+   <figure class="fig crop-shot"><img src="img/screen-editor.webp" alt="Edytor czatu w aplikacji otwarty na rozmowie z Trenerem w zielonym stylu komunikatora: cofnij i ponów, przyciski stylu i sortowania oraz pierwsze wiadomości o treningu o 6 rano." width="600" height="1067" loading="lazy"></figure>
+   <p>Stuknij dymek, by go edytować, przytrzymaj, by zmienić nadawcę. Zmieniaj godzinę oraz znaczniki dostarczenia i odczytu. Przeciągaj, by zmienić kolejność wiadomości, cofaj i ponawiaj każdą zmianę.</p><p class="cap">Rys. 1: edytor, rozmowa z Trenerem.</p></article>
+  <article class="art" id="style"><span class="lab">Strona 3 · Styl</span><h2 class="cond">Dziewięć stylów, twoje tło</h2>
+   <figure class="fig crop-shot"><img src="img/screen-style.webp" alt="Panel stylu w aplikacji: dziewięć stylów do wyboru, Pebble, Bubblegum, Mist, BlueDolphin, RainbowGraph i inne, nad zakładkami z kolorem tła, gradientem lub zdjęciem." width="600" height="1067" loading="lazy"></figure>
+   <p>Dziewięć stylów, od klasyków po takie, które wyglądają jak inne komunikatory. Potem wybierz tło: kolor, gradient albo własne zdjęcie. Możesz zmienić zdanie, kiedy chcesz.</p><p class="cap">Rys. 2: panel stylu.</p></article>
   <article class="art" id="save"><span class="lab">Strona 4 · Zapisz</span><h2 class="cond">Zapisz jako obrazek</h2>
-   <figure class="fig crop-shot"><img src="img/screen-home.webp" alt="Your fakes: cztery zapisane czaty w postaci kart, Mom, Sam, Coach Dana i Landlord, z przyciskiem New fake na dole." width="600" height="1067" loading="lazy"></figure>
+   <figure class="fig crop-shot"><img src="img/screen-home.webp" alt="Twoje podróbki: ekran główny aplikacji z zapisanymi czatami jako kartami, Trener, Bateria, Sam i Właściciel, każdy w innym stylu." width="600" height="1067" loading="lazy"></figure>
    <p>Zapisz rozmowę jako obrazek i udostępnij ją albo zrób kopię zapasową do pliku. Dobre na żart dla znajomych, post z opowieścią albo makietę do filmu, projektu szkolnego czy prezentacji.</p><p class="cap">Rys. 3: każda podróbka w aktach.</p></article>
  </div>
 
- <section class="cls" id="ads"><h2 class="cond">Drobny druk i drobne ogłoszenia</h2>
+ <section class="cls" id="ads"><span class="lab">Strona 5 · Drobny druk</span><h2 class="cond">Drobny druk i drobne ogłoszenia</h2>
   <div class="ads">
    <div class="ad"><h3>Bez konta</h3><p>Żadnego logowania. Otwórz aplikację i zacznij pisać.</p></div>
    <div class="ad"><h3>Działa offline</h3><p>Do pisania, stylizowania i zapisywania nie trzeba internetu.</p></div>
@@ -130,7 +136,7 @@
  <div class="corr"><h2>Sprostowania</h2><p>Wyłącznie dla zabawy i twórczego opowiadania historii. Aplikacja nie jest powiązana z żadnym komunikatorem ani firmą, nie jest przez nie wspierana ani z nimi związana. Prosimy nie używać zrzutów ekranu do oszukiwania, nękania ani krzywdzenia kogokolwiek.</p></div>
  <nav class="lab" aria-label="Informacje prawne i kontakt"><a href="/pl/fakechat/privacy/">Polityka prywatności</a><a href="/pl/fakechat/terms/">Warunki korzystania</a><a href="/pl/legal/">Informacje prawne</a><a href="/pl/">Wszystkie aplikacje Snoochie Soft</a><a href="mailto:SnoochieSoft@proton.me">SnoochieSoft@proton.me</a></nav>
  <nav class="lab" aria-label="Więcej aplikacji studia"><span>Więcej aplikacji studia</span><a href="/pl/mossy/">Mossy</a><a href="/pl/szybciej-sie-nie-da/">Szybciej Się Nie Da</a><a href="/pl/loopclass/">Loopclass</a><a href="/pl/audio-transcriber/">Offline Audio Transcriber</a></nav>
- <div class="row"><span>© 2026 Snoochie Soft · Bydgoszcz, Polska</span><span>Fake Chat Maker &amp; Text Message · Android · Google Play · package pl.snoochiesoft.fakechat</span></div>
+ <div class="row"><span>© 2026 Snoochie Soft · Bydgoszcz, Polska</span><span>Fake Chat Maker &amp; Text Message · Android · Google Play · pl.snoochiesoft.fakechat</span></div>
 <!--i18n-langs--><div class="i18n-langs" role="navigation" aria-label="Język"><span class="i18n-l">Język</span><a href="/fakechat/" hreflang="en" lang="en" title="English">EN</a><a href="/pl/fakechat/" hreflang="pl" lang="pl" title="Polski" aria-current="page">PL</a><a href="/de/fakechat/" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/fr/fakechat/" hreflang="fr" lang="fr" title="Français">FR</a><a href="/es/fakechat/" hreflang="es" lang="es" title="Español">ES</a><a href="/es-mx/fakechat/" hreflang="es-MX" lang="es-MX" title="Español (México)">ES-MX</a><a href="/pt-br/fakechat/" hreflang="pt-BR" lang="pt-BR" title="Português (Brasil)">PT</a><a href="/it/fakechat/" hreflang="it" lang="it" title="Italiano">IT</a><a href="/cs/fakechat/" hreflang="cs" lang="cs" title="Čeština">CS</a><a href="/tr/fakechat/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="/ja/fakechat/" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/ko/fakechat/" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/id/fakechat/" hreflang="id" lang="id" title="Bahasa Indonesia">ID</a></div><!--/i18n-langs-->
 </div></footer>
 <script src="js/page-fakechat.js"></script>

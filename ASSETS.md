@@ -16,9 +16,7 @@ New files were resized with `tools/make-images.mjs` (headless Chrome canvas); OG
 - `mossy/img/icon-192.png`, `mossy/img/shots/hub.webp`, `time-blind-holding.webp`, `new-brain-paper.webp`: existing site files (app goldens and hub screenshot), unchanged.
 
 ## SNS-003 Fake Chat Maker
-- `fakechat/img/screen-editor.webp`: store screenshot `E:/Apps/fake-chat-maker/fastlane/metadata/android/en-US/images/phoneScreenshots/01_editor.png`, resized to 600 px.
-- `fakechat/img/screen-style.webp`: store screenshot `.../phoneScreenshots/02_style.png`, resized to 600 px.
-- `fakechat/img/screen-home.webp`: store screenshot `.../phoneScreenshots/04_home.png`, resized to 600 px.
+- `fakechat/img/screen-{editor,style,home}.webp`: captures of the release app on a Galaxy S23 Ultra (28.11.2026; five demo chats imported in five looks), framed like the store shots and resized to 600 px (webp, q82). Sources, raw captures and scripts: `E:/tools/pugwork-scripts/fakechat-screens/` (`prepare.py` crop, `compose.py` frame; not made by `tools/make-images.mjs`).
 - `fakechat/img/icon-192.png`: store icon `E:/Apps/fake-chat-maker/fastlane/metadata/android/en-US/images/icon.png`, resized.
 
 ## SNS-004 Loopclass

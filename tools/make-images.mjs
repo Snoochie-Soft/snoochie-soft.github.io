@@ -16,9 +16,7 @@ const CP = "E:/MOJE PROJEKTY/ChristianPrayiOS/ChristianPrayEveryday/fastlane/met
 
 // [source, target (relative to repo), width, mime]
 const JOBS = [
-  [`${FC}/phoneScreenshots/01_editor.png`, "fakechat/img/screen-editor.webp", 600, "image/webp"],
-  [`${FC}/phoneScreenshots/02_style.png`, "fakechat/img/screen-style.webp", 600, "image/webp"],
-  [`${FC}/phoneScreenshots/04_home.png`, "fakechat/img/screen-home.webp", 600, "image/webp"],
+  // fakechat/img/screen-{editor,style,home}.webp are NOT made here: see ASSETS.md (phone captures composed by E:/tools/pugwork-scripts/fakechat-screens/compose.py)
   [`${FC}/icon.png`, "fakechat/img/icon-192.png", 192, "image/png"],
   [`${LC}/phoneScreenshots/01_light_03_week.png`, "loopclass/img/screen-week.webp", 600, "image/webp"],
   [`${LC}/phoneScreenshots/02_dark_02_today_scrolled.png`, "loopclass/img/screen-today-dark.webp", 600, "image/webp"],

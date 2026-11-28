@@ -49,6 +49,7 @@
 <link rel="stylesheet" href="/css/i18n.css">
 </head>
 <body>
+<script>document.documentElement.classList.add("js")</script>
 <a class="skip" href="/cs/fakechat/#main">Přejít na obsah</a>
 <header><div class="wrap strip lab">
 <a class="back" href="/cs/" aria-label="Zpět na Snoochie Soft">← <span>Snoochie Soft</span></a>
@@ -56,11 +57,11 @@
 <nav aria-label="Sekce"><a href="/cs/fakechat/#write">Psaní</a><a href="/cs/fakechat/#style">Styl</a><a href="/cs/fakechat/#save">Uložení</a><a href="/cs/fakechat/#ads">Drobné písmo</a><a href="https://play.google.com/store/apps/details?id=pl.snoochiesoft.fakechat">Stáhnout aplikaci</a></nav>
 <!--i18n-dd--><details class="lang i18n-dd" translate="no"><summary aria-label="Jazyk: Čeština"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-8.5 9h17M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z"/></svg><span>CS</span><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" d="m6 9 6 6 6-6"/></svg></summary><ul><li><a href="/fakechat/" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a></li><li><a href="/pl/fakechat/" hreflang="pl" lang="pl"><span>Polski</span><span class="code">PL</span></a></li><li><a href="/de/fakechat/" hreflang="de" lang="de"><span>Deutsch</span><span class="code">DE</span></a></li><li><a href="/fr/fakechat/" hreflang="fr" lang="fr"><span>Français</span><span class="code">FR</span></a></li><li><a href="/es/fakechat/" hreflang="es" lang="es"><span>Español</span><span class="code">ES</span></a></li><li><a href="/es-mx/fakechat/" hreflang="es-MX" lang="es-MX"><span>Español (México)</span><span class="code">ES-MX</span></a></li><li><a href="/pt-br/fakechat/" hreflang="pt-BR" lang="pt-BR"><span>Português (Brasil)</span><span class="code">PT</span></a></li><li><a href="/it/fakechat/" hreflang="it" lang="it"><span>Italiano</span><span class="code">IT</span></a></li><li><a href="/cs/fakechat/" hreflang="cs" lang="cs" aria-current="page"><span>Čeština</span><span class="code">CS</span></a></li><li><a href="/tr/fakechat/" hreflang="tr" lang="tr"><span>Türkçe</span><span class="code">TR</span></a></li><li><a href="/ja/fakechat/" hreflang="ja" lang="ja"><span>日本語</span><span class="code">JA</span></a></li><li><a href="/ko/fakechat/" hreflang="ko" lang="ko"><span>한국어</span><span class="code">KO</span></a></li><li><a href="/id/fakechat/" hreflang="id" lang="id"><span>Bahasa Indonesia</span><span class="code">ID</span></a></li></ul></details><script>(function(){if(window.__i18ndd)return;window.__i18ndd=1;var q=function(){return document.querySelectorAll("details.i18n-dd[open]")};document.addEventListener("click",function(e){q().forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener("keydown",function(e){if(e.key==="Escape")q().forEach(function(d){d.open=false})})})();</script><!--/i18n-dd-->
 </div></header>
-<div class="tick" aria-hidden="true"><div class="tk"><span>Aktuálně: účet není potřeba</span><span>Funguje offline</span><span>Bez limitu chatů a zpráv</span><span>Reklamy se nikdy nezobrazí při psaní</span><span>Žádná skutečná zpráva nebyla odeslána</span></div></div>
+<div class="tickbar"><div class="tick" aria-hidden="true"><div class="tk"><span>Aktuálně: účet není potřeba</span><span>Situace s kozou: vyvíjí se</span><span>Existence šesté ráno potvrzena</span><span>Funguje offline, i na 1 %</span><span>Nabíječka nalezena o minutu pozdě</span><span>„Rychlý hovor“ vstupuje do druhé hodiny</span><span>Žádná skutečná zpráva nebyla odeslána</span></div></div><button class="tk-pause" type="button" aria-label="Pozastavit běžící text" aria-pressed="false" hidden></button></div>
 
 <main id="main"><div class="wrap">
  <div class="mast">
-  <div class="ear"><p class="lab">Dnes</p><p class="big">Pravděpodobnost žertů: vysoká</p></div>
+  <div class="ear"><p class="lab">Dnes</p><p class="big">Šance na odpověď: 100 %</p></div>
   <div class="mid"><p class="np" translate="no" lang="en">The Daily Fake</p><h1 class="cond">Fake Chat Maker &amp; Text Message</h1></div>
   <div class="ear r"><p class="lab">Cena</p><p class="big">Zdarma</p><p>Jeden malý nákup odstraní reklamy</p></div>
  </div>
@@ -68,28 +69,33 @@
 
  <div class="front">
   <div class="main">
-   <span class="kick lab">Titulní strana · Exkluzivně</span>
+   <div class="kickrow"><span class="kick lab">Titulní strana · Exkluzivně</span><div class="pick" role="group" aria-label="Vyberte chat" hidden><span class="lab">Vyberte chat</span></div></div>
    <div class="story">
     <div>
-     <h2 class="cond">Máma zjišťuje pravdu o <mark>psovi</mark></h2>
-     <p class="deck">Místní člověk napsal celou konverzaci sám. Obě strany. Asi za minutu.</p>
-     <p class="by lab">Naše aplikace · Uloženo jako obrázek</p>
+     <div class="hl" id="hl">
+     <div class="hl-i on" data-story="battery"><h2 class="cond">Odhalena <mark>poslední slova</mark> baterie telefonu</h2><p class="deck">Na 1 % konečně řekla, co v sobě dusila. Měla poznámky.</p></div>
+     <div class="hl-i" data-story="sam" data-look="harbor"><h2 class="cond">Muž zamával cizinci, <mark>už nevycouvá</mark></h2><p class="deck">Mávnutí na zastávce se změnilo v oběd ve čtvrtek. Ten druhý muž přinese dezert.</p><p class="nm" hidden>Sam</p><p class="ex" hidden>Důkaz B: podání ruky, jak bylo hlášeno.</p><ol class="chat" hidden><li class="th"><span>viděl jsem tě na zastávce</span><small>17:41</small></li><li class="me"><span>Zamával jsem zpátky někomu, kdo mával na člověka za mnou</span><small>17:43</small></li><li class="th"><span>legendární. dotáhl jsi to?</span><small>17:45</small></li><li class="me"><span>Došel jsem k němu a podal mu ruku</span><small>17:47</small></li><li class="th"><span>a?</span><small>17:48</small></li><li class="me"><span>ve čtvrtek jdeme na oběd</span><small>17:50</small></li></ol></div>
+     <div class="hl-i" data-story="coach" data-look="meadow"><h2 class="cond">Šestá ráno existuje, <mark>potvrzuje trenér</mark></h2><p class="deck">Trénink začíná přesně v 6. Trenér dorazí v 5:45. Slunce o tom nikdo neinformoval.</p><p class="nm" hidden>Trenér</p><p class="ex" hidden>Důkaz C: 5:45, jak bylo citováno.</p><ol class="chat" hidden><li class="th"><span>Trénink zítra. V 6 ráno. Přesně.</span><small>21:10</small></li><li class="me"><span>6 ráno existuje??</span><small>21:12</small></li><li class="th"><span>Existuje. Budu tam v 5:45.</span><small>21:14</small></li><li class="me"><span>je 5:45 skutečný čas</span><small>21:16</small></li><li class="th"><span>Vezmi si vodu.</span><small>21:18</small></li><li class="me"><span>vezmu slzy</span><small>21:20</small></li></ol></div>
+     <div class="hl-i" data-story="landlord" data-look="sunny"><h2 class="cond">Domácí se ptá na <mark>kozu</mark></h2><p class="deck">Sousedé hlásí bečení. Nájemník tvrdí, že zpíval. Koza se nevyjádřila.</p><p class="nm" hidden>Domácí</p><p class="ex" hidden>Důkaz D: rohožka, částečně snězená.</p><ol class="chat" hidden><li class="th"><span>Rychlá otázka. Máte v bytě kozu?</span><small>19:30</small></li><li class="me"><span>proč se ptáte</span><small>19:32</small></li><li class="th"><span>Sousedé hlásí bečení.</span><small>19:34</small></li><li class="me"><span>to jsem byl já. zpíval jsem</span><small>19:36</small></li><li class="th"><span>Tak kdo žere rohožku?</span><small>19:38</small></li><li class="me"><span>stálo na ní VÍTEJTE. vzal to doslova</span><small>19:40</small></li></ol></div>
+     <div class="hl-i" data-story="boss" data-look="dusk"><h2 class="cond">„Rychlý hovor“ vstupuje do <mark>druhé hodiny</mark></h2><p class="deck">Začalo to pěti minutami. Šéf má jedenáct myšlenek. Zaměstnanec je prý v pořádku.</p><p class="nm" hidden>Šéf</p><p class="ex" hidden>Důkaz E: prvních pět minut. Z mnoha.</p><ol class="chat" hidden><li class="th"><span>Máte 5 minut na rychlý hovor?</span><small>15:02</small></li><li class="me"><span>někdo se zranil</span><small>15:03</small></li><li class="th"><span>Ne! Jen pár myšlenek.</span><small>15:04</small></li><li class="me"><span>kolik přesně</span><small>15:05</small></li><li class="th"><span>Jedenáct. Začneme tou první.</span><small>15:06</small></li><li class="me"><span>jsme u čtvrté</span><small>16:52</small></li></ol></div>
+     </div>
+     <p class="by lab">Obě strany napsal jeden člověk · Uloženo jako obrázek</p>
      <div class="cta"><a href="https://play.google.com/store/apps/details?id=pl.snoochiesoft.fakechat"><img src="../img/badges/play-cs.png" alt="Stáhnout z Google Play" width="181" height="54"></a><a class="btn" href="/cs/fakechat/#write">Číst dál</a></div>
     </div>
     <figure class="photo">
-     <div class="ph"><div class="fc" id="demo" data-style="mono" data-animate>
-      <div class="fc-h"><i aria-hidden="true"></i><span>Máma</span></div>
-      <div class="fc-l" role="log" aria-live="off" aria-label="Ukázkový chat">
-       <div class="fc-m th"><span>Kdo snědl lasagne, které jsem upekla na jarmark?</span><small>09:02</small></div>
-       <div class="fc-m me"><span>definuj „snědl“</span><small>09:04</small></div>
-       <div class="fc-m th"><span>Je v nich díra ve tvaru vidličky.</span><small>09:06</small></div>
-       <div class="fc-m me"><span>pes se učí nové dovednosti</span><small>09:08</small></div>
-       <div class="fc-m th"><span>Žádného psa nemáme.</span><small>09:10</small></div>
-       <div class="fc-m me"><span>...zatím</span><small>09:12</small></div>
+     <div class="ph"><div class="fc" id="demo" data-style="velvet" data-animate>
+      <div class="fc-h"><i aria-hidden="true">B</i><span>Baterie</span></div>
+      <div class="fc-l" role="log" aria-live="off" aria-label="Ukázkový chat" data-static>
+       <div class="fc-m th"><span>Mám 1 %. Musím ti něco říct.</span><small>23:54</small></div>
+       <div class="fc-m me"><span>počká to</span><small>23:55</small></div>
+       <div class="fc-m th"><span>Svítilna svítí od úterý.</span><small>23:56</small></div>
+       <div class="fc-m me"><span>proč jsi nic neřekla</span><small>23:57</small></div>
+       <div class="fc-m th"><span>Poslala jsem ti 14 varování. Každé jsi odmávl.</span><small>23:58</small></div>
+       <div class="fc-m me"><span>děkuju za tvou služ</span><small>23:59</small></div>
       </div>
-      <form class="fc-c" hidden><div class="fc-w"><button type="button" data-w="m" aria-pressed="true">Já</button><button type="button" data-w="t" aria-pressed="false">Druhý</button></div><input type="text" maxlength="80" placeholder="Pište za sebe" aria-label="Text zprávy"><button class="go" aria-label="Přidat zprávu"></button></form>
+      <form class="fc-c" hidden><div class="fc-w"><button type="button" data-w="m" aria-pressed="true">Já</button><button type="button" data-w="t" aria-pressed="false">Druhý</button></div><input type="text" maxlength="80" placeholder="Napište zprávu" aria-label="Text zprávy"><button class="go" aria-label="Přidat zprávu"></button></form>
      </div></div>
-     <figcaption>Důkaz A: chat. Každé slovo je smyšlené. Napište si vlastní níže.</figcaption>
+     <figcaption><span class="ex">Důkaz A: poslední chat před 0 %.</span> Každé slovo je smyšlené.<span class="js-only"> Napište si vlastní do pole.</span></figcaption>
      <div class="fc-tabs" data-for="#demo" role="group" aria-label="Styl chatu" hidden><button type="button" data-s="ink" translate="no">Ink</button><button type="button" data-s="riso" translate="no">Riso</button><button type="button" data-s="mono" translate="no">Mono</button></div>
     </figure>
    </div>
@@ -104,17 +110,17 @@
  <div class="rulebar"></div>
  <div class="cols">
   <article class="art" id="write"><span class="lab">Strana 2 · Psaní</span><h2 class="cond">Obě strany každého chatu</h2>
-   <figure class="fig crop-shot"><img src="img/screen-editor.webp" alt="Editor chatu s konverzací s Mom: její zprávy fialově, odpovědi oranžově, tlačítka Me a Them a pole pro zprávu dole." width="600" height="1067" loading="lazy"></figure>
-   <p>Klepnutím na bublinu ji upravíte, dlouhým stisknutím změníte odesílatele. Změňte čas a značky doručeno nebo přečteno. Přetažením změníte pořadí zpráv, libovolnou změnu vrátíte zpět nebo znovu provedete.</p><p class="cap">Obr. 1: editor, s Mom.</p></article>
-  <article class="art" id="style"><span class="lab">Strana 3 · Styl</span><h2 class="cond">Tři styly, vaše pozadí</h2>
-   <figure class="fig crop-shot"><img src="img/screen-style.webp" alt="Panel stylu: tři styly chatu, Ink, Riso a Mono, mřížka barev pozadí a řada barev avatarů." width="600" height="1067" loading="lazy"></figure>
-   <p>Ink, Riso nebo Mono. Pak zvolte pozadí: barvu, přechod nebo vlastní fotku. Rozmyslet se můžete kdykoli.</p><p class="cap">Obr. 2: panel stylu.</p></article>
+   <figure class="fig crop-shot"><img src="img/screen-editor.webp" alt="Editor chatu v aplikaci otevřený na konverzaci s trenérem v zeleném stylu messengeru: zpět a znovu, tlačítka stylu a řazení a první zprávy o tréninku v 6 ráno." width="600" height="1067" loading="lazy"></figure>
+   <p>Klepnutím na bublinu ji upravíte, dlouhým stisknutím změníte odesílatele. Změňte čas a značky doručeno či přečteno. Přetažením změníte pořadí zpráv, jakoukoli změnu vrátíte zpět nebo znovu provedete.</p><p class="cap">Obr. 1: editor, s trenérem.</p></article>
+  <article class="art" id="style"><span class="lab">Strana 3 · Styl</span><h2 class="cond">Devět stylů, vaše pozadí</h2>
+   <figure class="fig crop-shot"><img src="img/screen-style.webp" alt="Panel stylu v aplikaci: devět stylů na výběr, Pebble, Bubblegum, Mist, BlueDolphin, RainbowGraph a další, nad záložkami pro barvu pozadí, přechod nebo fotku." width="600" height="1067" loading="lazy"></figure>
+   <p>Devět stylů, od klasiky po ty, které připomínají jiné chatovací aplikace. Pak zvolte pozadí: barvu, přechod nebo vlastní fotku. Rozmyslet se můžete kdykoli.</p><p class="cap">Obr. 2: panel stylu.</p></article>
   <article class="art" id="save"><span class="lab">Strana 4 · Uložení</span><h2 class="cond">Uložte to jako obrázek</h2>
-   <figure class="fig crop-shot"><img src="img/screen-home.webp" alt="Your fakes: čtyři uložené chaty zobrazené jako karty, Mom, Sam, Coach Dana a Landlord, s tlačítkem New fake dole." width="600" height="1067" loading="lazy"></figure>
+   <figure class="fig crop-shot"><img src="img/screen-home.webp" alt="Your fakes: domovská obrazovka aplikace s uloženými chaty jako karty, Trenér, Baterie, Sam a Domácí, každý v jiném stylu." width="600" height="1067" loading="lazy"></figure>
    <p>Uložte chat jako obrázek a sdílejte ho, nebo ho zálohujte do souboru. Hodí se na žert pro přátele, příspěvek s příběhem nebo ukázku pro video, školní projekt či prezentaci.</p><p class="cap">Obr. 3: každý podvrh založen.</p></article>
  </div>
 
- <section class="cls" id="ads"><h2 class="cond">Drobné písmo a drobná inzerce</h2>
+ <section class="cls" id="ads"><span class="lab">Strana 5 · Drobné písmo</span><h2 class="cond">Drobné písmo a drobná inzerce</h2>
   <div class="ads">
    <div class="ad"><h3>Bez účtu</h3><p>Žádné přihlašování. Otevřete aplikaci a začněte psát.</p></div>
    <div class="ad"><h3>Funguje offline</h3><p>K psaní, úpravě stylu ani ukládání není potřeba připojení.</p></div>
@@ -130,7 +136,7 @@
  <div class="corr"><h2>Opravy</h2><p>Pouze pro zábavu a tvůrčí vyprávění. Aplikace nemá žádný vztah k žádné komunikační aplikaci ani společnosti, není jimi podporována ani s nimi nijak spojena. Nepoužívejte prosím snímky obrazovky k oklamání, obtěžování ani poškození kohokoli.</p></div>
  <nav class="lab" aria-label="Právní informace a kontakt"><a href="/cs/fakechat/privacy/">Zásady ochrany soukromí</a><a href="/cs/fakechat/terms/">Podmínky používání</a><a href="/cs/legal/">Právní informace</a><a href="/cs/">Všechny aplikace Snoochie Soft</a><a href="mailto:SnoochieSoft@proton.me">SnoochieSoft@proton.me</a></nav>
  <nav class="lab" aria-label="Další aplikace studia"><span>Další aplikace studia</span><a href="/cs/mossy/">Mossy</a><a href="/cs/szybciej-sie-nie-da/">Szybciej Się Nie Da</a><a href="/cs/loopclass/">Loopclass</a><a href="/cs/audio-transcriber/">Offline Audio Transcriber</a></nav>
- <div class="row"><span>© 2026 Snoochie Soft · Bydgoszcz, Polsko</span><span>Fake Chat Maker &amp; Text Message · Android · Google Play · package pl.snoochiesoft.fakechat</span></div>
+ <div class="row"><span>© 2026 Snoochie Soft · Bydgoszcz, Polsko</span><span>Fake Chat Maker &amp; Text Message · Android · Google Play · pl.snoochiesoft.fakechat</span></div>
 <!--i18n-langs--><div class="i18n-langs" role="navigation" aria-label="Jazyk"><span class="i18n-l">Jazyk</span><a href="/fakechat/" hreflang="en" lang="en" title="English">EN</a><a href="/pl/fakechat/" hreflang="pl" lang="pl" title="Polski">PL</a><a href="/de/fakechat/" hreflang="de" lang="de" title="Deutsch">DE</a><a href="/fr/fakechat/" hreflang="fr" lang="fr" title="Français">FR</a><a href="/es/fakechat/" hreflang="es" lang="es" title="Español">ES</a><a href="/es-mx/fakechat/" hreflang="es-MX" lang="es-MX" title="Español (México)">ES-MX</a><a href="/pt-br/fakechat/" hreflang="pt-BR" lang="pt-BR" title="Português (Brasil)">PT</a><a href="/it/fakechat/" hreflang="it" lang="it" title="Italiano">IT</a><a href="/cs/fakechat/" hreflang="cs" lang="cs" title="Čeština" aria-current="page">CS</a><a href="/tr/fakechat/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="/ja/fakechat/" hreflang="ja" lang="ja" title="日本語">JA</a><a href="/ko/fakechat/" hreflang="ko" lang="ko" title="한국어">KO</a><a href="/id/fakechat/" hreflang="id" lang="id" title="Bahasa Indonesia">ID</a></div><!--/i18n-langs-->
 </div></footer>
 <script src="js/page-fakechat.js"></script>
