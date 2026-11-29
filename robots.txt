@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://snoochie-soft.github.io/sitemap.xml
-Sitemap: https://snoochie-soft.github.io/audio-transcriber/sitemap.xml
+Sitemap: https://snoochiesoft.com/sitemap.xml
+Sitemap: https://snoochiesoft.com/audio-transcriber/sitemap.xml

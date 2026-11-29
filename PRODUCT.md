@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Existing static site on GitHub Pages (plain HTML/CSS/JS, no build step), repo Snoochie-Soft/snoochie-soft.github.io, served at https://snoochie-soft.github.io/. Stays static.
+Existing static site on GitHub Pages (plain HTML/CSS/JS, no build step), repo Snoochie-Soft/snoochie-soft.github.io, served at https://snoochiesoft.com/ (custom domain; old github.io address redirects). Stays static.
 
 ## Users
 
