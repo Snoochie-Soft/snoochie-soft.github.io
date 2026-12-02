@@ -1,0 +1,34 @@
+/* Guide + FAQ block shared by the hand-made app pages (Mossy, Pug Bubble Dig, Szybciej Się Nie Da).
+   Each page sets the look through custom properties on .faq:
+   --faq-bg, --faq-ink, --faq-mut, --faq-acc, --faq-line, --faq-card, --faq-h (heading font). */
+.faq{background:var(--faq-bg,transparent);color:var(--faq-ink,inherit);padding:clamp(60px,9vw,120px) 0 var(--faq-pb,clamp(60px,9vw,120px))}
+.faq-in{max-width:1180px;margin:0 auto;padding-inline:clamp(18px,4vw,48px)}
+.faq h2{font-family:var(--faq-h,inherit);font-size:clamp(40px,6vw,92px);line-height:.95;letter-spacing:-.03em;font-weight:var(--faq-h2w,400);margin:0 0 clamp(16px,2vw,24px);text-wrap:balance}
+.faq .faq-lead{color:var(--faq-mut);max-width:60ch;margin:0 0 clamp(28px,4vw,48px)}
+.faq .faq-tips{list-style:none;padding:0;margin:0 0 clamp(48px,7vw,90px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px);counter-reset:tip}
+.faq .faq-tips li{background:var(--faq-card);border:1px solid var(--faq-line);border-radius:22px;padding:clamp(20px,2.4vw,30px);counter-increment:tip}
+.faq .faq-tips li::before{content:counter(tip,decimal-leading-zero);display:block;font:700 13px/1 var(--faq-mono,ui-monospace,monospace);letter-spacing:.16em;color:var(--faq-acc);margin-bottom:14px}
+.faq .faq-tips h3{font-family:var(--faq-h,inherit);font-size:clamp(20px,1.9vw,26px);line-height:1.1;margin:0 0 10px;font-weight:inherit}
+.faq .faq-tips p{color:var(--faq-mut);font-size:16px;margin:0}
+.faq h3.faq-sub{font-family:var(--faq-h,inherit);font-size:clamp(24px,2.6vw,38px);line-height:1.05;margin:0 0 clamp(16px,2vw,24px);font-weight:inherit}
+.faq .faq-list{border-top:1px solid var(--faq-line)}
+.faq details{border-bottom:1px solid var(--faq-line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(16px,2vw,22px) 0;font-weight:700;font-size:clamp(17px,1.5vw,20px);line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--faq-acc);background:linear-gradient(var(--faq-acc),var(--faq-acc)) center/12px 2px no-repeat,linear-gradient(var(--faq-acc),var(--faq-acc)) center/2px 12px no-repeat;transition:transform .35s var(--ease,ease),background-color .35s}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq summary:hover{color:var(--faq-acc)}
+.faq summary:focus-visible{outline:2px solid var(--faq-acc);outline-offset:4px;border-radius:6px}
+.faq .faq-a{color:var(--faq-mut);max-width:68ch;padding:0 50px clamp(18px,2vw,24px) 0}
+.faq .faq-a p{margin:0 0 10px}
+.faq .faq-a p:last-child{margin-bottom:0}
+.faq .faq-a a{color:var(--faq-acc)}
+/* YouTube facade: the player loads only after a click */
+.faq-yt{position:relative;display:block;width:100%;max-width:880px;aspect-ratio:16/9;margin:0 0 clamp(48px,7vw,90px);border-radius:24px;overflow:hidden;border:1px solid var(--faq-line);background:#000;cursor:pointer;padding:0}
+.faq-yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;transition:opacity .3s,transform .6s var(--ease,ease)}
+.faq-yt:hover img{opacity:1;transform:scale(1.02)}
+.faq-yt .faq-yt-play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--faq-acc);display:grid;place-items:center;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.faq-yt .faq-yt-play::before{content:"";border-style:solid;border-width:14px 0 14px 23px;border-color:transparent transparent transparent var(--faq-bg,#000);margin-left:6px}
+.faq-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:860px){.faq .faq-tips{grid-template-columns:1fr}.faq .faq-a{padding-right:0}}
+@media(prefers-reduced-motion:reduce){.faq summary::after,.faq-yt img{transition:none}}

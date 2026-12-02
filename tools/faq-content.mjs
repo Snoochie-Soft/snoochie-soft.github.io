@@ -1,0 +1,142 @@
+// Guide + FAQ copy for the hand-made app pages (EN at the root, PL under /pl/).
+// Facts only from the page copy and the Google Play listings. Used by tools/faq-insert.mjs.
+export const FAQ = {
+  mossy: {
+    vars: "--faq-bg:var(--bg2);--faq-card:var(--bg);--faq-ink:var(--ink);--faq-mut:var(--mut);--faq-acc:var(--acc);--faq-line:color-mix(in srgb,var(--ink) 14%,transparent);--faq-h:'Young Serif',serif",
+    en: {
+      h2: "Two minutes, well spent.",
+      lead: "Mossy is a shelf of tiny games for adult ADHD brains: quick to learn, quick to finish, kind when you wander off. Here is how people fit a round into a day, and answers to what we get asked most.",
+      tips: [
+        ["Between two tasks", "Finished one thing, not ready for the next? One round of 1 to 3 minutes, then back to work while the garden keeps growing."],
+        ["Before the boring bit", "Play Today's Mix: three games picked for you each day, so there is no menu to scroll and no decision to make."],
+        ["Winding down", "Pick a slow one like Follow the Firefly or Pachinko Calm, keep the sound low and let the music, generated as you play, do the rest."],
+      ],
+      sub: "Questions, answered.",
+      qa: [
+        ["What are ADHD games for adults?", ["Short, low-pressure games built around how an ADHD brain likes to work: you learn them in seconds, finish them in minutes and see the result straight away. Mossy has 16 of them. Each round takes 1 to 3 minutes and you can learn any game in about 10 seconds."]],
+        ["Can games like these help with focus?", ["Mossy is made for focus and calm: a round asks for a minute or two of attention, then lets you go. The games adapt quietly, so they stay just challenging enough without turning into a test.", "Mossy is a set of games, not a treatment. It isn't a medical device and doesn't diagnose, treat or cure any condition."]],
+        ["Is Mossy free?", ["Six games are free, forever, and you can try each locked game once for free. Full Unlock opens all 16 games for one payment. There is no subscription."]],
+        ["Does Mossy work offline? Are there ads?", ["Mossy works offline and has no ads, no account and no tracking. Your scores, badges and garden are saved only on your phone. The one outside party is Google Play, which handles the Full Unlock purchase."]],
+        ["What happens if I skip a few days?", ["Nothing bad. There are no streaks to lose and no shame screens. Moss doesn't die when you forget it; it just waits, and your garden will still be there when you come back."]],
+        ["Which games are in Mossy?", ["Pour Decisions, Tab Storm, Time Blind, Impulse Gate, Squirrel!, Where Did I Put It?, Brain Dump Sorter, Boss Fight: The Email, Dishes Can Wait, Doom Scroll Dodger, Follow the Firefly, Pachinko Calm, Packing Window, Plan vs. Reality, Pulse Tap and Sort Shift. Each game has its own plant on the shelf, and it grows as you play."]],
+        ["Is Mossy accessible?", ["Yes: there is a reduced motion setting, a colour-blind mode and adjustable haptics. Sound is soft and the trailer on this page plays only once you press play."]],
+        ["Where can I get Mossy?", ["Mossy is an Android app on <a href=\"https://play.google.com/store/apps/details?id=com.mossyapp.mossy\" rel=\"noopener\">Google Play</a>."]],
+      ],
+    },
+    pl: {
+      h2: "Dwie minuty, dobrze wydane.",
+      lead: "Mossy to półka małych gier dla dorosłych z ADHD: szybko się ich uczysz, szybko kończysz, a gdy odpłyniesz, nikt cię nie karci. Oto jak zmieścić rundę w dniu i odpowiedzi na najczęstsze pytania.",
+      tips: [
+        ["Między dwoma zadaniami", "Skończone jedno, a do drugiego jeszcze nie masz głowy? Jedna runda na 1 do 3 minut i wracasz do pracy, a ogródek rośnie dalej."],
+        ["Przed nudną robotą", "Włącz Today's Mix: trzy gry wybrane dla ciebie na każdy dzień, bez przewijania menu i bez podejmowania decyzji."],
+        ["Na wyciszenie", "Wybierz coś spokojnego, na przykład Follow the Firefly albo Pachinko Calm, ścisz dźwięk i zostaw resztę muzyce, która powstaje w trakcie gry."],
+      ],
+      sub: "Pytania i odpowiedzi.",
+      qa: [
+        ["Czym są gry dla dorosłych z ADHD?", ["To krótkie gry bez presji, zbudowane wokół tego, jak lubi pracować mózg z ADHD: uczysz się ich w kilka sekund, kończysz w kilka minut i od razu widzisz efekt. W Mossy jest ich 16. Runda trwa od 1 do 3 minut, a każdej gry nauczysz się w około 10 sekund."]],
+        ["Czy takie gry pomagają się skupić?", ["Mossy powstało z myślą o skupieniu i spokoju: runda prosi o minutę lub dwie uwagi, a potem cię puszcza. Gry po cichu dopasowują się do ciebie, więc są w sam raz trudne i nie zamieniają się w egzamin.", "Mossy to zestaw gier, a nie terapia. Nie jest wyrobem medycznym i nie diagnozuje, nie leczy ani nie łagodzi żadnej choroby."]],
+        ["Czy Mossy jest darmowe?", ["Sześć gier jest darmowych na zawsze, a każdą zablokowaną grę możesz raz wypróbować za darmo. Pełne odblokowanie otwiera wszystkie 16 gier za jedną opłatą. Nie ma subskrypcji."]],
+        ["Czy Mossy działa offline? Są reklamy?", ["Mossy działa bez internetu i nie ma reklam, konta ani śledzenia. Wyniki, odznaki i ogródek zapisują się tylko na twoim telefonie. Jedyną zewnętrzną stroną jest Google Play, który obsługuje zakup Pełnego odblokowania."]],
+        ["Co się stanie, jeśli zrobię kilka dni przerwy?", ["Nic złego. Nie ma passy do stracenia ani ekranów, które zawstydzają. Mech nie usycha, gdy o nim zapomnisz, tylko czeka, a ogródek będzie na miejscu, kiedy wrócisz."]],
+        ["Jakie gry są w Mossy?", ["Pour Decisions, Tab Storm, Time Blind, Impulse Gate, Squirrel!, Where Did I Put It?, Brain Dump Sorter, Boss Fight: The Email, Dishes Can Wait, Doom Scroll Dodger, Follow the Firefly, Pachinko Calm, Packing Window, Plan vs. Reality, Pulse Tap i Sort Shift. Każda gra ma na półce własną roślinę, która rośnie, gdy grasz."]],
+        ["Czy Mossy jest dostępne dla wszystkich?", ["Tak: jest ograniczenie ruchu, tryb dla osób z zaburzeniami widzenia barw i regulowane wibracje. Dźwięk jest delikatny, a zwiastun na tej stronie gra dopiero po naciśnięciu przycisku."]],
+        ["Gdzie pobrać Mossy?", ["Mossy to aplikacja na Androida w <a href=\"https://play.google.com/store/apps/details?id=com.mossyapp.mossy\" rel=\"noopener\">Google Play</a>."]],
+      ],
+    },
+  },
+
+  pug: {
+    vars: "--faq-bg:#170f07;--faq-card:#21160a;--faq-ink:var(--ink);--faq-mut:var(--mut);--faq-acc:var(--amb);--faq-line:rgba(255,201,74,.18);--faq-h:'Lilita One',system-ui,sans-serif;--faq-pb:clamp(170px,19vw,300px)",
+    en: {
+      h2: "Dig smarter.",
+      lead: "Pug Bubble Dig is an offline bubble shooter where every row is one year of history. Three tips from the shaft, then answers to what players ask most.",
+      tips: [
+        ["Drop, don't just pop", "Hit the bubbles that hold a cluster up. Everything hanging below falls, and dropped bubbles earn a bonus."],
+        ["Chain your combos", "Combos pay off twice: a bigger score and a push back against the mole when it races you to the treasure."],
+        ["Read the whole board", "Stones, ice and dynamite change your tactics, and new bubble types unlock as you dig deeper. Check the Bestiary when one is new."],
+      ],
+      sub: "Questions, answered.",
+      qa: [
+        ["How do you play Pug Bubble Dig?", ["Aim, release and shoot. Pop groups of 3 or more bubbles of the same colour, chain combos and earn a bonus when hanging bubbles drop. Every shot takes you deeper down the shaft, and a treasure waits at the bottom."]],
+        ["Can I play without internet?", ["Yes. Pug Bubble Dig runs without internet: on the bus, on a plane or anywhere signal fails. Your progress stays on your phone."]],
+        ["Is Pug Bubble Dig free?", ["It is free to play, with no account and no internet needed. There are no forced ads."]],
+        ["How many levels are there?", ["You dig through 50 eras of history, from the year 2000 down to 3000 BC. Every row is one year, and each era has its own music and scenery."]],
+        ["What is the Museum?", ["Every era hides 3 discoveries, 150 artifacts in all, from pocket watches to the Taj Mahal. Each find goes on a shelf in the Museum, one era at a time."]],
+        ["What special bubbles are there?", ["50 bubble effects unlock as you go deeper: bombs, lightning, drills, lasers, magnets, tsunamis and more, all listed in the Bestiary."]],
+        ["What is the mole race?", ["A rival digs next to you. Defend against its attacks and push it back with combos to reach the treasure first."]],
+        ["Who can I play as?", ["Bigi the pug in a miner helmet, Filip the cat, Rudy the fox and Puszek the bunny, each with their own expressions and animations. There are three difficulty levels, easy, medium and hard, with separate high scores."]],
+      ],
+    },
+    pl: {
+      h2: "Kop sprytniej.",
+      lead: "Pug Bubble Dig to bubble shooter offline, w którym każdy rząd to jeden rok historii. Trzy rady prosto z szybu, a niżej odpowiedzi na najczęstsze pytania graczy.",
+      tips: [
+        ["Strącaj, nie tylko zbijaj", "Celuj w kulki, na których wisi cała grupa. Wszystko, co wisi niżej, spada, a za strącone kulki jest premia."],
+        ["Łącz kombinacje", "Kombo opłaca się podwójnie: więcej punktów i odepchnięcie kreta, który ściga się z tobą do skarbu."],
+        ["Patrz na całą planszę", "Kamienie, lód i dynamit zmieniają taktykę, a im głębiej, tym więcej nowych rodzajów kulek. Gdy pojawi się nowa, zajrzyj do Bestiariusza."],
+      ],
+      sub: "Pytania i odpowiedzi.",
+      qa: [
+        ["Jak grać w Pug Bubble Dig?", ["Celujesz, puszczasz i strzelasz. Zbijasz grupy 3 lub więcej kulek w tym samym kolorze, łączysz kombinacje i dostajesz premię, gdy wiszące kulki spadają. Każdy strzał to krok w głąb szybu, a na dnie czeka skarb."]],
+        ["Czy mogę grać bez internetu?", ["Tak. Pug Bubble Dig działa bez internetu: w autobusie, w samolocie i wszędzie tam, gdzie nie ma zasięgu. Postęp zostaje na twoim telefonie."]],
+        ["Czy Pug Bubble Dig jest darmowy?", ["Gra jest darmowa, nie wymaga konta ani internetu. Nie ma wymuszonych reklam."]],
+        ["Ile jest poziomów?", ["Kopiesz przez 50 epok historii, od roku 2000 aż do 3000 roku p.n.e. Każdy rząd to jeden rok, a każda epoka ma własną muzykę i scenerię."]],
+        ["Czym jest Muzeum?", ["W każdej epoce czekają 3 znaleziska, razem 150 artefaktów, od zegarków kieszonkowych po Tadż Mahal. Każde trafia na półkę w Muzeum, epoka po epoce."]],
+        ["Jakie są specjalne kulki?", ["Im głębiej, tym więcej z 50 efektów kulek: bomby, pioruny, wiertła, lasery, magnesy, tsunami i inne. Wszystkie opisuje Bestiariusz."]],
+        ["Na czym polega wyścig z kretem?", ["Obok ciebie kopie rywal. Bronisz się przed jego atakami i odpychasz go kombinacjami, żeby pierwszy dotrzeć do skarbu."]],
+        ["Kim mogę grać?", ["Mopsem Bigim w kasku górnika, kotem Filipem, lisem Rudym i króliczkiem Puszkiem. Każde ma własne miny i animacje. Są trzy poziomy trudności, łatwy, średni i trudny, z osobnymi rekordami."]],
+      ],
+    },
+  },
+
+  ssnd: {
+    vars: "--faq-bg:#0c2313;--faq-card:rgba(241,247,230,.045);--faq-ink:var(--ink);--faq-mut:var(--mut);--faq-acc:var(--lime);--faq-line:rgba(201,242,58,.18);--faq-h:'Unbounded',system-ui,sans-serif;--faq-h2w:900",
+    video: { id: "1NEcEfowZPo", upload: "2026-11-27T08:28:28-08:00", duration: "PT46S" },
+    en: {
+      h2: "How 10 words a day works.",
+      lead: "The app is in Polish, made for Polish speakers learning English. Watch the 46-second tour (in Polish), then see how a day goes and what people ask before they start.",
+      videoTitle: "Szybciej Się Nie Da: 500 English words in 50 days (Android)",
+      videoDesc: "A 46-second tour of the app: 10 new words a day, pronunciation and an example for every word, matching pairs, choosing the translation, typing from memory, the 500-word mosaic, the dictionary, streak and statistics.",
+      videoLabel: "Play the video (YouTube, in Polish)",
+      tips: [
+        ["Meet ten words", "A flashcard shows the English word, with a recorded voice and an example sentence. Flip it for the meaning."],
+        ["Practise your way", "Six ways to practise: flashcards, quiz, matching pairs, listening, typing and a hands-free voice mode for when your hands are busy."],
+        ["Let reviews find you", "Words come back just as you start to forget them. Tomorrow there are ten new ones, and the 500-word mosaic lights up as you learn."],
+      ],
+      sub: "Questions, answered.",
+      qa: [
+        ["How many English words do you need to understand most of a conversation?", ["Counted on 735 million words of film and TV dialogue, the 500 most common English words make up 79.5% of what is said. The first 100 alone cover 64%. The sources and the method are in the app, on a screen of their own."]],
+        ["Can you learn English without grammar?", ["This app teaches words, not grammar rules. Every word comes with a recorded voice and an example sentence, so you see it used in a real sentence instead of a table."]],
+        ["How long does it take?", ["50 days at 10 new words a day. With Premium you can go faster: 20 or 30 words a day."]],
+        ["Is it free?", ["All 500 words are free. Premium adds pace (20 or 30 a day), the wider dictionary and no ads. Monthly and yearly Premium start with 7 days free, and there is also a one-time purchase. Prices are shown in Google Play before you buy."]],
+        ["Does it work offline? Do I need an account?", ["It works offline and needs no account. Google sign-in is only there if you want to sync devices."]],
+        ["Are there ads?", ["No ads for the first 14 days, then ads only with your consent. Premium removes them."]],
+        ["Is the app in English?", ["No. The app is in Polish: it is made for Polish speakers learning English."]],
+        ["Is it accessible?", ["Yes: dark mode, larger text, screen reader support and vibration as an extra cue."]],
+      ],
+    },
+    pl: {
+      h2: "Jak działa 10 słówek dziennie.",
+      lead: "Obejrzyj 46-sekundowy przegląd aplikacji, zobacz, jak wygląda jeden dzień nauki, i przeczytaj odpowiedzi na pytania, które ludzie zadają, zanim zaczną.",
+      videoTitle: "Szybciej Się Nie Da: 500 angielskich słówek w 50 dni (Android)",
+      videoDesc: "46 sekund o aplikacji: 10 nowych słów dziennie, wymowa i przykład przy każdym słowie, łączenie w pary, wybór tłumaczenia, wpisywanie z pamięci, mozaika 500 słów, słownik, passa i statystyki.",
+      videoLabel: "Odtwórz film (YouTube)",
+      tips: [
+        ["Poznaj dziesięć słów", "Fiszka pokazuje angielskie słowo z nagraną wymową i przykładowym zdaniem. Odwracasz ją i widzisz znaczenie."],
+        ["Ćwicz po swojemu", "Sześć sposobów ćwiczenia: fiszki, quiz, łączenie w pary, słuchanie, wpisywanie i tryb głosowy bez użycia rąk, gdy ręce masz zajęte."],
+        ["Powtórki przyjdą same", "Słowa wracają wtedy, gdy zaczynasz je zapominać. Jutro kolejne dziesięć, a mozaika 500 słów zapala się w miarę nauki."],
+      ],
+      sub: "Pytania i odpowiedzi.",
+      qa: [
+        ["Ile angielskich słów trzeba znać, żeby rozumieć większość rozmowy?", ["Policzone na 735 milionach słów z dialogów filmowych i serialowych: 500 najczęstszych angielskich słów to 79,5% tego, co się mówi. Samo pierwsze 100 pokrywa 64%. Źródła i metoda są w aplikacji, na osobnym ekranie."]],
+        ["Czy da się uczyć angielskiego bez gramatyki?", ["Ta aplikacja uczy słów, a nie reguł gramatyki. Każde słowo ma nagraną wymowę i przykładowe zdanie, więc widzisz je w prawdziwym zdaniu, a nie w tabelce."]],
+        ["Ile to trwa?", ["50 dni po 10 nowych słów dziennie. Z Premium możesz iść szybciej: 20 albo 30 słów dziennie."]],
+        ["Czy aplikacja jest darmowa?", ["Wszystkie 500 słów jest za darmo. Premium daje szybsze tempo (20 lub 30 dziennie), większy słownik i brak reklam. Premium miesięczne i roczne zaczyna się od 7 dni za darmo, jest też zakup jednorazowy. Ceny widać w Google Play przed zakupem."]],
+        ["Czy działa offline? Czy trzeba zakładać konto?", ["Działa bez internetu i nie wymaga konta. Logowanie przez Google jest tylko po to, żeby zsynchronizować urządzenia."]],
+        ["Czy są reklamy?", ["Przez pierwsze 14 dni nie ma reklam, potem tylko za twoją zgodą. Premium je wyłącza."]],
+        ["Dla kogo jest ta aplikacja?", ["Dla osób mówiących po polsku, które uczą się angielskiego. Cała aplikacja jest po polsku."]],
+        ["Czy aplikacja jest dostępna dla wszystkich?", ["Tak: tryb ciemny, większy tekst, obsługa czytnika ekranu i wibracje jako dodatkowa wskazówka."]],
+      ],
+    },
+  },
+};

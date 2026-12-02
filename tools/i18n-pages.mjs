@@ -325,7 +325,11 @@ function placeMenu(out, src, l, langsWithPage) {
   return out.replace(/(<body[^>]*>)/, `$1\n${langMenu(src, l, langsWithPage, "i18n-dd i18n-dd--float")}`);
 }
 
+// Blocks wrapped in <!--i18n-only:en,pl--> … <!--/i18n-only--> exist only in the listed languages (e.g. a new section
+// that is not translated everywhere yet): drop them from the other languages instead of showing English.
+const onlyFor = (html, l) => html.replace(/<!--i18n-only:([^>]*?)-->\r?\n?[\s\S]*?<!--\/i18n-only-->\r?\n?/g, (all, langs) => langs.split(",").map((x) => x.trim()).includes(l) ? all : "");
 function render(html, page, l, tr, langsWithPage) {
+  html = onlyFor(html, l);
   const srcDir = page.src.replace(/index\.html$/, "");
   const segs = segments(html);
   const reps = []; // {start, end, str}

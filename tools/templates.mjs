@@ -416,6 +416,7 @@ export function appPage(ctx, app) {
     installUrl: app.play,
     ...(app.inLanguage ? { inLanguage: app.inLanguage } : {}),
     ...(app.contentRating ? { contentRating: app.contentRating } : {}),
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@type": "Organization", name: t.site.studio, url: abs(ctx, ""), email: cat.site.email },
   };
 
