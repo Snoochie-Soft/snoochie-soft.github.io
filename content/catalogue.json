@@ -266,6 +266,16 @@
           "label": "Free GPA & CGPA calculator"
         },
         {
+          "lang": "en",
+          "href": "loopclass/cgpa-to-percentage/",
+          "label": "CGPA to percentage calculator"
+        },
+        {
+          "lang": "en",
+          "href": "loopclass/final-grade-calculator/",
+          "label": "Final grade calculator"
+        },
+        {
           "lang": "pl",
           "href": "loopclass/gpa-calculator/",
           "label": "Darmowy kalkulator GPA i CGPA (po angielsku)"
@@ -449,6 +459,8 @@
     "loopclass/privacy/",
     "loopclass/terms/",
     "loopclass/gpa-calculator/",
+    "loopclass/cgpa-to-percentage/",
+    "loopclass/final-grade-calculator/",
     "audio-transcriber/transcribe-audio-offline-android/",
     "audio-transcriber/voice-journal/",
     "szybciej-sie-nie-da/terms/",

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGPA to Percentage Calculator: CBSE, Anna University, VTU</title>
+<meta name="description" content="Free CGPA to percentage calculator. Convert CGPA to percentage (and back) with the CBSE × 9.5 rule, CGPA × 10, VTU, Mumbai University or your own multiplier, with a full conversion table.">
+<link rel="canonical" href="https://snoochiesoft.com/loopclass/cgpa-to-percentage/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#d4f03c" media="(prefers-color-scheme: light)" data-light="#d4f03c" data-dark="#1b1e16">
+<meta name="theme-color" content="#1b1e16" media="(prefers-color-scheme: dark)" data-light="#d4f03c" data-dark="#1b1e16">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",m.getAttribute("data-"+t))})}}catch(e){}})();</script>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/label.css">
+<style>
+.gc-hero{padding:clamp(8px,2vh,28px) var(--gutter) 8px;max-width:1100px;margin:0 auto}
+.gc-crumb{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);margin:0 0 14px}
+.gc-crumb a{color:inherit}
+.gc-hero h1{font:900 clamp(32px,4.4vw,60px)/1 var(--display);letter-spacing:-.04em;margin:0 0 14px}
+.gc-lead{max-width:60ch;font-size:clamp(17px,1.4vw,19px);margin:0}
+.gc-tool{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:24px var(--gutter);max-width:1100px;margin:0 auto;align-items:start}
+.gc-card{background:var(--card);color:var(--card-ink);border:2px solid var(--ink);border-radius:18px;padding:clamp(16px,2.4vw,28px);box-shadow:8px 8px 0 var(--ink)}
+.gc-scale{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.gc-scale label{cursor:pointer}
+.gc-scale input{position:absolute;opacity:0}
+.gc-scale span{display:inline-block;padding:9px 14px;border:1.5px solid var(--card-ink);border-radius:999px;font-weight:700}
+.gc-scale small{font-weight:400;color:var(--card-ink-2)}
+.gc-scale input:checked+span{background:var(--card-ink);color:var(--card)}
+.gc-scale input:checked+span small{color:inherit;opacity:.8}
+.gc-scale input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.gc-table{width:100%;border-collapse:collapse}
+.gc-table th{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;text-align:left;color:var(--card-ink-2);padding:0 6px 8px}
+.gc-opt{text-transform:none;letter-spacing:0}
+.gc-table td{padding:4px 6px}
+.gc-table td:nth-child(2){width:90px}.gc-table td:nth-child(3){width:96px}.gc-table td:nth-child(4){width:40px}
+.gc-table input,.gc-table select,.gc-prev input{width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1.5px solid var(--card-ink);border-radius:10px;background:transparent;color:inherit}
+.gc-del{width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+.gc-del:hover{background:rgba(var(--shadow),.12)}
+.gc-add,.gc-reset{margin-top:10px;font:700 15px/1 var(--text);padding:11px 16px;border-radius:999px;border:1.5px solid var(--card-ink);background:transparent;color:inherit;cursor:pointer}
+.gc-add{background:var(--card-ink);color:var(--card)}
+.gc-reset{border-color:transparent;text-decoration:underline;padding-left:0;margin-top:6px}
+.gc-export{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.gc-btn{font:700 15px/1 var(--text);padding:11px 16px;border-radius:999px;border:1.5px solid var(--card-ink);background:transparent;color:inherit;cursor:pointer}
+.gc-btn:hover{background:var(--card-ink);color:var(--card)}
+.gc-btn[disabled]{opacity:.5;cursor:progress}
+.gc-export .gc-reset{margin-top:0}
+.gc-msg{margin:10px 0 0;font-size:14px;color:var(--card-ink-2);min-height:1em}
+.gc-msg a{color:inherit;font-weight:700}
+.gc-prev{margin:18px 0 0}
+.gc-prev summary{cursor:pointer;font-weight:700}
+.gc-prev-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.gc-prev label{font-size:14px;color:var(--card-ink-2);display:grid;gap:6px}
+.gc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px;padding-top:18px;border-top:1.5px dashed var(--card-ink)}
+.gc-out>div{display:grid;gap:2px}
+.gc-out>div[hidden]{display:none}
+.gc-k{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--card-ink-2)}
+.gc-out b{font:900 clamp(34px,4vw,48px)/1 var(--display);letter-spacing:-.03em}
+.gc-s{font-size:13px;color:var(--card-ink-2)}
+.gc-app{border:2px solid var(--ink);border-radius:18px;padding:22px;position:sticky;top:16px}
+.gc-app img{border-radius:14px}
+.gc-app h2{font:700 22px/1.1 var(--display);letter-spacing:-.02em;margin:12px 0 8px}
+.gc-app p{margin:0 0 16px;font-size:15px}
+.gc-text{max-width:760px;margin:0 auto;padding:24px var(--gutter) 64px}
+.gc-text h2{font:700 clamp(20px,1.8vw,26px)/1.1 var(--display);letter-spacing:-.02em;margin:36px 0 12px}
+.gc-text h3{font-size:17px;margin:22px 0 6px}
+.gc-formula{font:600 15px/1.4 var(--mono);padding:12px 14px;border:1.5px solid var(--ink);border-radius:10px;display:inline-block}
+.gc-scales{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.gc-scales h3{margin-top:0}
+.gc-fine{font-size:15px;color:var(--ink-2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:820px){.gc-tool{grid-template-columns:1fr}.gc-app{position:static}}
+@media (max-width:520px){.gc-table th:first-child,.gc-table td:first-child{display:none}.gc-prev-grid{grid-template-columns:1fr}}
+.gc-more{margin:18px 0 0;padding-top:14px;border-top:1.5px dashed var(--ink)}
+<style>
+.gc-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 6px}
+.gc-row label{font-size:14px;color:var(--card-ink-2);display:grid;gap:6px}
+.gc-row label[hidden]{display:none}
+.gc-row input,.gc-row select{width:100%;box-sizing:border-box;font:inherit;color:var(--card-ink);padding:10px 12px;border:1.5px solid var(--card-ink);border-radius:10px;background:transparent}
+.gc-row select option{color:#000}
+.gc-hint{font-size:13px;color:var(--card-ink-2);margin:4px 0 0}
+.gc-tbl{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:15px}
+.gc-tbl th,.gc-tbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line,rgba(127,127,127,.35))}
+.gc-tbl th{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.gc-card .gc-tbl{font-size:14px}
+.gc-more{margin:18px 0 0;padding-top:14px;border-top:1.5px dashed var(--ink)}
+.gc-more h3{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px}
+.gc-more ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.gc-more a{font-weight:700}
+.gc-more [aria-current]{font-weight:400;color:var(--ink-2)}
+.gc-warn{color:#c0392b}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snoochie Soft">
+<meta property="og:title" content="CGPA to Percentage Calculator: CBSE, Anna University, VTU">
+<meta property="og:description" content="Free CGPA to percentage calculator. Convert CGPA to percentage (and back) with the CBSE × 9.5 rule, CGPA × 10, VTU, Mumbai University or your own multiplier, with a full conversion table.">
+<meta property="og:url" content="https://snoochiesoft.com/loopclass/cgpa-to-percentage/">
+<meta property="og:image" content="https://snoochiesoft.com/img/og/loopclass-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CGPA to Percentage Calculator", "url": "https://snoochiesoft.com/loopclass/cgpa-to-percentage/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free CGPA to percentage calculator. Convert CGPA to percentage (and back) with the CBSE × 9.5 rule, CGPA × 10, VTU, Mumbai University or your own multiplier, with a full conversion table.", "author": {"@type": "Organization", "name": "Snoochie Soft", "url": "https://snoochiesoft.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert CGPA to percentage?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply your CGPA by your board's or university's factor. For CBSE it is CGPA × 9.5, for Anna University CGPA × 10, for VTU's 2015 to 2018 schemes (CGPA − 0.75) × 10. Pick the rule in the calculator to see the result."}}, {"@type": "Question", "name": "What is 8.5 CGPA in percentage?", "acceptedAnswer": {"@type": "Answer", "text": "80.75% under the CBSE rule (8.5 × 9.5), 85% under CGPA × 10 and 77.5% under the VTU rule."}}, {"@type": "Question", "name": "How do I convert percentage to CGPA?", "acceptedAnswer": {"@type": "Answer", "text": "Reverse the same rule: for CBSE divide the percentage by 9.5, for CGPA × 10 divide by 10. The calculator does this in the Percentage → CGPA box."}}, {"@type": "Question", "name": "Can I convert a 4.0 GPA to a percentage?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Simple proportion and the 4.0 scale: GPA ÷ 4 × 100. Many universities, including in the US and Pakistan, use their own tables instead, so check yours before using the figure in an application."}}, {"@type": "Question", "name": "Which formula should I use for a job or a master's application?", "acceptedAnswer": {"@type": "Answer", "text": "The one printed on your marksheet or in your university's regulations. If there is none, many employers accept CGPA × 9.5 or × 10, but say which rule you used."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Loopclass", "item": "https://snoochiesoft.com/loopclass/"}, {"@type": "ListItem", "position": 2, "name": "CGPA to percentage", "item": "https://snoochiesoft.com/loopclass/cgpa-to-percentage/"}]}</script>
+<meta property="og:image" content="https://snoochiesoft.com/img/og/loopclass-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GPA & CGPA Calculator", "url": "https://snoochiesoft.com/loopclass/gpa-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free GPA and CGPA calculator. Enter courses, credits and grades to get your semester GPA and cumulative CGPA on a 4.0, 5.0 or 10-point scale, plus CGPA to percentage.", "author": {"@type": "Organization", "name": "Snoochie Soft", "url": "https://snoochiesoft.com/"}}</script>
+</head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Loopclass", "item": "https://snoochiesoft.com/loopclass/"}, {"@type": "ListItem", "position": 2, "name": "GPA calculator", "item": "https://snoochiesoft.com/loopclass/gpa-calculator/"}]}</script>
+<script src="../../js/label.js" defer></script>
+<script defer src="https://stats.spokojnasiec.pl/script.js" data-website-id="ae07d2b8-0454-4175-944a-c2b7a6d87c9f" data-domains="snoochiesoft.com,snoochie-soft.github.io"></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.umami)return;var h=a.getAttribute("href")||"";if(h.indexOf("play.google.com")>-1){var m=h.match(/id=([^&]+)/);window.umami.track("google-play",{app:m?m[1]:"",strona:location.pathname})}});</script>
+</head>
+<body class="app" style="--c1:#ffc21a;--c2:#1d1a2b;--c3:#1d1a2b">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../" aria-label="Snoochie Soft, home">
+    <img src="../../apple-touch-icon.png" alt="" width="40" height="40">
+    <span><b>Snoochie Soft</b><small>Independent Android studio</small></span>
+  </a>
+  <nav class="mainnav" aria-label="Main">
+    <a href="../../#catalogue">Catalogue</a>
+    <a href="../../#rules">House rules</a>
+  <section class="gc-hero" aria-labelledby="h1">
+    <p class="gc-crumb"><a href="../">Loopclass</a> <span aria-hidden="true">/</span> CGPA to percentage</p>
+    <h1 id="h1">CGPA to percentage calculator</h1>
+    <p class="gc-lead">Type your CGPA and pick your board's or university's rule. You get the percentage, the reverse conversion and a full table for that rule. Free, no sign-up.</p>
+  </section>
+
+  <section class="gc-tool" aria-label="Calculator">
+    <div class="gc-card">
+      <div class="gc-row">
+        <label>Your CGPA <input id="cg" type="number" inputmode="decimal" min="0" max="10" step="0.01" value="8.2"></label>
+        <label>Conversion rule
+          <select id="rule">
+            <option value="cbse">CBSE: CGPA × 9.5</option>
+            <option value="x10">CGPA × 10 (Anna University)</option>
+            <option value="vtu">VTU 2015-2018 schemes: (CGPA − 0.75) × 10</option>
+            <option value="mu">Mumbai University: 7.1 × CGPA + 11</option>
+            <option value="prop">Simple proportion: CGPA ÷ scale × 100</option>
+            <option value="custom">Custom multiplier</option>
+          </select>
+        </label>
+        <label id="scaleBox" hidden>Scale
+          <select id="scale"><option value="10">10-point</option><option value="4">4.0</option><option value="5">5.0</option></select>
+        </label>
+        <label id="multBox" hidden>Multiplier <input id="mult" type="number" inputmode="decimal" min="0" step="0.05" value="9.5"></label>
+      </div>
+      <p class="gc-hint" id="ruleNote"></p>
+      <div class="gc-out" aria-live="polite">
+        <div><span class="gc-k">Percentage</span><b id="pct">-</b><span class="gc-s" id="pctNote"></span></div>
+        <div><span class="gc-k">Percentage → CGPA</span>
+          <label class="gc-s" style="display:grid;gap:6px">Enter a percentage <input id="rp" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="e.g. 75" style="font:inherit;padding:9px 10px;border:1.5px solid var(--card-ink);border-radius:10px;background:transparent;color:inherit"></label>
+          <span class="gc-s" id="rcg"></span></div>
+      </div>
+      <table class="gc-tbl" aria-label="CGPA to percentage table for the selected rule">
+        <thead><tr><th scope="col">CGPA</th><th scope="col">Percentage</th><th scope="col">CGPA</th><th scope="col">Percentage</th></tr></thead>
+        <tbody id="tbl"></tbody>
+      </table>
+    </div>
+
+    <aside class="gc-app" aria-label="Loopclass app">
+      <img src="../img/icon-192.png" alt="" width="64" height="64" loading="lazy">
+      <h2>Keep your CGPA on track</h2>
+      <p>Loopclass tracks your grades and CGPA all semester, next to your timetable, homework and exam countdowns. No account, works offline.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=app.loopclass.planner" rel="noopener"><img src="../../img/badges/play-en.png" alt="Get Loopclass on Google Play" width="188" height="56"></a>
+      <nav class="gc-more" aria-label="Free calculators"><h3>Free calculators</h3><ul><li><a href="../gpa-calculator/">GPA &amp; CGPA calculator</a></li><li><span aria-current="page">CGPA to percentage</span></li><li><a href="../final-grade-calculator/">Final grade calculator</a></li></ul></nav>
+    </aside>
+  </section>
+
+  <section class="gc-text" aria-labelledby="how">
+    <h2 id="how">How CGPA is converted to percentage</h2>
+    <p>There is no single worldwide formula. Each board or university sets its own rule, and many print it on the back of the marksheet. The most common ones:</p>
+    <table class="gc-tbl">
+      <thead><tr><th scope="col">Rule</th><th scope="col">Formula</th><th scope="col">8.0 CGPA gives</th></tr></thead>
+      <tbody>
+        <tr><td>CBSE (school, 10-point)</td><td>CGPA × 9.5</td><td>76%</td></tr>
+        <tr><td>Anna University</td><td>CGPA × 10</td><td>80%</td></tr>
+        <tr><td>VTU, 2015, 2017 and 2018 schemes</td><td>(CGPA − 0.75) × 10</td><td>72.5%</td></tr>
+        <tr><td>Mumbai University (2017 circular)</td><td>7.1 × CGPA + 11</td><td>67.8%</td></tr>
+        <tr><td>Simple proportion (any scale)</td><td>CGPA ÷ scale × 100</td><td>80%</td></tr>
+      </tbody>
+    </table>
+    <p>Why 9.5 for CBSE? The board took the average marks of students in the top grade band over several years, which came out near 95, and divided by the top grade point of 10.</p>
+    <p class="gc-fine">Rules change between schemes and regulations (VTU's 2021 and 2022 schemes, for example, are reported differently), and Mumbai University faculties have used more than one formula. If your university prints a formula on the marksheet or in its regulations, use that one, or the custom multiplier above.</p>
+
+    <h2>Need your CGPA first?</h2>
+    <p>Use the <a href="../gpa-calculator/">GPA &amp; CGPA calculator</a>: add your courses, credits and grades on a 10-point, 4.0 or 5.0 scale, and it works out your semester GPA and cumulative CGPA.</p>
+
+    <h2>Questions</h2>
+    <h3>How do I convert CGPA to percentage?</h3>
+    <p>Multiply your CGPA by your board&#x27;s or university&#x27;s factor. For CBSE it is CGPA × 9.5, for Anna University CGPA × 10, for VTU&#x27;s 2015 to 2018 schemes (CGPA − 0.75) × 10. Pick the rule in the calculator to see the result.</p>
+    <h3>What is 8.5 CGPA in percentage?</h3>
+    <p>80.75% under the CBSE rule (8.5 × 9.5), 85% under CGPA × 10 and 77.5% under the VTU rule.</p>
+    <h3>How do I convert percentage to CGPA?</h3>
+    <p>Reverse the same rule: for CBSE divide the percentage by 9.5, for CGPA × 10 divide by 10. The calculator does this in the Percentage → CGPA box.</p>
+    <h3>Can I convert a 4.0 GPA to a percentage?</h3>
+    <p>Choose Simple proportion and the 4.0 scale: GPA ÷ 4 × 100. Many universities, including in the US and Pakistan, use their own tables instead, so check yours before using the figure in an application.</p>
+    <h3>Which formula should I use for a job or a master&#x27;s application?</h3>
+    <p>The one printed on your marksheet or in your university&#x27;s regulations. If there is none, many employers accept CGPA × 9.5 or × 10, but say which rule you used.</p>
+  </section>
+</main>
+<script>
+(function(){
+  var R={
+    cbse:{f:function(c){return c*9.5},r:function(p){return p/9.5},n:"CBSE rule, 10-point scale."},
+    x10:{f:function(c){return c*10},r:function(p){return p/10},n:"Used by Anna University (R-2015 onward) and many other universities."},
+    vtu:{f:function(c){return (c-0.75)*10},r:function(p){return p/10+0.75},n:"VTU's rule for the 2015, 2017 and 2018 schemes."},
+    mu:{f:function(c){return 7.1*c+11},r:function(p){return (p-11)/7.1},n:"Mumbai University 2017 circular (10-point). Some faculties use another rule; check your marksheet."},
+    prop:{f:function(c,s){return c/s*100},r:function(p,s){return p*s/100},n:"Proportional: works on any scale, but no board uses it officially."},
+    custom:{f:function(c,s,m){return c*m},r:function(p,s,m){return m?p/m:NaN},n:"Use the multiplier your university prints on the marksheet."}
+  };
+  var $=function(id){return document.getElementById(id)};
+  var KEY="cgpa-pct-v1";
+  try{var sv=JSON.parse(localStorage.getItem(KEY));if(sv){if(sv.c)$("cg").value=sv.c;if(R[sv.r])$("rule").value=sv.r;if(sv.s)$("scale").value=sv.s;if(sv.m)$("mult").value=sv.m;}}catch(e){}
+  function fmt(x){return (Math.round(x*100)/100).toString();}
+  function clamp(x){return Math.max(0,Math.min(100,x));}
+  function calc(){
+    var k=$("rule").value,rule=R[k],c=parseFloat($("cg").value),s=k==="prop"?+$("scale").value:10,m=parseFloat($("mult").value);
+    $("scaleBox").hidden=k!=="prop";$("multBox").hidden=k!=="custom";
+    $("cg").max=s;$("ruleNote").textContent=rule.n;
+    var ok=c>=0&&c<=s;
+    $("pct").textContent=ok&&!isNaN(rule.f(c,s,m))?fmt(clamp(rule.f(c,s,m)))+"%":"-";
+    $("pctNote").textContent=isNaN(c)?"":(ok?"CGPA "+c+" out of "+s:"CGPA must be between 0 and "+s);
+    var p=parseFloat($("rp").value),rc=rule.r(p,s,m);
+    $("rcg").textContent=isNaN(p)?"":(p<0||p>100?"Enter 0 to 100":"CGPA "+fmt(Math.max(0,Math.min(s,rc)))+" out of "+s);
+    var steps=[],a=s===10?5:s/2,st=s===10?0.25:0.1,rows=[];
+    for(var x=s;x>=a-1e-9;x-=st)steps.push(Math.round(x*100)/100);
+    var half=Math.ceil(steps.length/2);
+    for(var i=0;i<half;i++){var l=steps[i],r=steps[i+half];
+      rows.push("<tr><td>"+l.toFixed(2)+"</td><td>"+fmt(clamp(rule.f(l,s,m)))+"%</td><td>"+(r!=null?r.toFixed(2):"")+"</td><td>"+(r!=null?fmt(clamp(rule.f(r,s,m)))+"%":"")+"</td></tr>");}
+    $("tbl").innerHTML=rows.join("");
+    try{localStorage.setItem(KEY,JSON.stringify({c:$("cg").value,r:k,s:$("scale").value,m:$("mult").value}));}catch(e){}
+  }
+  ["cg","rule","scale","mult","rp"].forEach(function(id){$(id).addEventListener("input",calc);$(id).addEventListener("change",calc);});
+  calc();
+})();
+</script>
+        tc.requestAccessToken();
+      }).catch(function(){driveBtn.disabled=false;msg.textContent="Could not reach Google. Check your connection.";});
+    });
+  }
+})();
+</script>
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="../../" aria-label="Snoochie Soft, home">
+        <img src="../../apple-touch-icon.png" alt="" width="40" height="40" loading="lazy">
+        <span><b>Snoochie Soft</b><small>Small apps, made properly.</small></span>
+      </a>
+      <p>SnoochieSoft@proton.me<br>Bydgoszcz, Poland</p>
+    </div>
+    <nav class="foot-rel foot-legal" aria-label="Privacy policy and terms"><h2>Legal</h2><ul><li class="own"><span class="nm">Loopclass</span><span class="lg"><a href="../../loopclass/privacy/">Privacy</a> <a href="../../loopclass/terms/">Terms</a></span></li><li class="all"><a class="nm" href="../../legal/">Privacy &amp; terms for all apps</a></li></ul></nav>
+  </div>
+  <div class="foot-bar">
+    <a href="mailto:SnoochieSoft@proton.me">Contact</a>
