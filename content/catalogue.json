@@ -264,6 +264,66 @@
           "lang": "en",
           "href": "loopclass/gpa-calculator/",
           "label": "Free GPA & CGPA calculator"
+        },
+        {
+          "lang": "pl",
+          "href": "loopclass/gpa-calculator/",
+          "label": "Darmowy kalkulator GPA i CGPA (po angielsku)"
+        },
+        {
+          "lang": "de",
+          "href": "loopclass/gpa-calculator/",
+          "label": "Kostenloser GPA- und CGPA-Rechner (Englisch)"
+        },
+        {
+          "lang": "fr",
+          "href": "loopclass/gpa-calculator/",
+          "label": "Calculateur de GPA et CGPA gratuit (en anglais)"
+        },
+        {
+          "lang": "es",
+          "href": "loopclass/gpa-calculator/",
+          "label": "Calculadora de GPA y CGPA gratis (en inglés)"
+        },
+        {
+          "lang": "es-mx",
+          "href": "loopclass/gpa-calculator/",
+          "label": "Calculadora de GPA y CGPA gratis (en inglés)"
+        },
+        {
+          "lang": "pt-br",
+          "href": "loopclass/gpa-calculator/",
+          "label": "Calculadora de GPA e CGPA grátis (em inglês)"
+        },
+        {
+          "lang": "it",
+          "href": "loopclass/gpa-calculator/",
+          "label": "Calcolatore GPA e CGPA gratuito (in inglese)"
+        },
+        {
+          "lang": "cs",
+          "href": "loopclass/gpa-calculator/",
+          "label": "Bezplatná kalkulačka GPA a CGPA (anglicky)"
+        },
+        {
+          "lang": "tr",
+          "href": "loopclass/gpa-calculator/",
+          "label": "Ücretsiz GPA ve CGPA hesaplayıcı (İngilizce)"
+        },
+        {
+          "lang": "ja",
+          "href": "loopclass/gpa-calculator/",
+          "label": "無料のGPA・CGPA計算ツール（英語）"
+        },
+        {
+          "lang": "ko",
+          "href": "loopclass/gpa-calculator/",
+          "label": "무료 GPA·CGPA 계산기 (영어)"
+        },
+        {
+          "lang": "id",
+          "href": "loopclass/gpa-calculator/",
+          "label": "Kalkulator GPA dan CGPA gratis (bahasa Inggris)"
         }
       ],
       "legal": [
