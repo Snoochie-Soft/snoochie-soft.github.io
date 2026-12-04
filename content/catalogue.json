@@ -341,6 +341,18 @@
       "id": "transcriber",
       "no": "SNS-005",
       "slug": "audio-transcriber",
+      "tools": [
+        {
+          "lang": "en",
+          "href": "audio-transcriber/transcribe-audio-offline-android/",
+          "label": "How to transcribe audio offline"
+        },
+        {
+          "lang": "en",
+          "href": "audio-transcriber/voice-journal/",
+          "label": "Keep a private voice journal"
+        }
+      ],
       "package": "pl.snoochiesoft.audiotranscriber",
       "play": "https://play.google.com/store/apps/details?id=pl.snoochiesoft.audiotranscriber",
       "icon": "audio-transcriber/img/icon-192.png",
@@ -437,6 +449,8 @@
     "loopclass/privacy/",
     "loopclass/terms/",
     "loopclass/gpa-calculator/",
+    "audio-transcriber/transcribe-audio-offline-android/",
+    "audio-transcriber/voice-journal/",
     "szybciej-sie-nie-da/terms/",
     "pug-bubble-dig/",
     "pug-bubble-dig/privacy/",

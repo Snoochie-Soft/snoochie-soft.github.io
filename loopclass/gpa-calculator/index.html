@@ -43,6 +43,13 @@
 .gc-add,.gc-reset{margin-top:10px;font:700 15px/1 var(--text);padding:11px 16px;border-radius:999px;border:1.5px solid var(--card-ink);background:transparent;color:inherit;cursor:pointer}
 .gc-add{background:var(--card-ink);color:var(--card)}
 .gc-reset{border-color:transparent;text-decoration:underline;padding-left:0;margin-top:6px}
+.gc-export{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.gc-btn{font:700 15px/1 var(--text);padding:11px 16px;border-radius:999px;border:1.5px solid var(--card-ink);background:transparent;color:inherit;cursor:pointer}
+.gc-btn:hover{background:var(--card-ink);color:var(--card)}
+.gc-btn[disabled]{opacity:.5;cursor:progress}
+.gc-export .gc-reset{margin-top:0}
+.gc-msg{margin:10px 0 0;font-size:14px;color:var(--card-ink-2);min-height:1em}
+.gc-msg a{color:inherit;font-weight:700}
 .gc-prev{margin:18px 0 0}
 .gc-prev summary{cursor:pointer;font-weight:700}
 .gc-prev-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
@@ -76,7 +83,7 @@
 <meta property="og:image" content="https://snoochiesoft.com/img/og/loopclass-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GPA & CGPA Calculator", "url": "https://snoochiesoft.com/loopclass/gpa-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free GPA and CGPA calculator. Enter courses, credits and grades to get your semester GPA and cumulative CGPA on a 4.0, 5.0 or 10-point scale, plus CGPA to percentage.", "author": {"@type": "Organization", "name": "Snoochie Soft", "url": "https://snoochiesoft.com/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between GPA and CGPA?", "acceptedAnswer": {"@type": "Answer", "text": "GPA usually means one semester or term. CGPA (cumulative GPA) is the average over every semester so far, weighted by credits."}}, {"@type": "Question", "name": "How do I convert CGPA to percentage?", "acceptedAnswer": {"@type": "Answer", "text": "On a 10-point scale many schools use CGPA × 9.5 (the CBSE rule), and this calculator shows that figure. Some universities use another formula, so check yours."}}, {"@type": "Question", "name": "Do pass/fail courses count?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Leave them out unless your school gives them grade points."}}, {"@type": "Question", "name": "Is my data saved?", "acceptedAnswer": {"@type": "Answer", "text": "Only in your own browser, so the list is still there when you come back. Nothing is sent anywhere."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between GPA and CGPA?", "acceptedAnswer": {"@type": "Answer", "text": "GPA usually means one semester or term. CGPA (cumulative GPA) is the average over every semester so far, weighted by credits."}}, {"@type": "Question", "name": "How do I convert CGPA to percentage?", "acceptedAnswer": {"@type": "Answer", "text": "On a 10-point scale many schools use CGPA × 9.5 (the CBSE rule), and this calculator shows that figure. Some universities use another formula, so check yours."}}, {"@type": "Question", "name": "Do pass/fail courses count?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Leave them out unless your school gives them grade points."}}, {"@type": "Question", "name": "Can I export my GPA to Excel or Google Sheets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Download an .xlsx file with your courses, credits, grade points and the GPA and CGPA as formulas, or save the same sheet to your own Google Drive as a Google Sheets file."}}, {"@type": "Question", "name": "Is my data saved?", "acceptedAnswer": {"@type": "Answer", "text": "Only in your own browser, so the list is still there when you come back. We don't receive your grades: the Excel file is made in your browser and Google Drive export goes straight to your own Drive."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Loopclass", "item": "https://snoochiesoft.com/loopclass/"}, {"@type": "ListItem", "position": 2, "name": "GPA calculator", "item": "https://snoochiesoft.com/loopclass/gpa-calculator/"}]}</script>
 <script src="../../js/label.js" defer></script>
 <script defer src="https://stats.spokojnasiec.pl/script.js" data-website-id="ae07d2b8-0454-4175-944a-c2b7a6d87c9f" data-domains="snoochiesoft.com,snoochie-soft.github.io"></script>
@@ -100,7 +107,7 @@
   <section class="gc-hero" aria-labelledby="h1">
     <p class="gc-crumb"><a href="../">Loopclass</a> <span aria-hidden="true">/</span> GPA calculator</p>
     <h1 id="h1">GPA &amp; CGPA calculator</h1>
-    <p class="gc-lead">Add your courses, credits and grades. Your semester GPA updates as you type. Add your current CGPA to see the new cumulative one. Free, no sign-up, nothing leaves your browser.</p>
+    <p class="gc-lead">Add your courses, credits and grades. Your semester GPA updates as you type. Add your current CGPA to see the new cumulative one. Free, no sign-up. Save the result as an Excel file or straight to your Google Drive.</p>
   </section>
 
   <section class="gc-tool" aria-label="Calculator">
@@ -130,7 +137,12 @@
         <div><span class="gc-k">Cumulative CGPA</span><b id="cgpa">-</b><span class="gc-s" id="cgpaNote">add previous semesters</span></div>
         <div id="pctBox" hidden><span class="gc-k">Percentage (CGPA × 9.5)</span><b id="pct">-</b><span class="gc-s">CBSE rule; your university may use another</span></div>
       </div>
-      <button type="button" class="gc-reset" id="reset">Clear all</button>
+      <div class="gc-export">
+        <button type="button" class="gc-btn" id="xlsx">Download Excel (.xlsx)</button>
+        <button type="button" class="gc-btn" id="drive" hidden>Save to Google Drive</button>
+        <button type="button" class="gc-reset" id="reset">Clear all</button>
+      </div>
+      <p class="gc-msg" id="msg" aria-live="polite"></p>
     </div>
 
     <aside class="gc-app" aria-label="Loopclass app">
@@ -163,8 +175,10 @@
     <p>On a 10-point scale many schools use CGPA × 9.5 (the CBSE rule), and this calculator shows that figure. Some universities use another formula, so check yours.</p>
     <h3>Do pass/fail courses count?</h3>
     <p>Usually not. Leave them out unless your school gives them grade points.</p>
+    <h3>Can I export my GPA to Excel or Google Sheets?</h3>
+    <p>Yes. "Download Excel" saves an .xlsx file with your courses, credits, grade points and the GPA and CGPA as formulas, so the totals update if you change a grade in Excel, LibreOffice or Google Sheets. "Save to Google Drive" puts the same sheet in your own Drive as a Google Sheets file.</p>
     <h3>Is my data saved?</h3>
-    <p>Only in your own browser, so the list is still there when you come back. Nothing is sent anywhere. Use "Clear all" to remove it.</p>
+    <p>Only in your own browser, so the list is still there when you come back. We don't receive your grades. The Excel file is made in your browser, and "Save to Google Drive" sends it directly from your browser to your own Google Drive, with access only to the file it creates. Use "Clear all" to remove the list.</p>
   </section>
 </main>
 <script>
@@ -225,6 +239,99 @@
     saved.r.forEach(addRow);document.getElementById("prevGpa").value=saved.pg||"";document.getElementById("prevCr").value=saved.pc||"";
   }else{for(var i=0;i<4;i++)addRow();}
   calc();
+
+  /* ---- eksport: xlsx (zip bez kompresji) i Google Drive ---- */
+  var DRIVE_CLIENT_ID="169546457002-ekosvmsg44174g4cj503tcral17vh8ri.apps.googleusercontent.com";
+  var msg=document.getElementById("msg");
+  function rowsData(){return [].map.call(rows.rows,function(tr){var s=tr.cells[2].firstChild;return {n:tr.cells[0].firstChild.value,c:parseFloat(tr.cells[1].firstChild.value),g:label(s),p:parseFloat(s.value)};}).filter(function(r){return r.c>0&&!isNaN(r.p);});}
+  function xe(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function sheetXml(){
+    var d=rowsData(),max=+scale(),out=[],r=0;
+    var pg=parseFloat(document.getElementById("prevGpa").value),pc=parseFloat(document.getElementById("prevCr").value);
+    function S(ref,v,st){return '<c r="'+ref+'" t="inlineStr"'+(st?' s="'+st+'"':'')+'><is><t xml:space="preserve">'+xe(v)+'</t></is></c>';}
+    function N(ref,v,st){return '<c r="'+ref+'"'+(st?' s="'+st+'"':'')+'><v>'+v+'</v></c>';}
+    function F(ref,f,st){return '<c r="'+ref+'"'+(st?' s="'+st+'"':'')+'><f>'+xe(f)+'</f></c>';}
+    function row(cells){r++;out.push('<row r="'+r+'">'+cells.join("")+'</row>');}
+    row([S("A1","GPA & CGPA calculation",1)]);
+    row([S("A2","Scale"),S("B2",max===4?"4.0 (US letter grades)":max===5?"5.0 (Nigeria)":"10-point (India)")]);
+    row([S("A3","Made with"),S("B3","snoochiesoft.com/loopclass/gpa-calculator/")]);
+    r++;
+    row([S("A5","Course",1),S("B5","Credits",1),S("C5","Grade",1),S("D5","Grade points",1),S("E5","Credits x points",1)]);
+    var first=r+1;
+    d.forEach(function(x,i){var k=r+1;row([S("A"+k,x.n||("Course "+(i+1))),N("B"+k,x.c),S("C"+k,x.g),N("D"+k,x.p),F("E"+k,"B"+k+"*D"+k)]);});
+    var last=Math.max(r,first);r++;
+    var g=r+1;row([S("A"+g,"Semester GPA",1),F("B"+g,"IF(SUM(B"+first+":B"+last+")=0,0,ROUND(SUM(E"+first+":E"+last+")/SUM(B"+first+":B"+last+"),2))",2)]);
+    if(pg>=0&&pc>0){
+      var a=r+1;row([S("A"+a,"Previous CGPA"),N("B"+a,pg)]);
+      var b=r+1;row([S("A"+b,"Credits completed"),N("B"+b,pc)]);
+      var c=r+1;row([S("A"+c,"Cumulative CGPA",1),F("B"+c,"ROUND((B"+a+"*B"+b+"+SUM(E"+first+":E"+last+"))/(B"+b+"+SUM(B"+first+":B"+last+")),2)",2)]);
+      if(max===10){var q=r+1;row([S("A"+q,"Percentage (CGPA x 9.5)"),F("B"+q,"ROUND(B"+c+"*9.5,2)")]);}
+    }else if(max===10){var q2=r+1;row([S("A"+q2,"Percentage (GPA x 9.5)"),F("B"+q2,"ROUND(B"+g+"*9.5,2)")]);}
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="28" customWidth="1"/><col min="2" max="5" width="16" customWidth="1"/></cols><sheetData>'+out.join("")+'</sheetData></worksheet>';
+  }
+  var CRC=(function(){var t=[],c;for(var n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+  function crc32(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+  function zip(files){
+    var enc=new TextEncoder(),parts=[],central=[],off=0,now=new Date();
+    var dt=((now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1))&0xFFFF,dd=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate())&0xFFFF;
+    files.forEach(function(f){
+      var name=enc.encode(f[0]),data=enc.encode(f[1]),crc=crc32(data);
+      var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+      parts.push(new Uint8Array(h.buffer),name,data);
+      var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(12,dt,true);c.setUint16(14,dd,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+      central.push(new Uint8Array(c.buffer),name);off+=30+name.length+data.length;
+    });
+    var size=central.reduce(function(s,x){return s+x.length;},0),e=new DataView(new ArrayBuffer(22));
+    e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
+    return new Blob(parts.concat(central,[new Uint8Array(e.buffer)]),{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  }
+  function xlsxBlob(){
+    var X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    return zip([
+      ["[Content_Types].xml",X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+      ["_rels/.rels",X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ["xl/workbook.xml",X+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="GPA" sheetId="1" r:id="rId1"/></sheets><calcPr fullCalcOnLoad="1"/></workbook>'],
+      ["xl/_rels/workbook.xml.rels",X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ["xl/styles.xml",X+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" applyFont="1"/><xf fontId="1" numFmtId="164" applyFont="1" applyNumberFormat="1"/></cellXfs></styleSheet>'],
+      ["xl/worksheets/sheet1.xml",sheetXml()]
+    ]);
+  }
+  function fileName(){return "GPA calculation "+new Date().toISOString().slice(0,10);}
+  function track(n){try{if(window.umami)umami.track(n);}catch(e){}}
+  document.getElementById("xlsx").addEventListener("click",function(){
+    if(!rowsData().length){msg.textContent="Add at least one course with credits first.";return;}
+    var a=document.createElement("a");a.href=URL.createObjectURL(xlsxBlob());a.download=fileName()+".xlsx";document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);msg.textContent="Excel file downloaded.";track("gpa-export-xlsx");
+  });
+  var driveBtn=document.getElementById("drive");
+  if(DRIVE_CLIENT_ID){
+    driveBtn.hidden=false;
+    var gisLoading=null;
+    function loadGis(){if(window.google&&google.accounts&&google.accounts.oauth2)return Promise.resolve();if(gisLoading)return gisLoading;
+      gisLoading=new Promise(function(ok,bad){var s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=ok;s.onerror=function(){gisLoading=null;bad(new Error("load"));};document.head.appendChild(s);});return gisLoading;}
+    function upload(token){
+      var meta={name:fileName(),mimeType:"application/vnd.google-apps.spreadsheet"};
+      var fd=new FormData();fd.append("metadata",new Blob([JSON.stringify(meta)],{type:"application/json"}));fd.append("file",xlsxBlob());
+      return fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink",{method:"POST",headers:{Authorization:"Bearer "+token},body:fd})
+        .then(function(r){if(!r.ok)throw new Error("drive "+r.status);return r.json();});
+    }
+    driveBtn.addEventListener("click",function(){
+      if(!rowsData().length){msg.textContent="Add at least one course with credits first.";return;}
+      driveBtn.disabled=true;msg.textContent="Connecting to Google Drive…";
+      loadGis().then(function(){
+        var tc=google.accounts.oauth2.initTokenClient({client_id:DRIVE_CLIENT_ID,scope:"https://www.googleapis.com/auth/drive.file",
+          callback:function(resp){
+            if(!resp||resp.error||!resp.access_token){driveBtn.disabled=false;msg.textContent="Google Drive was not connected.";return;}
+            msg.textContent="Saving…";
+            upload(resp.access_token).then(function(f){msg.innerHTML='Saved to your Google Drive. <a href="'+xe(f.webViewLink)+'" target="_blank" rel="noopener">Open in Google Sheets</a>';track("gpa-export-drive");try{google.accounts.oauth2.revoke(resp.access_token,function(){});}catch(e){}})
+              .catch(function(){msg.textContent="Saving to Google Drive failed. Try again or download the Excel file.";})
+              .then(function(){driveBtn.disabled=false;});
+          },
+          error_callback:function(){driveBtn.disabled=false;msg.textContent="Google Drive was not connected.";}});
+        tc.requestAccessToken();
+      }).catch(function(){driveBtn.disabled=false;msg.textContent="Could not reach Google. Check your connection.";});
+    });
+  }
 })();
 </script>
 <footer class="foot">
