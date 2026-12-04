@@ -267,13 +267,28 @@
         },
         {
           "lang": "en",
+          "href": "loopclass/sgpa-calculator/",
+          "label": "SGPA calculator"
+        },
+        {
+          "lang": "en",
           "href": "loopclass/cgpa-to-percentage/",
           "label": "CGPA to percentage calculator"
         },
         {
           "lang": "en",
+          "href": "loopclass/percentage-to-gpa/",
+          "label": "Percentage to GPA calculator"
+        },
+        {
+          "lang": "en",
           "href": "loopclass/final-grade-calculator/",
           "label": "Final grade calculator"
+        },
+        {
+          "lang": "pl",
+          "href": "pl/loopclass/kalkulator-sredniej/",
+          "label": "Kalkulator średniej ocen"
         },
         {
           "lang": "pl",
@@ -461,6 +476,9 @@
     "loopclass/gpa-calculator/",
     "loopclass/cgpa-to-percentage/",
     "loopclass/final-grade-calculator/",
+    "loopclass/sgpa-calculator/",
+    "loopclass/percentage-to-gpa/",
+    "pl/loopclass/kalkulator-sredniej/",
     "audio-transcriber/transcribe-audio-offline-android/",
     "audio-transcriber/voice-journal/",
     "szybciej-sie-nie-da/terms/",

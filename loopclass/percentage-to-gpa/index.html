@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage to GPA Calculator: convert % to a 4.0 GPA</title>
+<meta name="description" content="Free percentage to GPA calculator. Convert a percentage to a 4.0 GPA with the US letter-grade chart or a linear scale, and get a credit-weighted GPA for several courses.">
+<link rel="canonical" href="https://snoochiesoft.com/loopclass/percentage-to-gpa/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#d4f03c" media="(prefers-color-scheme: light)" data-light="#d4f03c" data-dark="#1b1e16">
+<meta name="theme-color" content="#1b1e16" media="(prefers-color-scheme: dark)" data-light="#d4f03c" data-dark="#1b1e16">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",m.getAttribute("data-"+t))})}}catch(e){}})();</script>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/label.css">
+<style>
+.gc-hero{padding:clamp(8px,2vh,28px) var(--gutter) 8px;max-width:1100px;margin:0 auto}
+.gc-crumb{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);margin:0 0 14px}
+.gc-crumb a{color:inherit}
+.gc-hero h1{font:900 clamp(32px,4.4vw,60px)/1 var(--display);letter-spacing:-.04em;margin:0 0 14px}
+.gc-lead{max-width:60ch;font-size:clamp(17px,1.4vw,19px);margin:0}
+.gc-tool{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:24px var(--gutter);max-width:1100px;margin:0 auto;align-items:start}
+.gc-card{background:var(--card);color:var(--card-ink);border:2px solid var(--ink);border-radius:18px;padding:clamp(16px,2.4vw,28px);box-shadow:8px 8px 0 var(--ink)}
+.gc-scale{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.gc-scale label{cursor:pointer}
+.gc-scale input{position:absolute;opacity:0}
+.gc-scale span{display:inline-block;padding:9px 14px;border:1.5px solid var(--card-ink);border-radius:999px;font-weight:700}
+.gc-scale small{font-weight:400;color:var(--card-ink-2)}
+.gc-scale input:checked+span{background:var(--card-ink);color:var(--card)}
+.gc-scale input:checked+span small{color:inherit;opacity:.8}
+.gc-scale input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.gc-table{width:100%;border-collapse:collapse}
+.gc-table th{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;text-align:left;color:var(--card-ink-2);padding:0 6px 8px}
+.gc-opt{text-transform:none;letter-spacing:0}
+.gc-table td{padding:4px 6px}
+.gc-table td:nth-child(2){width:90px}.gc-table td:nth-child(3){width:96px}.gc-table td:nth-child(4){width:40px}
+.gc-table input,.gc-table select,.gc-prev input{width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1.5px solid var(--card-ink);border-radius:10px;background:transparent;color:inherit}
+.gc-del{width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+.gc-del:hover{background:rgba(var(--shadow),.12)}
+.gc-add,.gc-reset{margin-top:10px;font:700 15px/1 var(--text);padding:11px 16px;border-radius:999px;border:1.5px solid var(--card-ink);background:transparent;color:inherit;cursor:pointer}
+.gc-add{background:var(--card-ink);color:var(--card)}
+.gc-reset{border-color:transparent;text-decoration:underline;padding-left:0;margin-top:6px}
+.gc-export{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.gc-btn{font:700 15px/1 var(--text);padding:11px 16px;border-radius:999px;border:1.5px solid var(--card-ink);background:transparent;color:inherit;cursor:pointer}
+.gc-btn:hover{background:var(--card-ink);color:var(--card)}
+.gc-btn[disabled]{opacity:.5;cursor:progress}
+.gc-export .gc-reset{margin-top:0}
+.gc-msg{margin:10px 0 0;font-size:14px;color:var(--card-ink-2);min-height:1em}
+.gc-msg a{color:inherit;font-weight:700}
+.gc-prev{margin:18px 0 0}
+.gc-prev summary{cursor:pointer;font-weight:700}
+.gc-prev-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.gc-prev label{font-size:14px;color:var(--card-ink-2);display:grid;gap:6px}
+.gc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px;padding-top:18px;border-top:1.5px dashed var(--card-ink)}
+.gc-out>div{display:grid;gap:2px}
+.gc-out>div[hidden]{display:none}
+.gc-k{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--card-ink-2)}
+.gc-out b{font:900 clamp(34px,4vw,48px)/1 var(--display);letter-spacing:-.03em}
+.gc-s{font-size:13px;color:var(--card-ink-2)}
+.gc-app{border:2px solid var(--ink);border-radius:18px;padding:22px;position:sticky;top:16px}
+.gc-app img{border-radius:14px}
+.gc-app h2{font:700 22px/1.1 var(--display);letter-spacing:-.02em;margin:12px 0 8px}
+.gc-app p{margin:0 0 16px;font-size:15px}
+.gc-text{max-width:760px;margin:0 auto;padding:24px var(--gutter) 64px}
+.gc-text h2{font:700 clamp(20px,1.8vw,26px)/1.1 var(--display);letter-spacing:-.02em;margin:36px 0 12px}
+.gc-text h3{font-size:17px;margin:22px 0 6px}
+.gc-formula{font:600 15px/1.4 var(--mono);padding:12px 14px;border:1.5px solid var(--ink);border-radius:10px;display:inline-block}
+.gc-scales{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.gc-scales h3{margin-top:0}
+.gc-fine{font-size:15px;color:var(--ink-2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:820px){.gc-tool{grid-template-columns:1fr}.gc-app{position:static}}
+@media (max-width:520px){.gc-table th:first-child,.gc-table td:first-child{display:none}.gc-prev-grid{grid-template-columns:1fr}}
+</style>
+<style>
+.gc-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 6px}
+.gc-row label{font-size:14px;color:var(--card-ink-2);display:grid;gap:6px}
+.gc-row label[hidden]{display:none}
+.gc-row input,.gc-row select{width:100%;box-sizing:border-box;font:inherit;color:var(--card-ink);padding:10px 12px;border:1.5px solid var(--card-ink);border-radius:10px;background:transparent}
+.gc-row select option{color:#000}
+.gc-hint{font-size:13px;color:var(--card-ink-2);margin:4px 0 0}
+.gc-tbl{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:15px}
+.gc-tbl th,.gc-tbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line,rgba(127,127,127,.35))}
+.gc-tbl th{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.gc-card .gc-tbl{font-size:14px}
+.gc-more{margin:18px 0 0;padding-top:14px;border-top:1.5px dashed var(--ink)}
+.gc-more h3{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px}
+.gc-more ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.gc-more a{font-weight:700}
+.gc-more [aria-current]{font-weight:400;color:var(--ink-2)}
+.gc-warn{color:#c0392b}
+.gc-table td:nth-child(3){width:118px}
+.gc-table select{padding-right:6px}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snoochie Soft">
+<meta property="og:title" content="Percentage to GPA Calculator: convert % to a 4.0 GPA">
+<meta property="og:description" content="Free percentage to GPA calculator. Convert a percentage to a 4.0 GPA with the US letter-grade chart or a linear scale, and get a credit-weighted GPA for several courses.">
+<meta property="og:url" content="https://snoochiesoft.com/loopclass/percentage-to-gpa/">
+<meta property="og:image" content="https://snoochiesoft.com/img/og/loopclass-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Percentage to GPA Calculator", "url": "https://snoochiesoft.com/loopclass/percentage-to-gpa/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free percentage to GPA calculator. Convert a percentage to a 4.0 GPA with the US letter-grade chart or a linear scale, and get a credit-weighted GPA for several courses.", "author": {"@type": "Organization", "name": "Snoochie Soft", "url": "https://snoochiesoft.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 85 percent in GPA?", "acceptedAnswer": {"@type": "Answer", "text": "On the common US letter-grade chart 85% is a B, which is 3.0. On a straight linear scale it is 3.4."}}, {"@type": "Question", "name": "What percentage is a 3.5 GPA?", "acceptedAnswer": {"@type": "Answer", "text": "3.5 sits between B+ (3.3, 87–89%) and A− (3.7, 90–92%), so roughly 88–90%. A single GPA number does not map back to one exact percentage."}}, {"@type": "Question", "name": "Is 90 percent a 4.0 GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Not on the usual chart: 90–92% is an A−, 3.7. A 4.0 starts at 93%. Some schools give 4.0 from 90%; check yours."}}, {"@type": "Question", "name": "How do I convert my percentage to GPA for a US university application?", "acceptedAnswer": {"@type": "Answer", "text": "Many US universities and evaluators such as WES convert your grades themselves from your transcript. If an application form asks you to estimate, use the method it names; otherwise the letter-grade chart is the most common."}}, {"@type": "Question", "name": "Is my data saved?", "acceptedAnswer": {"@type": "Answer", "text": "Only in your own browser, so the numbers are still there when you come back. Nothing is sent to us."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Loopclass", "item": "https://snoochiesoft.com/loopclass/"}, {"@type": "ListItem", "position": 2, "name": "Percentage to GPA", "item": "https://snoochiesoft.com/loopclass/percentage-to-gpa/"}]}</script>
+<script src="../../js/label.js" defer></script>
+<script defer src="https://stats.spokojnasiec.pl/script.js" data-website-id="ae07d2b8-0454-4175-944a-c2b7a6d87c9f" data-domains="snoochiesoft.com,snoochie-soft.github.io"></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.umami)return;var h=a.getAttribute("href")||"";if(h.indexOf("play.google.com")>-1){var m=h.match(/id=([^&]+)/);window.umami.track("google-play",{app:m?m[1]:"",strona:location.pathname})}});</script>
+</head>
+<body class="app" style="--c1:#ffc21a;--c2:#1d1a2b;--c3:#1d1a2b">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../" aria-label="Snoochie Soft, home">
+    <img src="../../apple-touch-icon.png" alt="" width="40" height="40">
+    <span><b>Snoochie Soft</b><small>Independent Android studio</small></span>
+  </a>
+  <nav class="mainnav" aria-label="Main">
+    <a href="../../#catalogue">Catalogue</a>
+    <a href="../../#rules">House rules</a>
+    <a href="../../#contact">Contact</a>
+  </nav>
+  <button class="theme" type="button" data-theme-toggle data-auto="Theme: automatic (follows your device)" data-light="Theme: light" data-dark="Theme: dark" data-auto-short="Auto" data-light-short="Light" data-dark-short="Dark" aria-label="Theme: automatic (follows your device)" title="Theme: automatic (follows your device)" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="auto"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="dark"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="theme-label" aria-hidden="true">Auto</span></button>
+</header>
+<main id="main">
+  <section class="gc-hero" aria-labelledby="h1">
+    <p class="gc-crumb"><a href="../">Loopclass</a> <span aria-hidden="true">/</span> Percentage to GPA</p>
+    <h1 id="h1">Percentage to GPA calculator</h1>
+    <p class="gc-lead">Type your percentage to see it on the 4.0 GPA scale, with the letter grade. Add several courses for a credit-weighted GPA. Free, no sign-up.</p>
+  </section>
+
+  <section class="gc-tool" aria-label="Calculator">
+    <div class="gc-card">
+      <div class="gc-scale" role="radiogroup" aria-label="Conversion method">
+        <label><input type="radio" name="m" value="chart" checked><span>Letter-grade chart <small>(US)</small></span></label>
+        <label><input type="radio" name="m" value="lin"><span>Linear <small>(% × 4 ÷ 100)</small></span></label>
+      </div>
+      <div class="gc-row">
+        <label>Your percentage <input id="p" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="85"></label>
+      </div>
+      <div class="gc-out" aria-live="polite">
+        <div><span class="gc-k">GPA (4.0 scale)</span><b id="gpa">-</b><span class="gc-s" id="note"></span></div>
+      </div>
+      <details class="gc-prev" id="cBox">
+        <summary>Several courses? Get a credit-weighted GPA</summary>
+        <table class="gc-table" style="margin-top:12px">
+          <thead><tr><th scope="col">Course <span class="gc-opt">(optional)</span></th><th scope="col">Percent</th><th scope="col">Credits</th><th scope="col"><span class="vh">Remove</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <button type="button" class="gc-add" id="add">+ Add course</button>
+        <div class="gc-out" aria-live="polite">
+          <div><span class="gc-k">Weighted GPA</span><b id="wgpa">-</b><span class="gc-s" id="wNote"></span></div>
+          <div><span class="gc-k">Average percentage</span><b id="wpct">-</b><span class="gc-s">weighted by credits</span></div>
+        </div>
+      </details>
+    </div>
+
+    <aside class="gc-app" aria-label="Loopclass app">
+      <img src="../img/icon-192.png" alt="" width="64" height="64" loading="lazy">
+      <h2>Keep your GPA in view</h2>
+      <p>Loopclass tracks your grades and GPA all term, next to your timetable, homework and exam countdowns. No account, works offline.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=app.loopclass.planner" rel="noopener"><img src="../../img/badges/play-en.png" alt="Get Loopclass on Google Play" width="188" height="56"></a>
+      <nav class="gc-more" aria-label="Free calculators"><h3>Free calculators</h3><ul><li><a href="../gpa-calculator/">GPA &amp; CGPA calculator</a></li><li><a href="../sgpa-calculator/">SGPA calculator</a></li><li><a href="../cgpa-to-percentage/">CGPA to percentage</a></li><li><span aria-current="page">Percentage to GPA</span></li><li><a href="../final-grade-calculator/">Final grade calculator</a></li></ul></nav>
+    </aside>
+  </section>
+
+  <section class="gc-text" aria-labelledby="how">
+    <h2 id="how">How percentage converts to GPA</h2>
+    <p>There is no single official formula. Most US high schools and colleges map each percentage band to a letter grade and each letter to grade points. This is the chart the calculator uses by default:</p>
+    <table class="gc-tbl" aria-label="Percentage, letter grade and GPA">
+      <thead><tr><th scope="col">Percent</th><th scope="col">Letter</th><th scope="col">GPA</th></tr></thead>
+      <tbody><tr><td>93–100</td><td>A</td><td>4.0</td></tr><tr><td>90–92</td><td>A−</td><td>3.7</td></tr><tr><td>87–89</td><td>B+</td><td>3.3</td></tr><tr><td>83–86</td><td>B</td><td>3.0</td></tr><tr><td>80–82</td><td>B−</td><td>2.7</td></tr><tr><td>77–79</td><td>C+</td><td>2.3</td></tr><tr><td>73–76</td><td>C</td><td>2.0</td></tr><tr><td>70–72</td><td>C−</td><td>1.7</td></tr><tr><td>67–69</td><td>D+</td><td>1.3</td></tr><tr><td>65–66</td><td>D</td><td>1.0</td></tr><tr><td>below 65</td><td>F</td><td>0.0</td></tr></tbody>
+    </table>
+    <p>A GPA over several courses is the credit-weighted average of each course's grade points, not the GPA of your average percentage. Two courses at 95% and 75% average 85% (a B, 3.0), but their grade points are 4.0 and 2.0, which also average 3.0 here; with other numbers the two methods can differ by a few tenths.</p>
+    <h2>The linear method</h2>
+    <p>Some applications ask for a straight scale: GPA = percentage × 4 ÷ 100, so 85% becomes 3.4. It is simpler but usually lower than the chart, because the chart gives a full 4.0 from 93%.</p>
+    <p class="gc-fine">Credential evaluators (WES, ECE and others) and universities use their own tables, often based on your country's grading and your institution. Use this as an estimate and check what the school you apply to asks for. Coming from a 10-point CGPA? Convert it with the <a href="../cgpa-to-percentage/">CGPA to percentage calculator</a> first.</p>
+
+    <h2>Questions</h2>
+    <h3>What is 85 percent in GPA?</h3>
+    <p>On the common US letter-grade chart 85% is a B, which is 3.0. On a straight linear scale it is 3.4.</p>
+    <h3>What percentage is a 3.5 GPA?</h3>
+    <p>3.5 sits between B+ (3.3, 87–89%) and A− (3.7, 90–92%), so roughly 88–90%. A single GPA number does not map back to one exact percentage.</p>
+    <h3>Is 90 percent a 4.0 GPA?</h3>
+    <p>Not on the usual chart: 90–92% is an A−, 3.7. A 4.0 starts at 93%. Some schools give 4.0 from 90%; check yours.</p>
+    <h3>How do I convert my percentage to GPA for a US university application?</h3>
+    <p>Many US universities and evaluators such as WES convert your grades themselves from your transcript. If an application form asks you to estimate, use the method it names; otherwise the letter-grade chart is the most common.</p>
+    <h3>Is my data saved?</h3>
+    <p>Only in your own browser, so the numbers are still there when you come back. Nothing is sent to us.</p>
+  </section>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var KEY="pct-gpa-v1",CB=[[93,"A",4],[90,"A−",3.7],[87,"B+",3.3],[83,"B",3],[80,"B−",2.7],[77,"C+",2.3],[73,"C",2],[70,"C−",1.7],[67,"D+",1.3],[65,"D",1],[0,"F",0]];
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function mode(){return document.querySelector('input[name=m]:checked').value;}
+  function band(p){var q=Math.round(p);for(var i=0;i<CB.length;i++)if(q>=CB[i][0])return CB[i];return CB[CB.length-1];}
+  function gp(p){return mode()==="lin"?p*4/100:band(p)[2];}
+  function row(r){var tr=document.createElement("tr");tr.innerHTML='<td><input aria-label="Course" value="'+esc(r.n)+'"></td><td><input aria-label="Percent" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="'+esc(r.p)+'"></td><td><input aria-label="Credits" type="number" inputmode="decimal" min="0" step="0.5" value="'+esc(r.c)+'"></td><td><button type="button" class="gc-del" aria-label="Remove course">×</button></td>';$("rows").appendChild(tr);}
+  function fmt(x){return (Math.round(x*100)/100).toFixed(2);}
+  function calc(){
+    var p=parseFloat($("p").value);
+    if(p>=0&&p<=100){$("gpa").textContent=fmt(gp(p));$("note").textContent=mode()==="lin"?"linear scale":band(p)[1]+" on the letter-grade chart";}
+    else{$("gpa").textContent="-";$("note").textContent="enter a percentage from 0 to 100";}
+    var c=0,s=0,sp=0,d=[];
+    [].forEach.call($("rows").rows,function(tr){var i=tr.querySelectorAll("input"),pp=parseFloat(i[1].value),cr=parseFloat(i[2].value);d.push({n:i[0].value,p:i[1].value,c:i[2].value});if(pp>=0&&pp<=100&&cr>0){c+=cr;s+=gp(pp)*cr;sp+=pp*cr;}});
+    if(c>0){$("wgpa").textContent=fmt(s/c);$("wNote").textContent=c+" credits";$("wpct").textContent=(Math.round(sp/c*10)/10)+"%";}
+    else{$("wgpa").textContent="-";$("wNote").textContent="add percent and credits";$("wpct").textContent="-";}
+    try{localStorage.setItem(KEY,JSON.stringify({p:$("p").value,m:mode(),rows:d}));}catch(x){}
+  }
+  var sv=null;try{sv=JSON.parse(localStorage.getItem(KEY));}catch(x){}
+  if(sv){if(sv.p!=null)$("p").value=sv.p;if(sv.m){var r=document.querySelector('input[name=m][value="'+sv.m+'"]');if(r)r.checked=true;}}
+  ((sv&&sv.rows&&sv.rows.length)?sv.rows:[{n:"",p:"",c:""},{n:"",p:"",c:""}]).forEach(row);
+  if(sv&&sv.rows&&sv.rows.some(function(x){return x.p!==""}))$("cBox").open=true;
+  document.addEventListener("input",calc);document.addEventListener("change",calc);
+  document.addEventListener("click",function(ev){var b=ev.target.closest(".gc-del");if(!b)return;b.closest("tr").remove();calc();});
+  $("add").addEventListener("click",function(){row({n:"",p:"",c:3});calc();});
+  calc();
+})();
+</script>
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="../../" aria-label="Snoochie Soft, home">
+        <img src="../../apple-touch-icon.png" alt="" width="40" height="40" loading="lazy">
+        <span><b>Snoochie Soft</b><small>Small apps, made properly.</small></span>
+      </a>
+      <p>SnoochieSoft@proton.me<br>Bydgoszcz, Poland</p>
+    </div>
+    <nav class="foot-rel foot-legal" aria-label="Privacy policy and terms"><h2>Legal</h2><ul><li class="own"><span class="nm">Loopclass</span><span class="lg"><a href="../../loopclass/privacy/">Privacy</a> <a href="../../loopclass/terms/">Terms</a></span></li><li class="all"><a class="nm" href="../../legal/">Privacy &amp; terms for all apps</a></li></ul></nav>
+  </div>
+  <div class="foot-bar">
+    <a href="mailto:SnoochieSoft@proton.me">Contact</a>
+    <span>Android apps on Google Play</span>
+    <span class="mono">© 2026 Snoochie Soft</span>
+  </div>
+</footer>
+</body>
+</html>
