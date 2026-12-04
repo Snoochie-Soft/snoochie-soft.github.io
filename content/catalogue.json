@@ -259,6 +259,13 @@
           "h": 1200
         }
       ],
+      "tools": [
+        {
+          "lang": "en",
+          "href": "loopclass/gpa-calculator/",
+          "label": "Free GPA & CGPA calculator"
+        }
+      ],
       "legal": [
         {
           "key": "privacy",
@@ -369,6 +376,7 @@
     "fakechat/terms/",
     "loopclass/privacy/",
     "loopclass/terms/",
+    "loopclass/gpa-calculator/",
     "szybciej-sie-nie-da/terms/",
     "pug-bubble-dig/",
     "pug-bubble-dig/privacy/",

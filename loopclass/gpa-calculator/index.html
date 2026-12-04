@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPA & CGPA Calculator: free, 4.0, 5.0 and 10-point scales</title>
+<meta name="description" content="Free GPA and CGPA calculator. Enter courses, credits and grades to get your semester GPA and cumulative CGPA on a 4.0, 5.0 or 10-point scale, plus CGPA to percentage.">
+<link rel="canonical" href="https://snoochiesoft.com/loopclass/gpa-calculator/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#d4f03c" media="(prefers-color-scheme: light)" data-light="#d4f03c" data-dark="#1b1e16">
+<meta name="theme-color" content="#1b1e16" media="(prefers-color-scheme: dark)" data-light="#d4f03c" data-dark="#1b1e16">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",m.getAttribute("data-"+t))})}}catch(e){}})();</script>
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preload" href="../../fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/label.css">
+<style>
+.gc-hero{padding:clamp(8px,2vh,28px) var(--gutter) 8px;max-width:1100px;margin:0 auto}
+.gc-crumb{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);margin:0 0 14px}
+.gc-crumb a{color:inherit}
+.gc-hero h1{font:900 clamp(32px,4.4vw,60px)/1 var(--display);letter-spacing:-.04em;margin:0 0 14px}
+.gc-lead{max-width:60ch;font-size:clamp(17px,1.4vw,19px);margin:0}
+.gc-tool{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:24px var(--gutter);max-width:1100px;margin:0 auto;align-items:start}
+.gc-card{background:var(--card);color:var(--card-ink);border:2px solid var(--ink);border-radius:18px;padding:clamp(16px,2.4vw,28px);box-shadow:8px 8px 0 var(--ink)}
+.gc-scale{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.gc-scale label{cursor:pointer}
+.gc-scale input{position:absolute;opacity:0}
+.gc-scale span{display:inline-block;padding:9px 14px;border:1.5px solid var(--card-ink);border-radius:999px;font-weight:700}
+.gc-scale small{font-weight:400;color:var(--card-ink-2)}
+.gc-scale input:checked+span{background:var(--card-ink);color:var(--card)}
+.gc-scale input:checked+span small{color:inherit;opacity:.8}
+.gc-scale input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.gc-table{width:100%;border-collapse:collapse}
+.gc-table th{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;text-align:left;color:var(--card-ink-2);padding:0 6px 8px}
+.gc-opt{text-transform:none;letter-spacing:0}
+.gc-table td{padding:4px 6px}
+.gc-table td:nth-child(2){width:90px}.gc-table td:nth-child(3){width:96px}.gc-table td:nth-child(4){width:40px}
+.gc-table input,.gc-table select,.gc-prev input{width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1.5px solid var(--card-ink);border-radius:10px;background:transparent;color:inherit}
+.gc-del{width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:inherit;font-size:22px;cursor:pointer}
+.gc-del:hover{background:rgba(var(--shadow),.12)}
+.gc-add,.gc-reset{margin-top:10px;font:700 15px/1 var(--text);padding:11px 16px;border-radius:999px;border:1.5px solid var(--card-ink);background:transparent;color:inherit;cursor:pointer}
+.gc-add{background:var(--card-ink);color:var(--card)}
+.gc-reset{border-color:transparent;text-decoration:underline;padding-left:0;margin-top:6px}
+.gc-prev{margin:18px 0 0}
+.gc-prev summary{cursor:pointer;font-weight:700}
+.gc-prev-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.gc-prev label{font-size:14px;color:var(--card-ink-2);display:grid;gap:6px}
+.gc-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:20px;padding-top:18px;border-top:1.5px dashed var(--card-ink)}
+.gc-out>div{display:grid;gap:2px}
+.gc-out>div[hidden]{display:none}
+.gc-k{font:600 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--card-ink-2)}
+.gc-out b{font:900 clamp(34px,4vw,48px)/1 var(--display);letter-spacing:-.03em}
+.gc-s{font-size:13px;color:var(--card-ink-2)}
+.gc-app{border:2px solid var(--ink);border-radius:18px;padding:22px;position:sticky;top:16px}
+.gc-app img{border-radius:14px}
+.gc-app h2{font:700 22px/1.1 var(--display);letter-spacing:-.02em;margin:12px 0 8px}
+.gc-app p{margin:0 0 16px;font-size:15px}
+.gc-text{max-width:760px;margin:0 auto;padding:24px var(--gutter) 64px}
+.gc-text h2{font:700 clamp(20px,1.8vw,26px)/1.1 var(--display);letter-spacing:-.02em;margin:36px 0 12px}
+.gc-text h3{font-size:17px;margin:22px 0 6px}
+.gc-formula{font:600 15px/1.4 var(--mono);padding:12px 14px;border:1.5px solid var(--ink);border-radius:10px;display:inline-block}
+.gc-scales{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.gc-scales h3{margin-top:0}
+.gc-fine{font-size:15px;color:var(--ink-2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:820px){.gc-tool{grid-template-columns:1fr}.gc-app{position:static}}
+@media (max-width:520px){.gc-table th:first-child,.gc-table td:first-child{display:none}.gc-prev-grid{grid-template-columns:1fr}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snoochie Soft">
+<meta property="og:title" content="GPA & CGPA Calculator: free, 4.0, 5.0 and 10-point scales">
+<meta property="og:description" content="Free GPA and CGPA calculator. Enter courses, credits and grades to get your semester GPA and cumulative CGPA on a 4.0, 5.0 or 10-point scale, plus CGPA to percentage.">
+<meta property="og:url" content="https://snoochiesoft.com/loopclass/gpa-calculator/">
+<meta property="og:image" content="https://snoochiesoft.com/img/og/loopclass-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GPA & CGPA Calculator", "url": "https://snoochiesoft.com/loopclass/gpa-calculator/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free GPA and CGPA calculator. Enter courses, credits and grades to get your semester GPA and cumulative CGPA on a 4.0, 5.0 or 10-point scale, plus CGPA to percentage.", "author": {"@type": "Organization", "name": "Snoochie Soft", "url": "https://snoochiesoft.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between GPA and CGPA?", "acceptedAnswer": {"@type": "Answer", "text": "GPA usually means one semester or term. CGPA (cumulative GPA) is the average over every semester so far, weighted by credits."}}, {"@type": "Question", "name": "How do I convert CGPA to percentage?", "acceptedAnswer": {"@type": "Answer", "text": "On a 10-point scale many schools use CGPA × 9.5 (the CBSE rule), and this calculator shows that figure. Some universities use another formula, so check yours."}}, {"@type": "Question", "name": "Do pass/fail courses count?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Leave them out unless your school gives them grade points."}}, {"@type": "Question", "name": "Is my data saved?", "acceptedAnswer": {"@type": "Answer", "text": "Only in your own browser, so the list is still there when you come back. Nothing is sent anywhere."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Loopclass", "item": "https://snoochiesoft.com/loopclass/"}, {"@type": "ListItem", "position": 2, "name": "GPA calculator", "item": "https://snoochiesoft.com/loopclass/gpa-calculator/"}]}</script>
+<script src="../../js/label.js" defer></script>
+<script defer src="https://stats.spokojnasiec.pl/script.js" data-website-id="ae07d2b8-0454-4175-944a-c2b7a6d87c9f" data-domains="snoochiesoft.com,snoochie-soft.github.io"></script>
+<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||!window.umami)return;var h=a.getAttribute("href")||"";if(h.indexOf("play.google.com")>-1){var m=h.match(/id=([^&]+)/);window.umami.track("google-play",{app:m?m[1]:"",strona:location.pathname})}});</script>
+</head>
+<body class="app" style="--c1:#ffc21a;--c2:#1d1a2b;--c3:#1d1a2b">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../../" aria-label="Snoochie Soft, home">
+    <img src="../../apple-touch-icon.png" alt="" width="40" height="40">
+    <span><b>Snoochie Soft</b><small>Independent Android studio</small></span>
+  </a>
+  <nav class="mainnav" aria-label="Main">
+    <a href="../../#catalogue">Catalogue</a>
+    <a href="../../#rules">House rules</a>
+    <a href="../../#contact">Contact</a>
+  </nav>
+  <button class="theme" type="button" data-theme-toggle data-auto="Theme: automatic (follows your device)" data-light="Theme: light" data-dark="Theme: dark" data-auto-short="Auto" data-light-short="Light" data-dark-short="Dark" aria-label="Theme: automatic (follows your device)" title="Theme: automatic (follows your device)" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="auto"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="dark"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="theme-label" aria-hidden="true">Auto</span></button>
+</header>
+<main id="main">
+  <section class="gc-hero" aria-labelledby="h1">
+    <p class="gc-crumb"><a href="../">Loopclass</a> <span aria-hidden="true">/</span> GPA calculator</p>
+    <h1 id="h1">GPA &amp; CGPA calculator</h1>
+    <p class="gc-lead">Add your courses, credits and grades. Your semester GPA updates as you type. Add your current CGPA to see the new cumulative one. Free, no sign-up, nothing leaves your browser.</p>
+  </section>
+
+  <section class="gc-tool" aria-label="Calculator">
+    <div class="gc-card">
+      <div class="gc-scale" role="radiogroup" aria-label="Grading scale">
+        <label><input type="radio" name="scale" value="4" checked> <span>4.0 scale <small>US letter grades</small></span></label>
+        <label><input type="radio" name="scale" value="5"> <span>5.0 scale <small>Nigeria</small></span></label>
+        <label><input type="radio" name="scale" value="10"> <span>10-point <small>India</small></span></label>
+      </div>
+
+      <table class="gc-table">
+        <thead><tr><th scope="col">Course <span class="gc-opt">(optional)</span></th><th scope="col">Credits</th><th scope="col">Grade</th><th scope="col"><span class="vh">Remove</span></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <button type="button" class="gc-add" id="add">+ Add course</button>
+
+      <details class="gc-prev">
+        <summary>Add previous semesters (for CGPA)</summary>
+        <div class="gc-prev-grid">
+          <label>Current CGPA <input id="prevGpa" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 3.20"></label>
+          <label>Credits completed <input id="prevCr" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g. 45"></label>
+        </div>
+      </details>
+
+      <div class="gc-out" aria-live="polite">
+        <div><span class="gc-k">Semester GPA</span><b id="gpa">-</b><span class="gc-s" id="gpaNote"></span></div>
+        <div><span class="gc-k">Cumulative CGPA</span><b id="cgpa">-</b><span class="gc-s" id="cgpaNote">add previous semesters</span></div>
+        <div id="pctBox" hidden><span class="gc-k">Percentage (CGPA × 9.5)</span><b id="pct">-</b><span class="gc-s">CBSE rule; your university may use another</span></div>
+      </div>
+      <button type="button" class="gc-reset" id="reset">Clear all</button>
+    </div>
+
+    <aside class="gc-app" aria-label="Loopclass app">
+      <img src="../img/icon-192.png" alt="" width="64" height="64" loading="lazy">
+      <h2>Track it all semester</h2>
+      <p>Loopclass keeps your grades, GPA, class timetable, homework and exam countdowns on your phone. No account, works offline.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=app.loopclass.planner" rel="noopener"><img src="../../img/badges/play-en.png" alt="Get Loopclass on Google Play" width="188" height="56"></a>
+    </aside>
+  </section>
+
+  <section class="gc-text" aria-labelledby="how">
+    <h2 id="how">How GPA is calculated</h2>
+    <p>Each grade has a point value on your scale. Multiply the points by the course credits, add the results, and divide by the total credits:</p>
+    <p class="gc-formula">GPA = Σ (grade points × credits) ÷ Σ credits</p>
+    <p>Example on the 4.0 scale: an A (4.0) in a 3-credit course and a B+ (3.3) in a 4-credit course give (12.0 + 13.2) ÷ 7 = 3.60.</p>
+    <p>Your cumulative GPA (CGPA) does the same over every semester: (current CGPA × credits completed + this semester's points) ÷ all credits.</p>
+
+    <h2>Grade points used here</h2>
+    <div class="gc-scales">
+      <div><h3>4.0 scale</h3><p>A+ / A 4.0, A- 3.7, B+ 3.3, B 3.0, B- 2.7, C+ 2.3, C 2.0, C- 1.7, D+ 1.3, D 1.0, D- 0.7, F 0</p></div>
+      <div><h3>5.0 scale</h3><p>A 5, B 4, C 3, D 2, E 1, F 0</p></div>
+      <div><h3>10-point scale</h3><p>O 10, A+ 9, A 8, B+ 7, B 6, C 5, P 4, F 0</p></div>
+    </div>
+    <p class="gc-fine">Schools differ: some count A+ as 4.3, some 5.0 scales have no E, some universities convert CGPA to percentage differently. Check your school's handbook if a result looks off.</p>
+
+    <h2>Questions</h2>
+    <h3>What is the difference between GPA and CGPA?</h3>
+    <p>GPA usually means one semester or term. CGPA (cumulative GPA) is the average over every semester so far, weighted by credits.</p>
+    <h3>How do I convert CGPA to percentage?</h3>
+    <p>On a 10-point scale many schools use CGPA × 9.5 (the CBSE rule), and this calculator shows that figure. Some universities use another formula, so check yours.</p>
+    <h3>Do pass/fail courses count?</h3>
+    <p>Usually not. Leave them out unless your school gives them grade points.</p>
+    <h3>Is my data saved?</h3>
+    <p>Only in your own browser, so the list is still there when you come back. Nothing is sent anywhere. Use "Clear all" to remove it.</p>
+  </section>
+</main>
+<script>
+(function(){
+  var SC={
+    "4":[["A+",4],["A",4],["A-",3.7],["B+",3.3],["B",3],["B-",2.7],["C+",2.3],["C",2],["C-",1.7],["D+",1.3],["D",1],["D-",0.7],["F",0]],
+    "5":[["A",5],["B",4],["C",3],["D",2],["E",1],["F",0]],
+    "10":[["O",10],["A+",9],["A",8],["B+",7],["B",6],["C",5],["P",4],["F",0]]
+  };
+  var KEY="gpa-calc-v1", rows=document.getElementById("rows");
+  function scale(){return document.querySelector('input[name=scale]:checked').value;}
+  function opts(sel){return SC[scale()].map(function(g){return '<option value="'+g[1]+'"'+(g[0]===sel?' selected':'')+'>'+g[0]+'</option>';}).join("");}
+  function addRow(d){
+    d=d||{};var tr=document.createElement("tr");
+    tr.innerHTML='<td><input type="text" aria-label="Course name" placeholder="Course" maxlength="60"></td>'+
+      '<td><input type="number" aria-label="Credits" inputmode="decimal" min="0" step="0.5" value="3"></td>'+
+      '<td><select aria-label="Grade">'+opts(d.g||SC[scale()][1][0])+'</select></td>'+
+      '<td><button type="button" class="gc-del" aria-label="Remove course">×</button></td>';
+    tr.querySelector('input[type=text]').value=d.n||"";
+    if(d.c!=null)tr.querySelector('input[type=number]').value=d.c;
+    rows.appendChild(tr);
+  }
+  function label(sel){return sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:"";}
+  function save(){
+    var data={s:scale(),r:[].map.call(rows.rows,function(tr){return {n:tr.cells[0].firstChild.value,c:tr.cells[1].firstChild.value,g:label(tr.cells[2].firstChild)};}),
+      pg:document.getElementById("prevGpa").value,pc:document.getElementById("prevCr").value};
+    try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}
+  }
+  function fmt(x){return (Math.round(x*100)/100).toFixed(2);}
+  function calc(){
+    var pts=0,cr=0,max=+scale();
+    [].forEach.call(rows.rows,function(tr){
+      var c=parseFloat(tr.cells[1].firstChild.value),g=parseFloat(tr.cells[2].firstChild.value);
+      if(c>0&&!isNaN(g)){pts+=c*g;cr+=c;}
+    });
+    var gpa=cr?pts/cr:null;
+    document.getElementById("gpa").textContent=gpa==null?"-":fmt(gpa);
+    document.getElementById("gpaNote").textContent=cr?(cr+" credits, out of "+max):"";
+    var pg=parseFloat(document.getElementById("prevGpa").value),pc=parseFloat(document.getElementById("prevCr").value),cg=null;
+    if(pg>=0&&pc>0&&pg<=max){cg=(pg*pc+pts)/(pc+cr);}
+    document.getElementById("cgpa").textContent=cg==null?"-":fmt(cg);
+    document.getElementById("cgpaNote").textContent=cg==null?"add previous semesters":((pc+cr)+" credits in total");
+    var pb=document.getElementById("pctBox"),base=cg!=null?cg:gpa;
+    pb.hidden=!(max===10&&base!=null);
+    if(!pb.hidden)document.getElementById("pct").textContent=fmt(base*9.5)+"%";
+    save();
+  }
+  document.querySelectorAll('input[name=scale]').forEach(function(r){r.addEventListener("change",function(){
+    [].forEach.call(rows.rows,function(tr){var s=tr.cells[2].firstChild;s.innerHTML=opts(label(s));});calc();});});
+  document.getElementById("add").addEventListener("click",function(){addRow();calc();rows.rows[rows.rows.length-1].cells[0].firstChild.focus();});
+  document.getElementById("reset").addEventListener("click",function(){rows.innerHTML="";document.getElementById("prevGpa").value="";document.getElementById("prevCr").value="";for(var i=0;i<4;i++)addRow();calc();});
+  rows.addEventListener("input",calc);rows.addEventListener("change",calc);
+  rows.addEventListener("click",function(e){if(e.target.classList.contains("gc-del")){e.target.closest("tr").remove();calc();}});
+  ["prevGpa","prevCr"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);});
+  var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  if(saved&&saved.r&&saved.r.length){
+    var r=document.querySelector('input[name=scale][value="'+saved.s+'"]');if(r)r.checked=true;
+    saved.r.forEach(addRow);document.getElementById("prevGpa").value=saved.pg||"";document.getElementById("prevCr").value=saved.pc||"";
+  }else{for(var i=0;i<4;i++)addRow();}
+  calc();
+})();
+</script>
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="../../" aria-label="Snoochie Soft, home">
+        <img src="../../apple-touch-icon.png" alt="" width="40" height="40" loading="lazy">
+        <span><b>Snoochie Soft</b><small>Small apps, made properly.</small></span>
+      </a>
+      <p>SnoochieSoft@proton.me<br>Bydgoszcz, Poland</p>
+    </div>
+    <nav class="foot-rel foot-legal" aria-label="Privacy policy and terms"><h2>Legal</h2><ul><li class="own"><span class="nm">Loopclass</span><span class="lg"><a href="../../loopclass/privacy/">Privacy</a> <a href="../../loopclass/terms/">Terms</a></span></li><li class="all"><a class="nm" href="../../legal/">Privacy &amp; terms for all apps</a></li></ul></nav>
+  </div>
+  <div class="foot-bar">
+    <a href="mailto:SnoochieSoft@proton.me">Contact</a>
+    <span>Android apps on Google Play</span>
+    <span class="mono">© 2026 Snoochie Soft</span>
+  </div>
+</footer>
+</body>
+</html>

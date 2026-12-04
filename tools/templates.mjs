@@ -432,7 +432,8 @@ ${header(ctx)}
       ${at.languageNote ? `<p class="langnote">${esc(at.languageNote)}</p>` : ""}
       <div class="actions">
         ${playBadge(ctx, app, "play", true)}
-        <a class="pagelink" href="${home}#catalogue">${ICON.back}${esc(a.backToCatalogue)}</a>
+        <a class="pagelink" href="${home}#catalogue">${ICON.back}${esc(a.backToCatalogue)}</a>${(app.tools || []).filter((x) => x.lang === ctx.lang).map((x) => `
+        <a class="pagelink" href="${href(ctx, x.href)}">${esc(x.label)}${ICON.arrow}</a>`).join("")}
       </div>
       <ul class="stamps" aria-label="${esc(a.stampsLabel)}">${stamps}</ul>
     </div>
