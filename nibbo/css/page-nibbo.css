@@ -26,7 +26,7 @@ p{text-wrap:pretty}
 /* Nibbo says */
 .nb{position:relative;display:block;-webkit-tap-highlight-color:transparent;user-select:none}
 .nb img{width:100%;transform-origin:50% 100%;pointer-events:none}
-.nb.sq img{animation:sq .5s ease-out}
+.nb.gum img{animation:sq .5s ease-out}
 @keyframes sq{25%{transform:scale(1.1,.86)}55%{transform:scale(.95,1.06)}}
 .bub{position:relative;background:#fff;color:var(--ink)}
 .nb .bub{position:absolute;z-index:3;left:50%;bottom:calc(100% + 14px);translate:-50% 0;width:max-content;max-width:230px;padding:11px 18px;border-radius:24px;font-weight:600;font-size:18px;line-height:1.25;text-align:center;text-wrap:balance}
@@ -52,8 +52,6 @@ p{text-wrap:pretty}
 @keyframes mv{to{transform:translate(96px,96px)}}
 .c2 .big{color:#111;background:#c6ff00;padding:.14em .2em .06em;max-width:9.4ch;font-size:min(13cqw,19cqh);margin-top:-44cqh}
 .c2 .nb{width:min(44cqw,44cqh);bottom:-3cqh}
-.c2 .nb img{animation:sway 2.4s ease-in-out infinite alternate}
-@keyframes sway{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
 .c3::before{background:repeating-linear-gradient(45deg,#4a12ff 0 60px,#00f58a 60px 120px)}
 .c3 .big{color:#fff;-webkit-text-stroke:.03em #000;paint-order:stroke;text-shadow:.04em .05em 0 #000;font-size:min(14cqw,22cqh);margin-top:-42cqh}
 .c3 .nb{width:min(42cqw,44cqh);bottom:-5cqh}
@@ -67,7 +65,7 @@ p{text-wrap:pretty}
 
 /* Nibbo stops it */
 .stop{position:relative;z-index:5;min-height:100vh;min-height:100svh;background:var(--sun);border-radius:50% 50% 0 0/15vh 15vh 0 0;display:grid;grid-template-columns:1.05fr 1fr;align-items:end;gap:clamp(20px,3vw,60px);padding:0 var(--pad) 0 2vw}
-.stop .n{width:min(100%,94vh);margin:0 auto;-webkit-mask:linear-gradient(#000 82%,#0000 100%);mask:linear-gradient(#000 82%,#0000 100%)}
+.stop .n{width:min(100%,94vh);margin:0 auto}
 .sx{align-self:center;padding:110px 0 50px}
 .stop h1{font:400 clamp(46px,min(6.6vw,12.5vh),128px)/.9 Tanker,Impact,sans-serif;text-transform:uppercase;padding:.42em .5em .36em;border-radius:.5em;margin-bottom:4vh}
 .stop h1::after{left:-34px;top:62%;width:36px;height:40px;clip-path:path("M36 0V30C24 34 10 36 0 40C10 30 22 16 36 0Z")}
@@ -254,7 +252,6 @@ figcaption{margin:auto}
 .menu .nb img,.plans .nb img,.faq .nb img{position:relative}
 .menu .row{padding-bottom:60px}
 .menu .nb:nth-child(even){translate:0 -26px}
-.menu .nb:hover img,.faq .nb:hover img,.plans .nb:hover img{transform:rotate(-2deg);transition:transform .25s}
 .trust>div{padding-top:clamp(110px,9vw,140px);align-items:center}
 .trust>div>.nb{align-self:end}
 .trust h2{font-size:clamp(40px,5vw,80px)}
@@ -330,6 +327,17 @@ html{scroll-padding:0 0 24px}
 .fin .bub{box-shadow:0 0 0 2px #17302b14;background:#ffcf5c;font-size:21px}
 #lid{position:absolute;inset:0;opacity:0}
 .sign{position:absolute;left:8.5%;top:52%;width:83%;height:35.5%;border-radius:8px}
-.last:has(.sign:hover) .nb{transform:rotate(-1.5deg) scale(1.015)}
-.last .nb{transition:transform .3s;transform-origin:50% 100%}
 footer{background:#ffe9b4}
+
+/* Nibbo clips */
+.nb video{position:absolute;max-width:none;opacity:0;pointer-events:none}
+.nb.on video{opacity:1}
+.nb.on img{opacity:0!important}
+.stop .n img{-webkit-mask:linear-gradient(#000 82%,#0000 100%);mask:linear-gradient(#000 82%,#0000 100%)}
+.stop .n video{-webkit-mask:linear-gradient(#000 86%,#0000 100%);mask:linear-gradient(#000 86%,#0000 100%)}
+.board{position:absolute;inset:0;pointer-events:none}
+.last:has(.sign:hover){transform:rotate(-1.5deg) scale(1.015)}
+.last{transition:transform .3s;transform-origin:50% 100%}
+
+/* a clip is wider than its picture, so nothing may widen the page */
+html,body{overflow-x:clip}

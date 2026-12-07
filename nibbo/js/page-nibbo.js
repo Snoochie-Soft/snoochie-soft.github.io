@@ -2,16 +2,63 @@
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* ---- tap Nibbo, Nibbo says something ---- */
-document.querySelectorAll('.nb').forEach(b => {
-  const lines = b.dataset.say.split('|'), bub = b.querySelector('.bub');
-  let i = Math.max(0, lines.indexOf(bub.textContent));
-  b.addEventListener('click', () => {
-    bub.textContent = lines[i = (i + 1) % lines.length];
-    b.classList.remove('sq'); void b.offsetWidth; b.classList.add('sq');
-  });
+/* ---- Nibbo comes alive: three clips per pose, each starts and ends on the still picture ---- */
+/* where the picture sits inside the 640 px clip: x, y, width, height */
+const BOX = {ledge: [85, 191, 470, 449], dizzy: [114, 110, 412, 480], phone: [149, 110, 341, 480], icon_wave: [94, 150, 452, 490], doorman: [164, 110, 311, 480], cheeks: [119, 110, 401, 480], water: [151, 110, 338, 480], headphones: [126, 110, 388, 480], walk: [134, 110, 371, 480], tea: [123, 110, 394, 480], book: [133, 110, 373, 480], hug: [109, 110, 421, 480], heart: [139, 110, 361, 480], sign: [124, 110, 392, 480]};
+const NIBBOS = [...document.querySelectorAll('.nb')].map(el => {
+  const img = el.querySelector('img'), bub = el.querySelector('.bub');
+  return { el, img, bub, pose: img.getAttribute('src').match(/(\w+)\.webp/)[1], lines: (el.dataset.say || '').split('|'), line: 0, next: 0, near: false, seen: false, busy: false };
 });
-
+let clips = true; // false where the browser can't play see-through video
+const url = (n, k) => `img/a/${n.pose}_${k}.webm`;
+const squash = n => { n.el.classList.remove('gum'); void n.el.offsetWidth; n.el.classList.add('gum'); };
+const rest = n => { n.busy = false; n.el.classList.remove('on'); };
+const seeThrough = v => { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.getContext('2d'); x.drawImage(v, 0, 0, 4, 4); try { return x.getImageData(0, 0, 1, 1).data[3] < 40; } catch { return true; } };
+const load = (n, k) => {
+  if (!n.v) {
+    const v = n.v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+    v.addEventListener('ended', () => { rest(n); load(n, n.next); });
+    n.img.after(v);
+  }
+  if (n.k !== k) { n.k = k; n.v.src = url(n, k); }
+};
+async function act(n, k) {
+  if (!clips) return squash(n);
+  const job = n.job = {}; load(n, k); n.busy = true; n.next = (k + 1) % 3;
+  const v = n.v, i = n.img, b = BOX[n.pose], s = Math.min(i.offsetWidth / b[2], i.offsetHeight / b[3]);
+  v.style.width = v.style.height = 640 * s + 'px';
+  v.style.left = i.offsetLeft + (i.offsetWidth - b[2] * s) / 2 - b[0] * s + 'px';
+  v.style.top = i.offsetTop + i.offsetHeight - (b[1] + b[3]) * s + 'px';
+  try {
+    if (v.currentTime) v.currentTime = 0;
+    await v.play();
+    if (n.job !== job) return;
+    if (!seeThrough(v)) throw clips = false;
+    n.el.classList.add('on');
+  } catch { if (n.job !== job) return; v.pause(); rest(n); if (!clips || v.error) squash(n); }
+}
+for (const n of NIBBOS) n.el.addEventListener('click', e => {
+  e.stopPropagation();
+  const first = !n.told && !n.seen; n.told = true;
+  if (n.bub) { if (!first) n.line = (n.line + 1) % n.lines.length; n.bub.textContent = n.lines[n.line]; n.el.classList.remove('sq'); void n.el.offsetWidth; n.el.classList.add('sq'); }
+  act(n, n.bub ? n.line % 3 : n.next);
+});
+/* a hello when you meet, then now and then one of the visible ones does something */
+const lazy = calm || (navigator.connection && navigator.connection.saveData);
+const who = e => NIBBOS.find(n => n.el === e.target);
+const soon = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !lazy) { load(who(e), 0); soon.unobserve(e.target); } }), { rootMargin: '300px' });
+const meet = new IntersectionObserver(es => es.forEach(e => {
+  const n = who(e); n.near = e.isIntersecting;
+  if (!n.near || n.seen) return;
+  n.seen = true; n.el.classList.add('sq'); if (!lazy) act(n, 0);
+}), { threshold: .6 });
+for (const n of NIBBOS) { soon.observe(n.el); meet.observe(n.el); }
+if (!lazy) setInterval(() => {
+  // in the feed the clips lie on top of each other, so check which one is really on top
+  const free = NIBBOS.filter(n => { if (!n.near || n.busy) return false; const r = n.img.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t && n.el.contains(t); });
+  if (free.length && !document.hidden && clips) { const n = free[Math.floor(Math.random() * free.length)]; act(n, n.next); }
+}, 4500);
 /* ---- the feed ---- */
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z"/></svg>';
 document.querySelectorAll('.clip').forEach(clip => {
@@ -172,10 +219,6 @@ const show = (v, focus) => {
 ask.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.v, true); });
 show('ask');
 
-/* ---- bubbles pop the first time you meet a Nibbo ---- */
-const meet = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('sq'); meet.unobserve(e.target); } }), { threshold: .6 });
-document.querySelectorAll('.nb').forEach(b => meet.observe(b));
-
 /* ---- keyboard: clips are sticky, so bring the whole clip into view ---- */
 const CLIPS = [...document.querySelectorAll('.clip')];
 CLIPS.forEach((c, i) => c.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) scrollTo({ top: i * innerHeight, behavior: 'instant' }); }));
@@ -186,5 +229,4 @@ if (!calm) {
   const blink = n => { lid.style.opacity = 1; setTimeout(() => { lid.style.opacity = 0; if (n) setTimeout(blink, 160, 0); }, 130); };
   (function again() { setTimeout(() => { if (lid.complete) blink(Math.random() < .3 ? 1 : 0); again(); }, 2400 + Math.random() * 3600); })();
 }
-$('bye').addEventListener('click', () => { lid.style.opacity = 1; setTimeout(() => { lid.style.opacity = 0; }, 700); });
 }
