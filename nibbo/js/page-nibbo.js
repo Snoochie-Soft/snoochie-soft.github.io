@@ -1,5 +1,8 @@
 {
 const $ = id => document.getElementById(id);
+/* text in the page's language: tools/i18n-pages.mjs puts the translations in #i18n-js (English has none) */
+const DICT = $('i18n-js') ? JSON.parse($('i18n-js').textContent) : {};
+const T = (s, v = {}) => (DICT[s] || s).replace(/\{(\w+)\}/g, (all, k) => v[k] ?? all);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---- Nibbo comes alive: three clips per pose, each starts and ends on the still picture ---- */
@@ -65,11 +68,11 @@ document.querySelectorAll('.clip').forEach(clip => {
   let likes = 0;
   const b = document.createElement('button');
   b.className = 'like'; b.type = 'button';
-  const draw = () => { b.innerHTML = HEART + (likes || 'Like'); b.setAttribute('aria-label', likes ? `Liked ${likes} times` : 'Like'); };
+  const draw = () => { b.innerHTML = HEART + (likes || T('Like')); b.setAttribute('aria-label', likes ? T('Likes: {n}', { n: likes }) : T('Like')); };
   draw(); clip.append(b);
   clip.addEventListener('click', e => {
     likes++; draw(); b.classList.add('on');
-    if (likes === 5) clip.querySelector('.nb .bub').textContent = 'Five likes. For this.';
+    if (likes === 5) clip.querySelector('.nb .bub').textContent = T('Five likes. For this.');
     if (calm) return;
     const r = clip.getBoundingClientRect(), h = document.createElement('div');
     h.innerHTML = HEART; const s = h.firstChild; s.classList.add('ht');
@@ -83,7 +86,7 @@ let wasted = 0;
 const count = () => {
   const y = stop.getBoundingClientRect().top;
   if (y < innerHeight * .5 && !wasted) wasted = Math.max(1, Math.round((Date.now() - t0) / 1000));
-  const text = wasted ? `${wasted} s lost` : `${Math.round((Date.now() - t0) / 1000)} s gone`;
+  const text = wasted ? T('{n} s lost', { n: wasted }) : T('{n} s gone', { n: Math.round((Date.now() - t0) / 1000) });
   if (gone.textContent !== text) gone.textContent = text;
   gone.style.visibility = y < -innerHeight * .15 ? 'hidden' : '';
 };
@@ -188,14 +191,14 @@ function frame(t) {
   while (hay.length && hay[0].l <= 0) hay.shift();
   $('minute').style.setProperty('--m', m.toFixed(3));
   if (m >= 1) {
-    done = t; hay.length = 0; cv.setAttribute('aria-label', 'Nibbo sitting still in the wheel and smiling'); seed.remove();
-    say('I got off the wheel. So did you.', `You lost ${wasted || 1} ${wasted > 1 ? "seconds" : "second"} to the feed and got ${Math.round(kept)} calm ones back. Keep me on your phone?`); $('mn').hidden = true; document.querySelector('.bar').hidden = true; $('won').hidden = false; $('won').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+    done = t; hay.length = 0; cv.setAttribute('aria-label', T('Nibbo sitting still in the wheel and smiling')); seed.remove();
+    say(T('I got off the wheel. So did you.'), T('The feed took {a} s from you. The wheel gave {b} back. Keep me on your phone?', { a: wasted || 1, b: Math.round(kept) })); $('mn').hidden = true; document.querySelector('.bar').hidden = true; $('won').hidden = false; $('won').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
     window.umami && umami.track('nibbo-wheel');
     requestAnimationFrame(frame); return;
   }
-  if (held) say(m > .6 ? 'Almost there. Breathe out.' : 'Stay with the seed', 'Slowly. It can’t be rushed.');
-  else if (m > .03) say('The seed got away', 'Touch it, it will wait for you.');
-  else say('I used to run in circles too', 'Hold the seed and follow it round. The wheel only slows down if you do.');
+  if (held) say(T(m > .6 ? 'Almost there. Breathe out.' : 'Stay with the seed'), T('Slowly. It can’t be rushed.'));
+  else if (m > .03) say(T('The seed got away'), T('Touch it, it will wait for you.'));
+  else say(T('I used to run in circles too'), T('Hold the seed and follow it round. The wheel only slows down if you do.'));
   draw(t); requestAnimationFrame(frame);
 }
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); loadNibbo(); draw(0); } }, { rootMargin: '1200px' }).observe(box);
@@ -206,13 +209,13 @@ const ask = $('ask'), askBub = $('asknb').querySelector('.bub');
 const IDEAS = ['Slowly drink a glass of water', 'Open a window and look far away', 'Text one person and ask how they are', 'Play one favourite song', 'Call someone you like', 'Tidy one drawer'];
 let timer;
 const views = {
-  ask: () => '<b>Still want Reels?</b><span>Either answer is fine.</span><button type="button" class="y" data-v="no">Not anymore</button><button type="button" data-v="yes">let me in for 5 min</button>',
-  no: () => `<b>Nice. Maybe one of these?</b><ul>${[...IDEAS].sort(() => Math.random() - .5).slice(0, 3).map(x => `<li>${x}</li>`).join('')}</ul><button type="button" class="y" data-v="ask">Done</button>`,
-  yes: () => '<b>In you go.</b><div class="t" aria-hidden="true">5:00</div><span>Then Nibbo is back at the door.</span><button type="button" class="y" data-v="no">I’m out after all</button>'
+  ask: () => `<b>${T('Still want Reels?')}</b><span>${T('Either answer is fine.')}</span><button type="button" class="y" data-v="no">${T('Not anymore')}</button><button type="button" data-v="yes">${T('let me in for 5 min')}</button>`,
+  no: () => `<b>${T('Nice. Maybe one of these?')}</b><ul>${[...IDEAS].sort(() => Math.random() - .5).slice(0, 3).map(x => `<li>${T(x)}</li>`).join('')}</ul><button type="button" class="y" data-v="ask">${T('Done')}</button>`,
+  yes: () => `<b>${T('In you go.')}</b><div class="t" aria-hidden="true">5:00</div><span>${T('Then Nibbo is back at the door.')}</span><button type="button" class="y" data-v="no">${T('I’m out after all')}</button>`
 };
 const LINES = { ask: 'I like you either way.', no: 'Proud of you!', yes: 'See you in five.' };
 const show = (v, focus) => {
-  clearInterval(timer); ask.innerHTML = views[v](); askBub.textContent = LINES[v];
+  clearInterval(timer); ask.innerHTML = views[v](); askBub.textContent = T(LINES[v]);
   if (focus) ask.querySelector('button').focus({ preventScroll: true });
   if (v === 'yes') { let s = 300; timer = setInterval(() => { s = Math.max(0, s - 1); ask.querySelector('.t').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 1000); }
 };
@@ -222,6 +225,21 @@ show('ask');
 /* ---- keyboard: clips are sticky, so bring the whole clip into view ---- */
 const CLIPS = [...document.querySelectorAll('.clip')];
 CLIPS.forEach((c, i) => c.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) scrollTo({ top: i * innerHeight, behavior: 'instant' }); }));
+
+/* ---- translated headlines: smaller until they fit their space ---- */
+if (document.documentElement.lang !== 'en') {
+  const fit = (h, ok) => { h.style.fontSize = ''; let px = parseFloat(getComputedStyle(h).fontSize); while (!ok() && px > 24) h.style.fontSize = (px *= .96) + 'px'; };
+  const fitAll = () => {
+    for (const c of CLIPS) {
+      const h = c.querySelector('.big'), n = NIBBOS.find(n => c.contains(n.el)), old = n.bub.textContent;
+      const tall = Math.max(...n.lines.map(t => { n.bub.textContent = t; return n.bub.offsetHeight; })); n.bub.textContent = old;
+      fit(h, () => h.scrollWidth <= h.clientWidth && h.offsetWidth <= c.clientWidth * .95 && h.offsetTop + h.offsetHeight <= n.el.offsetTop - tall - 26);
+    }
+    for (const h of document.querySelectorAll('.stop h1,.minute h2,.how>h2,.menu>h2')) fit(h, () => h.scrollWidth <= h.clientWidth + 1);
+  };
+  document.fonts.ready.then(fitAll); addEventListener('load', fitAll); let w = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; fitAll(); } });
+}
 
 /* ---- the last Nibbo blinks ---- */
 const lid = $('lid');

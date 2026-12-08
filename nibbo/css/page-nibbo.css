@@ -341,3 +341,28 @@ footer{background:#ffe9b4}
 
 /* a clip is wider than its picture, so nothing may widen the page */
 html,body{overflow-x:clip}
+
+/* language menu (tools/i18n-pages.mjs; its own styles come later in css/i18n.css, hence the doubled selectors) */
+.nav .i18n-dd.i18n-dd{margin:0 0 0 auto;font:600 16px/26px "General Sans",system-ui,sans-serif;color:var(--ink)}
+.nav .i18n-dd~.get{margin-left:0}
+.nav .i18n-dd.i18n-dd>summary{background:#fff;border:0;min-height:44px;min-width:44px;padding:0 14px;justify-content:center;box-shadow:0 0 0 2px #17302b14}
+.nav .i18n-dd.i18n-dd>summary:hover{background:#ffe9b4}
+.nav .i18n-dd.i18n-dd>ul{background:#fff;color:var(--ink);border:0;border-radius:20px;box-shadow:0 12px 40px #17302b40}
+.nav .i18n-dd.i18n-dd>ul a{border-radius:14px}
+.nav .i18n-dd.i18n-dd>ul a:is(:hover,:focus-visible){background:#fff1d0}
+.nav .i18n-dd.i18n-dd>ul a[aria-current]{background:#ffe09a}
+footer .i18n-langs{justify-content:center}
+:lang(ja) :is(.big,.stop h1,.minute h2,.how>h2,.menu>h2),:lang(ko) :is(.big,.stop h1,.minute h2,.how>h2,.menu>h2){font-family:"Hiragino Sans","Apple SD Gothic Neo","Noto Sans CJK JP","Yu Gothic","Malgun Gothic",sans-serif;font-weight:900;line-height:1.15}
+/* translations: room for accents on capitals; page-nibbo.js shrinks a headline that doesn't fit */
+html:not(:lang(en)) .big{max-width:94cqw;line-height:1;text-wrap:balance}
+html:not(:lang(en)) .stop h1{line-height:1}
+html:not(:lang(en)) :is(.how,.menu)>h2{max-width:17ch;line-height:1}
+html:not(:lang(en)) .minute h2{line-height:1}
+:lang(ja) :is(.big,.bub){word-break:auto-phrase}
+:lang(tr) :is(.minute,.how,.menu)>h2,:lang(tr) .minute h2{text-transform:uppercase}
+@media(max-width:820px){
+html:not(:lang(en)) .steps figure{padding-top:350px}
+:lang(ja) .stop h1,:lang(ko) .stop h1{font-size:min(9.6vw,5.4vh)}
+}
+@media(max-width:400px){.nav{gap:6px;padding-left:10px;padding-right:10px}.nav :is(.gone,.get).gone,.nav .get{font-size:14px;padding-left:11px;padding-right:11px}}
+footer .i18n-langs.i18n-langs :is(a,.i18n-l){opacity:1}
