@@ -26,7 +26,7 @@
   "12a3a4f498": "Accuracy",
   "be76642714": "Speech recognition makes mistakes. Accuracy depends on audio quality, accents and background noise, and it is not guaranteed. Check important transcripts before you rely on them, especially for legal, medical or financial matters. You use the app at your own risk.",
   "b82567feac": "Free minutes and ads",
-  "307fc1f36e": "Today the first 2 minutes of every recording are free and a short ad adds 5 minutes. These amounts may change in future versions of the app.",
+  "866a9244a8": "Today the first 2 minutes of every recording are free and a short ad adds 5 minutes. These amounts may change in future versions of the app.",
   "fb92c07466": "Purchases and refunds",
   "8b0b839773": "Purchases are made through Google Play. Payments, refunds and cancellations are handled by Google Play under its policies.",
   "d59637e8a7": "Minute packs never expire.",
@@ -44,12 +44,5 @@
   "958307d236": "<a1>Support</a1>",
   "b54f1dc9e4": "<a1>Privacy policy</a1>",
   "39628560c7": "<a1>Terms of use</a1>",
-  "5046b7d1b5": "<a1>Licenses</a1>",
-  "89b86ab0e6": "Language",
-  "ca71941b4f": "<a1>English</a1>",
-  "85fff07aa0": "<a1>Polski</a1>",
-  "160fc4a24f": "<a1>Deutsch</a1>",
-  "5d0380da6b": "<a1>Français</a1>",
-  "0f29387c56": "<a1>Español</a1>",
-  "cc62d19928": "<a1>Português (Brasil)</a1>"
+  "5046b7d1b5": "<a1>Licenses</a1>"
 }

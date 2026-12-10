@@ -26,7 +26,7 @@
   "12a3a4f498": "Dokładność",
   "be76642714": "Rozpoznawanie mowy popełnia błędy. Dokładność zależy od jakości dźwięku, akcentów i hałasu w tle i nie jest gwarantowana. Ważne transkrypcje sprawdź, zanim na nich polegasz, zwłaszcza w sprawach prawnych, medycznych lub finansowych. Korzystasz z aplikacji na własne ryzyko.",
   "b82567feac": "Darmowe minuty i reklamy",
-  "307fc1f36e": "Obecnie pierwsze 2 minuty każdego nagrania są darmowe, a krótka reklama dodaje 5 minut. Te wartości mogą się zmienić w przyszłych wersjach aplikacji.",
+  "866a9244a8": "Obecnie pierwsze 2 minuty każdego nagrania są darmowe, a krótka reklama dodaje 5 minut. Te wartości mogą się zmienić w przyszłych wersjach aplikacji.",
   "fb92c07466": "Zakupy i zwroty",
   "8b0b839773": "Zakupy odbywają się przez Google Play. Płatności, zwroty i anulowania obsługuje Google Play zgodnie ze swoimi zasadami.",
   "d59637e8a7": "Pakiety minut nigdy nie wygasają.",
@@ -44,12 +44,5 @@
   "958307d236": "<a1>Pomoc</a1>",
   "b54f1dc9e4": "<a1>Polityka prywatności</a1>",
   "39628560c7": "<a1>Warunki korzystania</a1>",
-  "5046b7d1b5": "<a1>Licencje</a1>",
-  "89b86ab0e6": "Język",
-  "ca71941b4f": "<a1>English</a1>",
-  "85fff07aa0": "<a1>Polski</a1>",
-  "160fc4a24f": "<a1>Deutsch</a1>",
-  "5d0380da6b": "<a1>Français</a1>",
-  "0f29387c56": "<a1>Español</a1>",
-  "cc62d19928": "<a1>Português (Brasil)</a1>"
+  "5046b7d1b5": "<a1>Licencje</a1>"
 }

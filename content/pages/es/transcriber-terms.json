@@ -26,7 +26,7 @@
   "12a3a4f498": "Precisión",
   "be76642714": "El reconocimiento de voz comete errores. La precisión depende de la calidad del audio, los acentos y el ruido de fondo, y no está garantizada. Revisa las transcripciones importantes antes de fiarte de ellas, sobre todo en asuntos legales, médicos o financieros. Usas la aplicación bajo tu propia responsabilidad.",
   "b82567feac": "Minutos gratuitos y anuncios",
-  "307fc1f36e": "Hoy, los primeros 2 minutos de cada grabación son gratis y un anuncio corto añade 5 minutos. Estas cantidades pueden cambiar en futuras versiones de la aplicación.",
+  "866a9244a8": "Hoy, los primeros 2 minutos de cada grabación son gratis y un anuncio corto añade 5 minutos. Estas cantidades pueden cambiar en futuras versiones de la aplicación.",
   "fb92c07466": "Compras y reembolsos",
   "8b0b839773": "Las compras se realizan a través de Google Play. Google Play gestiona los pagos, los reembolsos y las cancelaciones conforme a sus políticas.",
   "d59637e8a7": "Los paquetes de minutos no caducan.",
@@ -44,12 +44,5 @@
   "958307d236": "<a1>Soporte</a1>",
   "b54f1dc9e4": "<a1>Política de privacidad</a1>",
   "39628560c7": "<a1>Condiciones de uso</a1>",
-  "5046b7d1b5": "<a1>Licencias</a1>",
-  "89b86ab0e6": "Idioma",
-  "ca71941b4f": "<a1>English</a1>",
-  "85fff07aa0": "<a1>Polski</a1>",
-  "160fc4a24f": "<a1>Deutsch</a1>",
-  "5d0380da6b": "<a1>Français</a1>",
-  "0f29387c56": "<a1>Español</a1>",
-  "cc62d19928": "<a1>Português (Brasil)</a1>"
+  "5046b7d1b5": "<a1>Licencias</a1>"
 }
