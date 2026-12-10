@@ -73,7 +73,12 @@ for (const p of PAGES) for (const [l, pre] of Object.entries(LANGS)) {
   const eol = html.includes("\r\n") ? "\r\n" : "\n";
   html = html.replace(/\r\n/g, "\n");
   const s = html.indexOf(START);
-  if (s > -1) html = html.slice(0, s) + html.slice(html.indexOf(END, s) + END.length + 1);
+  if (s > -1) {
+    // drop the old block with every line break after it: the new block brings its own, so runs do not add blank lines
+    let e = html.indexOf(END, s) + END.length;
+    while (html[e] === "\n") e++;
+    html = html.slice(0, s) + html.slice(e);
+  }
   const at = html.indexOf(p.anchor);
   if (at < 0) throw new Error(`no anchor in ${file}`);
   html = html.slice(0, at) + block(p, l) + "\n" + html.slice(at);

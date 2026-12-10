@@ -7,7 +7,7 @@ the legal pages are hand-written HTML and are never touched by the generator.
 ## Build
 
 ```
-node tools/build.mjs      # writes the home page, app pages, 404.html and sitemap.xml
+node tools/build.mjs      # home page, app pages, 404.html, sitemap.xml, then i18n-pages build and faq-insert (--only: generator alone)
 node tools/og.mjs         # renders the 1200x630 OG cards into img/og/ (headless Chrome)
 ```
 

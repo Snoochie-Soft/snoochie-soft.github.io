@@ -128,7 +128,9 @@ const escAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(
 const hasWords = (s) => /\p{L}{2,}/u.test(s) && !FROZEN.has(s.trim()) && !/^[A-Z]{2}(-[A-Z]{2,3})?$/.test(s.trim());
 // what this tool injected into a page earlier (language list, its stylesheet) is not part of the source text
 // A page's own language menu (<details class="lang">, Audio Transcriber legal pages) is replaced by ours in place.
-const load = (src) => readFileSync(resolve(ROOT, src), "utf8")
+// pages are read with LF line ends: git on Windows checks files out with CRLF, and the patterns below expect "\n"
+const readText = (p) => readFileSync(p, "utf8").replace(/\r\n?/g, "\n");
+const load = (src) => readText(resolve(ROOT, src))
   .replace(/<!--i18n-langs-->[\s\S]*?<!--\/i18n-langs-->\n?/g, "").replace(/<link rel="stylesheet" href="\/css\/i18n\.css">\n?/g, "")
   .replace(/<!--i18n-dd--><details class="lang i18n-dd"[\s\S]*?<!--\/i18n-dd-->/g, "<!--i18n-dd-slot-->")
   .replace(/<!--i18n-dd-->[\s\S]*?<!--\/i18n-dd-->\n?/g, "")
@@ -464,7 +466,7 @@ function build() {
   const langs = LANGS_BUILT;
   let missingTotal = 0;
   for (const p of PAGES.filter(wanted)) {
-    const html = load(p.src), orig = readFileSync(resolve(ROOT, p.src), "utf8");
+    const html = load(p.src), orig = readText(resolve(ROOT, p.src));
     const langsWithPage = langs.filter((l) => l === "en" || readPageJson(l, p.id));
     for (const l of langsWithPage) {
       const tr = l === "en" ? {} : readPageJson(l, p.id);
@@ -485,7 +487,7 @@ function build() {
     for (const a of cat.apps) {
       const f = resolve(ROOT, ld + a.slug + "/index.html");
       if (!existsSync(f) || PAGES.some((p) => p.src === a.slug + "/index.html")) continue;
-      const html = readFileSync(f, "utf8");
+      const html = readText(f);
       const out = html.replace(/(<a\b[^>]*\bhref=")([^"]+)(")/g, (all, pre, href, post) => {
         const u = new URL(decode(href), `${ORIGIN}/${ld}${a.slug}/`);
         if (u.origin !== ORIGIN || /\.[a-z0-9]+$/i.test(u.pathname.replace(/index\.html$/, ""))) return all;
@@ -500,7 +502,7 @@ function build() {
   // sitemap.xml (written by tools/build.mjs): add every translated page that is not listed yet
   const smf = resolve(ROOT, "sitemap.xml");
   if (existsSync(smf)) {
-    let sm = readFileSync(smf, "utf8");
+    let sm = readText(smf);
     const have = new Set([...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
     const date = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
     const add = [];
@@ -520,7 +522,7 @@ function build() {
 // With --first, the old page may be longer: only its first segments (as many as the new page has) are used.
 function rekey(id, oldFile, srcLang, first) {
   const page = PAGES.find((p) => p.id === id);
-  const oldHtml = readFileSync(resolve(oldFile), "utf8"), newHtml = load(page.src);
+  const oldHtml = readText(resolve(oldFile)), newHtml = load(page.src);
   const strip = (h) => h.replace(/<!--i18n-langs-->[\s\S]*?<!--\/i18n-langs-->\n?/g, "").replace(/<!--i18n-dd-->[\s\S]*?<!--\/i18n-dd-->\n?/g, "");
   const b = segments(newHtml), a = segments(strip(oldHtml)).slice(0, first ? b.length : undefined);
   if (a.length !== b.length) throw new Error(`${id}: ${a.length} old vs ${b.length} new segments, structure differs`);

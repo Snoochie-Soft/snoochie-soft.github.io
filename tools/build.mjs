@@ -7,17 +7,26 @@
 // app page (English at the site root, other languages under /<dir>/, e.g. /pl/, /pt-br/),
 // plus 404.html and sitemap.xml.
 //
+// Building the real site in place also finishes the pipeline, so one command leaves the site whole:
+//   1. this generator, 2. node tools/i18n-pages.mjs build (translated hand-made pages, language menus,
+//   sitemap additions), 3. node tools/faq-insert.mjs (guide + FAQ blocks and JSON-LD of EN/PL hand-made pages).
+// Without steps 2-3 the generated pages lose fixes that only those tools make.
+//
 // Options (for dry runs; the defaults build the real site in place):
 //   --content <dir>   read catalogue.json and <lang>.json from <dir> instead of content/
-//   --out <dir>       write the output into <dir> instead of the repository root
-//   --langs en,xx     override LANGS_BUILT
+//   --out <dir>       write the output into <dir> instead of the repository root (steps 2-3 are skipped)
+//   --langs en,xx     override LANGS_BUILT (steps 2-3 are skipped)
+//   --only            run this generator only, without steps 2-3
+// Sitemap: every URL keeps the lastmod it already has in sitemap.xml; new URLs get today's date
+// (BUILD_DATE=YYYY-MM-DD forces one date for all). URLs added by i18n-pages stay listed.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import { homePage, appPage, notFoundPage, pageDir } from "./templates.mjs";
 import { LANGS_BUILT as DEFAULT_LANGS } from "./build-langs.mjs";
 
-const BUILD_DATE = process.env.BUILD_DATE || "2026-11-05";
+const BUILD_DATE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const arg = (name) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : null; };
@@ -77,12 +86,28 @@ write("404.html", notFoundPage({ lang: "en", ogLang: "en", t: langs.en, langs, c
 
 // Sitemap: generated pages (all built languages) plus hand-made legal pages that exist.
 const extra = cat.sitemapExtra.filter((p) => existsSync(resolve(ROOT, p, "index.html")));
-const urls = [...new Set([...pageUrls, ...extra])];
+const urls = [...new Set([...pageUrls, ...extra])].map((u) => `${cat.site.origin}/${u}`);
+// keep what the current sitemap knows: each URL's lastmod, and URLs other tools added whose page still exists
+const prev = new Map();
+const smPath = resolve(OUT, "sitemap.xml");
+if (existsSync(smPath)) for (const m of readFileSync(smPath, "utf8").matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) prev.set(m[1], m[2]);
+// order: URLs already listed keep their place, new ones go at the end
+const keep = (u) => urls.includes(u) || (u.startsWith(cat.site.origin + "/") && existsSync(resolve(OUT, u.slice(cat.site.origin.length + 1), "index.html")));
+const all = [...[...prev.keys()].filter(keep), ...urls.filter((u) => !prev.has(u))];
+const lastmod = (u) => (process.env.BUILD_DATE ? BUILD_DATE : prev.get(u) || BUILD_DATE);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url>\n    <loc>${cat.site.origin}/${u}</loc>\n    <lastmod>${BUILD_DATE}</lastmod>\n  </url>`).join("\n")}
+${all.map((u) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${lastmod(u)}</lastmod>\n  </url>`).join("\n")}
 </urlset>
 `;
 write("sitemap.xml", sitemap);
 
 console.log(`Built ${LANGS_BUILT.join(", ")} into ${OUT}:\n  ${written.join("\n  ")}`);
+
+// finish the pipeline when the real site was built in place
+if (!arg("--out") && !arg("--langs") && !process.argv.includes("--only")) {
+  for (const args of [["tools/i18n-pages.mjs", "build"], ["tools/faq-insert.mjs"]]) {
+    console.log(`\n> node ${args.join(" ")}`);
+    execFileSync(process.execPath, args, { cwd: ROOT, stdio: "inherit" });
+  }
+}
