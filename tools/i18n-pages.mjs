@@ -38,6 +38,7 @@ export const PAGES = [
   { id: "mossy", src: "mossy/index.html", js: ["Pause", "Play with sound", "Watch again"] },
   { id: "fakechat", src: "fakechat/index.html" },
   { id: "nibbo", src: "nibbo/index.html", js: ["Like","Likes: {n}","Five likes. For this.","{n} s lost","{n} s gone","Nibbo sitting still in the wheel and smiling","I got off the wheel. So did you.","The feed took {a} s from you. The wheel gave {b} back. Keep me on your phone?","Almost there. Breathe out.","Stay with the seed","Slowly. It can’t be rushed.","The seed got away","Touch it, it will wait for you.","I used to run in circles too","Hold the seed and follow it round. The wheel only slows down if you do.","Still want Reels?","Either answer is fine.","Not anymore","let me in for 5 min","Nice. Maybe one of these?","Done","In you go.","Then Nibbo is back at the door.","I’m out after all","I like you either way.","Proud of you!","See you in five.","Slowly drink a glass of water","Open a window and look far away","Text one person and ask how they are","Play one favourite song","Call someone you like","Tidy one drawer"] },
+  { id: "transcriber", src: "audio-transcriber/index.html" },
   { id: "legal", src: "legal/index.html" },
   { id: "mossy-privacy", src: "mossy/privacy/index.html", legal: true },
   { id: "mossy-terms", src: "mossy/terms/index.html", legal: true },
