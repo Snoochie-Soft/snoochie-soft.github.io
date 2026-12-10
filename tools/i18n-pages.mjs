@@ -355,6 +355,8 @@ function render(html, page, l, tr, langsWithPage) {
       if (l !== "en" && a.name === "href" && el.tag === "a" && el.attrs.some((x) => x.name === "hreflang")) continue;
       if (l !== "en" && a.name === "href" && el.tag === "a") v = mapHref(decode(v), srcDir, l, dirs);
       else if (a.name === "src" && /img\/badges\/(play|sign)-en\.(png|webp)$/.test(v)) v = v.replace(/-en\.(\w+)$/, `-${badgeFor(l)}.$1`);
+      // Open Graph card per language (img/og/<page>-<code>.jpg), English if that card does not exist
+      else if (l !== "en" && a.name === "content" && /img\/og\/[\w-]+-en\.jpg$/.test(v) && existsSync(resolve(ROOT, v.replace(/^https?:\/\/[^/]+\//, "").replace(/-en\.jpg$/, `-${l.toLowerCase()}.jpg`)))) v = v.replace(/-en\.jpg$/, `-${l.toLowerCase()}.jpg`);
       else if (segAttrs.some((x) => x.start === a.vs)) v = escAttr(T(decode(v)));
       else continue;
       edits.push([a.vs - el.start, a.ve - el.start, v]);
