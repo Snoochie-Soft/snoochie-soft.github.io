@@ -58,7 +58,7 @@ export const PAGES = [
 // Text that is never translated (names and addresses). A segment equal to one of these is skipped.
 const FROZEN = new Set(["Snoochie Soft", "Snoochie", "Soft", "SnoochieSoft@proton.me", "Google Play", "Android",
   "Pug Bubble Dig", "Szybciej Się Nie Da", "Mossy", "Fake Chat Maker & Text Message", "Loopclass",
-  "Offline Audio Transcriber", "Christian Pray Everyday", "Bigi", "Mo"]);
+  "Offline Audio Transcriber", "Christian Pray Everyday", "Nibbo", "Bigi", "Mo"]);
 
 // ---------------------------------------------------------------- HTML parsing
 const VOID = new Set("area base br col embed hr img input link meta source track wbr".split(" "));

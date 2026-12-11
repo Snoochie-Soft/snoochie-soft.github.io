@@ -202,3 +202,12 @@ footer{max-width:1240px;margin:0 auto;padding:10px clamp(14px,3vw,30px) 40px;col
 footer .fbar{margin-top:0}
 .fbar a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 .fbar a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Nibbo: two phones and the doorman himself standing on the footer bar */
+.tile.t8{background:radial-gradient(60% 90% at 78% 60%,rgba(31,111,99,.75),transparent 75%),var(--glass)}
+.tile.t8 .ph{aspect-ratio:640/1136}
+.t8 .nib{position:absolute;z-index:2;width:auto;max-width:none;pointer-events:none;filter:drop-shadow(0 24px 30px rgba(0,0,0,.5));transition:transform .8s var(--ease)}
+.t8:hover .nib{transform:translateY(-10px) rotate(2deg)}
+@media(min-width:901px){.t8 .nib{height:auto;width:20%;right:2.5%;bottom:17%}.bento .tile.t8 .ph{width:19%}.bento .tile.t8 .ph.a{right:45%}.bento .tile.t8 .ph.b{right:25%}.tile.t8 .t{max-width:29%}}
+@media(max-width:900px){.t8 .nib{height:auto;width:36%;right:2%;bottom:100px}.bento .tile.t8 .ph{width:39%!important;bottom:13%!important}.bento .tile.t8 .ph.a{right:57%!important}}
+@media(prefers-reduced-motion:reduce){.t8 .nib{transition:none}}
