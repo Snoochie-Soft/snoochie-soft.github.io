@@ -6,7 +6,7 @@ New files were resized with `tools/make-images.mjs` (headless Chrome canvas); OG
 ## Studio
 - `apple-touch-icon.png` (studio mark, 180x180): existing site file, unchanged; same bytes as `_proto/assets/studio-mark.png`.
 - `img/badges/play-en.png`: existing Google Play badge, unchanged.
-- `img/og/home-en.jpg`: rendered by `tools/og.mjs` from the site CSS and the authored SVG covers (no photo or AI imagery).
+- `img/og/home-en.jpg`: rendered by `tools/og-home.mjs` from `img/art/bg-trails.jpg`, the site fonts and the app icons.
 - `img/og/{ssnd,mossy,fakechat,loopclass,transcriber,christianpray}-en.jpg`: rendered by `tools/og.mjs` (cover art is authored SVG, icons as below).
 
 ## SNS-001 Szybciej Się Nie Da

@@ -134,7 +134,7 @@ strings whose English changed get new keys and show up as missing in every langu
 2. `node tools/check-lang.mjs <lang>` until it says OK.
 3. Copy `content/pages/en/` to `content/pages/<lang>/`, translate it, `node tools/i18n-pages.mjs check <lang>` until OK.
 4. Add the code to `LANGS_BUILT` in `tools/build-langs.mjs`.
-5. `node tools/build.mjs` (it runs `node tools/i18n-pages.mjs build` and `node tools/faq-insert.mjs` after itself). (`node tools/og.mjs` regenerates OG cards, but it also overwrites the hand-made `img/og/home-en.jpg`; restore that file from git after running it.)
+5. `node tools/build.mjs` (it runs `node tools/i18n-pages.mjs build` and `node tools/faq-insert.mjs` after itself). (`node tools/og.mjs` regenerates OG cards, but it also overwrites the hand-made `img/og/home-en.jpg`; run `node tools/og-home.mjs` after it.)
 
 The pages appear under `/<lang>/`, every page gets hreflang links, sitemap entries are added,
 and the language switcher appears in the header and footer as soon as two languages are built.
