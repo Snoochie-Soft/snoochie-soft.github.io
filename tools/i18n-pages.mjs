@@ -240,6 +240,9 @@ function translatedDirs(l) {
   return s;
 }
 
+// A Google Play link written with hl=en opens the store in the language of the page.
+const playLang = (u, l) => /^https:\/\/play\.google\.com\//.test(u) ? u.replace(/([?&]hl=)en\b/, "$1" + (l === "es-MX" ? "es-419" : l)) : u;
+
 // Rewrite one href written in a page that lives at srcDir (original folder) for language l.
 function mapHref(href, srcDir, l, dirs) {
   if (!href || /^(mailto:|tel:|javascript:|data:)/i.test(href)) return href;
@@ -355,7 +358,7 @@ function render(html, page, l, tr, langsWithPage) {
       let v = a.value;
       // language-switch links (hreflang) already name their target language: keep them as written
       if (l !== "en" && a.name === "href" && el.tag === "a" && el.attrs.some((x) => x.name === "hreflang")) continue;
-      if (l !== "en" && a.name === "href" && el.tag === "a") v = mapHref(decode(v), srcDir, l, dirs);
+      if (l !== "en" && a.name === "href" && el.tag === "a") v = playLang(mapHref(decode(v), srcDir, l, dirs), l);
       else if (a.name === "src" && /img\/badges\/(play|sign)-en\.(png|webp)$/.test(v)) v = v.replace(/-en\.(\w+)$/, `-${badgeFor(l)}.$1`);
       // Open Graph card per language (img/og/<page>-<code>.jpg), English if that card does not exist
       else if (l !== "en" && a.name === "content" && /img\/og\/[\w-]+-en\.jpg$/.test(v) && existsSync(resolve(ROOT, v.replace(/^https?:\/\/[^/]+\//, "").replace(/-en\.jpg$/, `-${l.toLowerCase()}.jpg`)))) v = v.replace(/-en\.jpg$/, `-${l.toLowerCase()}.jpg`);
