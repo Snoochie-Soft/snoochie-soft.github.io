@@ -10,11 +10,13 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const BOX = {ledge: [85, 191, 470, 449], dizzy: [114, 110, 412, 480], phone: [149, 110, 341, 480], icon_wave: [94, 150, 452, 490], doorman: [164, 110, 311, 480], cheeks: [119, 110, 401, 480], water: [151, 110, 338, 480], headphones: [126, 110, 388, 480], walk: [134, 110, 371, 480], tea: [123, 110, 394, 480], book: [133, 110, 373, 480], hug: [109, 110, 421, 480], heart: [139, 110, 361, 480], sign: [124, 110, 392, 480]};
 const NIBBOS = [...document.querySelectorAll('.nb')].map(el => {
   const img = el.querySelector('img'), bub = el.querySelector('.bub');
-  return { el, img, bub, pose: img.getAttribute('src').match(/(\w+)\.webp/)[1], lines: (el.dataset.say || '').split('|'), line: 0, next: 0, near: false, seen: false, busy: false };
+  return { el, img, bub, pose: img.getAttribute('src').match(/(\w+)\.webp/)[1], lines: (el.dataset.say || '').split('|'), line: 0, next: 0, near: false, seen: false, busy: false, until: 0 };
 });
 let clips = true; // false where the browser can't play see-through video
 const url = (n, k) => `img/a/${n.pose}_${k}.webm`;
-const squash = n => { n.el.classList.remove('gum'); void n.el.offsetWidth; n.el.classList.add('gum'); };
+// a move in progress is never cut short; the time limit only frees a clip that got stuck (lost network, hidden tab)
+const moving = n => performance.now() < n.until && (n.busy || !clips);
+const squash = n => { n.until = performance.now() + 500; n.el.classList.remove('gum'); void n.el.offsetWidth; n.el.classList.add('gum'); };
 const rest = n => { n.busy = false; n.el.classList.remove('on'); };
 const seeThrough = v => { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.getContext('2d'); x.drawImage(v, 0, 0, 4, 4); try { return x.getImageData(0, 0, 1, 1).data[3] < 40; } catch { return true; } };
 const load = (n, k) => {
@@ -28,7 +30,7 @@ const load = (n, k) => {
 };
 async function act(n, k) {
   if (!clips) return squash(n);
-  const job = n.job = {}; load(n, k); n.busy = true; n.next = (k + 1) % 3;
+  const job = n.job = {}; load(n, k); n.busy = true; n.until = performance.now() + 9000; n.next = (k + 1) % 3;
   const v = n.v, i = n.img, b = BOX[n.pose], s = Math.min(i.offsetWidth / b[2], i.offsetHeight / b[3]);
   v.style.width = v.style.height = 640 * s + 'px';
   v.style.left = i.offsetLeft + (i.offsetWidth - b[2] * s) / 2 - b[0] * s + 'px';
@@ -43,6 +45,7 @@ async function act(n, k) {
 }
 for (const n of NIBBOS) n.el.addEventListener('click', e => {
   e.stopPropagation();
+  if (moving(n)) return;
   const first = !n.told && !n.seen; n.told = true;
   if (n.bub) { if (!first) n.line = (n.line + 1) % n.lines.length; n.bub.textContent = n.lines[n.line]; n.el.classList.remove('sq'); void n.el.offsetWidth; n.el.classList.add('sq'); }
   act(n, n.bub ? n.line % 3 : n.next);
@@ -54,7 +57,7 @@ const soon = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecti
 const meet = new IntersectionObserver(es => es.forEach(e => {
   const n = who(e); n.near = e.isIntersecting;
   if (!n.near || n.seen) return;
-  n.seen = true; n.el.classList.add('sq'); if (!lazy) act(n, 0);
+  n.seen = true; n.el.classList.add('sq'); if (!lazy && !moving(n)) act(n, 0);
 }), { threshold: .6 });
 for (const n of NIBBOS) { soon.observe(n.el); meet.observe(n.el); }
 if (!lazy) setInterval(() => {
