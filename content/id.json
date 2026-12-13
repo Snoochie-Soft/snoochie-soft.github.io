@@ -109,29 +109,29 @@
   },
   "apps": {
     "ssnd": {
-      "name": "Szybciej Się Nie Da",
-      "short": "Szybciej",
-      "spine": "Szybciej",
-      "storeName": "Angielski bez gramatyki 50 dni",
-      "kind": "Kosakata Inggris untuk penutur Polandia",
-      "line": "Bahasa Inggris tanpa tata bahasa untuk penutur bahasa Polandia: 500 kata paling umum dalam 50 hari, 10 kata sehari.",
-      "title": "Szybciej Się Nie Da: 500 kata Inggris dalam 50 hari",
-      "description": "Aplikasi Android yang mengajarkan 500 kata Inggris paling umum kepada penutur bahasa Polandia, 10 kata sehari selama 50 hari. Tanpa tata bahasa, tanpa akun.",
-      "languageNote": "Aplikasinya berbahasa Polandia: dibuat untuk penutur bahasa Polandia yang belajar bahasa Inggris.",
-      "appLanguage": "Polandia",
+      "name": "English Fast",
+      "short": "English Fast",
+      "spine": "English",
+      "storeName": "English Fast",
+      "kind": "Kosakata Inggris tanpa tata bahasa",
+      "line": "Bahasa Inggris tanpa tata bahasa: 500 kata paling umum dalam 50 hari, 10 kata sehari, dengan arti dalam 10 bahasa.",
+      "title": "English Fast: 500 kata Inggris dalam 50 hari",
+      "description": "Aplikasi Android yang mengajarkan 500 kata Inggris paling umum, 10 kata sehari selama 50 hari, dengan arti dalam 10 bahasa. Tanpa tata bahasa, tanpa akun.",
+      "languageNote": "Arti kata tersedia dalam bahasa Indonesia dan 9 bahasa lain: Polandia, Jerman, Prancis, Jepang, Korea, Portugis Brasil, Thailand, Turki, dan Vietnam. Menu aplikasi tersedia dalam sekitar 44 bahasa.",
+      "appLanguage": "Sekitar 44 (arti kata dalam 10 bahasa)",
       "sticker": "Tanpa akun",
-      "stamps": ["Tanpa akun", "Bisa offline", "14 hari tanpa iklan"],
+      "stamps": ["Tanpa akun", "Bisa offline", "3 hari tanpa iklan"],
       "sideA": [
         "500 kata Inggris paling umum, 10 kata baru sehari selama 50 hari",
         "Setiap kata dilengkapi suara rekaman dan contoh kalimat",
         "Kata diulang kembali tepat saat Anda mulai melupakannya",
-        "Enam cara berlatih: flashcard, kuis, mencocokkan pasangan, mendengarkan, mengetik, dan mode suara bebas tangan",
+        "Enam cara berlatih: kata dengan audio, kuis, mencocokkan pasangan, mendengarkan, mengetik, dan mode suara bebas tangan",
         "Streak harian dengan satu hari toleransi, XP, level, dan lencana"
       ],
       "sideB": [
         "Tidak perlu akun. Masuk dengan Google hanya jika Anda ingin menyinkronkan perangkat",
         "Berfungsi offline",
-        "Tanpa iklan selama 14 hari pertama, setelah itu iklan hanya dengan persetujuan Anda",
+        "Tanpa iklan selama 3 hari pertama, setelah itu iklan hanya dengan persetujuan Anda",
         "Ke-500 kata gratis. Premium menambah kecepatan (20 atau 30 kata sehari), kamus yang lebih luas, dan tanpa iklan",
         "Mode gelap, teks lebih besar, dukungan pembaca layar, dan getaran sebagai isyarat tambahan"
       ],
@@ -141,7 +141,7 @@
       ],
       "fine": "Harga ditampilkan di Google Play sebelum Anda membeli. Premium bulanan dan tahunan dimulai dengan 7 hari gratis; tersedia juga pembelian satu kali.",
       "screens": [
-        { "caption": "Flashcard", "alt": "Flashcard di aplikasi: kata Inggris “of”, diberi label preposisi dalam bahasa Polandia, dengan tombol Dengarkan." },
+        { "caption": "Kata", "alt": "Layar kata di aplikasi: kata Inggris “of”, diberi label preposisi dalam bahasa Polandia, dengan tombol Dengarkan." },
         { "caption": "Kuis", "alt": "Kuis: kata Inggris “be” dengan empat terjemahan bahasa Polandia untuk dipilih; jawaban yang benar, “być”, ditandai dan mendapat 10 XP." },
         { "caption": "Kemajuan", "alt": "Layar statistik: persentase ucapan sehari-hari yang sudah Anda kenali, level dan XP, rangkaian hari berturut-turut, dan jumlah kata yang sudah dipelajari." }
       ]

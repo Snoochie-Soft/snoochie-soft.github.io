@@ -109,29 +109,29 @@
   },
   "apps": {
     "ssnd": {
-      "name": "Szybciej Się Nie Da",
-      "short": "Szybciej",
-      "spine": "Szybciej",
-      "storeName": "Angielski bez gramatyki 50 dni",
-      "kind": "English words for Polish speakers",
-      "line": "English without grammar for Polish speakers: the 500 most common words in 50 days, 10 a day.",
-      "title": "Szybciej Się Nie Da: 500 English words in 50 days",
-      "description": "An Android app that teaches Polish speakers the 500 most common English words, 10 a day for 50 days. No grammar rules, no account, works offline.",
-      "languageNote": "The app is in Polish: it is made for Polish speakers learning English.",
-      "appLanguage": "Polish",
+      "name": "English Fast",
+      "short": "English Fast",
+      "spine": "English",
+      "storeName": "English Fast",
+      "kind": "English words, no grammar",
+      "line": "English without grammar: the 500 most common words in 50 days, 10 a day, with meanings in 10 languages.",
+      "title": "English Fast: 500 English words in 50 days",
+      "description": "An Android app that teaches the 500 most common English words, 10 a day for 50 days, with meanings in 10 languages. No grammar rules, no account, works offline.",
+      "languageNote": "Word meanings come in 10 languages: Polish, German, French, Indonesian, Japanese, Korean, Brazilian Portuguese, Thai, Turkish and Vietnamese. The app’s menus are in about 44 languages.",
+      "appLanguage": "About 44 (word meanings in 10)",
       "sticker": "No account",
-      "stamps": ["No account", "Works offline", "14 days without ads"],
+      "stamps": ["No account", "Works offline", "3 days without ads"],
       "sideA": [
         "The 500 most common English words, 10 new ones a day for 50 days",
         "Every word with a recorded voice and an example sentence",
         "Reviews come back just as you start to forget a word",
-        "Six ways to practise: flashcards, quiz, matching pairs, listening, typing and a hands-free voice mode",
+        "Six ways to practise: words with audio, quiz, matching pairs, listening, typing and a hands-free voice mode",
         "A streak with one grace day, XP, levels and badges"
       ],
       "sideB": [
         "No account needed. Google sign-in only if you want to sync devices",
         "Works offline",
-        "No ads for the first 14 days, then ads only with your consent",
+        "No ads for the first 3 days, then ads only with your consent",
         "All 500 words are free. Premium adds pace (20 or 30 a day), the wider dictionary and no ads",
         "Dark mode, larger text, screen reader support and vibration as an extra cue"
       ],
@@ -141,7 +141,7 @@
       ],
       "fine": "Prices are shown in Google Play before you buy. Monthly and yearly Premium start with 7 days free; there is also a one-time purchase.",
       "screens": [
-        { "caption": "Flashcard", "alt": "Flashcard in the app: the English word “of”, labelled as a preposition in Polish, with a Listen button." },
+        { "caption": "Word", "alt": "Word screen in the app: the English word “of”, labelled as a preposition in Polish, with a Listen button." },
         { "caption": "Quiz", "alt": "Quiz: the English word “be” with four Polish translations to choose from; the correct one, “być”, is marked and earns 10 XP." },
         { "caption": "Progress", "alt": "Statistics screen: the share of everyday speech you already recognise, level and XP, the streak of days in a row and the number of words learned." }
       ]

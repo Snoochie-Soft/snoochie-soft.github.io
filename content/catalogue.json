@@ -96,7 +96,7 @@
       "play": "https://play.google.com/store/apps/details?id=pl.snoochiesoft.szybciej",
       "icon": "szybciej-sie-nie-da/img/icon-192.png",
       "category": "EducationalApplication",
-      "inLanguage": "pl",
+      "inLanguage": ["pl", "de", "fr", "id", "ja", "ko", "pt-BR", "th", "tr", "vi"],
       "contentRating": "PEGI 3",
       "colors": {
         "c1": "#1f5a2b",

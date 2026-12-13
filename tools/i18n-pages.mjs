@@ -30,8 +30,8 @@ const ORIGIN = cat.site.origin.replace(/\/$/, "");
 export const PAGES = [
   { id: "home", src: "index.html" },
   { id: "ssnd", src: "szybciej-sie-nie-da/index.html", js: [
-    "Day {n}", "See the word.", "A flashcard shows the English word.", "Flip it.", "The back of the card gives you the meaning.",
-    "Check yourself.", "A quiz: pick the right Polish translation.", "Watch it add up.", "Level, XP, streak and words learned, day after day."] },
+    "Day {n}", "See the word.", "The word screen shows the English word.", "Tap it.", "One tap shows the meaning.",
+    "Check yourself.", "A quiz: pick the right translation.", "Watch it add up.", "Level, XP, streak and words learned, day after day."] },
   { id: "pug", src: "pug-bubble-dig/index.html", js: [
     "Tap to<br>start!", "Click to<br>start!", "Click<br>to start!", "Tap to start: ride the bucket down to Level 01",
     "Click to start: ride the bucket down to Level 01", "Pause trailer", "Play trailer"] },
@@ -57,7 +57,7 @@ export const PAGES = [
 
 // Text that is never translated (names and addresses). A segment equal to one of these is skipped.
 const FROZEN = new Set(["Snoochie Soft", "Snoochie", "Soft", "SnoochieSoft@proton.me", "Google Play", "Android",
-  "Pug Bubble Dig", "Szybciej Się Nie Da", "Mossy", "Fake Chat Maker & Text Message", "Loopclass",
+  "Pug Bubble Dig", "English Fast", "Szybciej Się Nie Da", "Mossy", "Fake Chat Maker & Text Message", "Loopclass",
   "Offline Audio Transcriber", "Christian Pray Everyday", "Nibbo", "Bigi", "Mo"]);
 
 // ---------------------------------------------------------------- HTML parsing

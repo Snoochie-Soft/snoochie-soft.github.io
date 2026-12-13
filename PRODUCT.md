@@ -28,7 +28,7 @@ Small apps made properly: no account, works offline, honest pricing, no shaming.
 
 ## Operating Context
 
-- Six live Android apps, each gets its own sub-page (and per-language versions): Szybciej Się Nie Da (English in 50 days, no grammar, pl), Mossy (cosy mini-games for adults with ADHD, en), Fake Chat Maker & Text Message (en), Loopclass (school planner, 47 languages), Offline Audio Transcriber (6 site languages already), Christian Pray (pl.snoochiesoft.christianpray, in production on Play, no site page yet).
+- Six live Android apps, each gets its own sub-page (and per-language versions): English Fast (English in 50 days, no grammar, pl), Mossy (cosy mini-games for adults with ADHD, en), Fake Chat Maker & Text Message (en), Loopclass (school planner, 47 languages), Offline Audio Transcriber (6 site languages already), Christian Pray (pl.snoochiesoft.christianpray, in production on Play, no site page yet).
 - More apps will be added over time, so the home layout must scale beyond six.
 - Existing site language is Polish with English accents; the new primary language is English.
 - Apps are translated for the whole world on Play, so the site must follow.

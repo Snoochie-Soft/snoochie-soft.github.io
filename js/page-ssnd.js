@@ -33,9 +33,9 @@ const ticks = [...svg.querySelectorAll('line')], imgs = [...document.querySelect
       dots = [...document.querySelectorAll('#steps i')], wordsEl = document.getElementById('words'),
       dayEl = document.getElementById('day'), capT = document.getElementById('capT'), capS = document.getElementById('capS');
 const CAP = [
-  ['See the word.', 'A flashcard shows the English word.'],
-  ['Flip it.', 'The back of the card gives you the meaning.'],
-  ['Check yourself.', 'A quiz: pick the right Polish translation.'],
+  ['See the word.', 'The word screen shows the English word.'],
+  ['Tap it.', 'One tap shows the meaning.'],
+  ['Check yourself.', 'A quiz: pick the right translation.'],
   ['Watch it add up.', 'Level, XP, streak and words learned, day after day.']
 ];
 let lastI = -1, lastDay = 0;

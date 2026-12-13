@@ -109,29 +109,29 @@
   },
   "apps": {
     "ssnd": {
-      "name": "Szybciej Się Nie Da",
-      "short": "Szybciej",
-      "spine": "Szybciej",
-      "storeName": "Angielski bez gramatyki 50 dni",
-      "kind": "Englische Wörter für Polnischsprachige",
-      "line": "Englisch ohne Grammatik für Polnischsprachige: die 500 häufigsten Wörter in 50 Tagen, 10 pro Tag.",
-      "title": "Szybciej Się Nie Da: 500 englische Wörter in 50 Tagen",
-      "description": "Eine Android-App, die Polnischsprachigen die 500 häufigsten englischen Wörter beibringt, 10 pro Tag in 50 Tagen. Ohne Grammatik, ohne Konto, offline.",
-      "languageNote": "Die App ist auf Polnisch: Sie ist für Polnischsprachige gemacht, die Englisch lernen.",
-      "appLanguage": "Polnisch",
+      "name": "English Fast",
+      "short": "English Fast",
+      "spine": "English",
+      "storeName": "English Fast",
+      "kind": "Englische Wörter, ohne Grammatik",
+      "line": "Englisch ohne Grammatik: die 500 häufigsten Wörter in 50 Tagen, 10 pro Tag, mit Bedeutungen in 10 Sprachen.",
+      "title": "English Fast: 500 englische Wörter in 50 Tagen",
+      "description": "Eine Android-App, die die 500 häufigsten englischen Wörter beibringt, 10 pro Tag in 50 Tagen, mit Bedeutungen in 10 Sprachen. Ohne Grammatik, ohne Konto, offline.",
+      "languageNote": "Die Bedeutungen der Wörter gibt es auf Deutsch und in 9 weiteren Sprachen: Polnisch, Französisch, Indonesisch, Japanisch, Koreanisch, Portugiesisch (Brasilien), Thai, Türkisch und Vietnamesisch. Die Menüs der App gibt es in etwa 44 Sprachen.",
+      "appLanguage": "Etwa 44 (Wortbedeutungen in 10)",
       "sticker": "Kein Konto",
-      "stamps": ["Kein Konto", "Funktioniert offline", "14 Tage ohne Werbung"],
+      "stamps": ["Kein Konto", "Funktioniert offline", "3 Tage ohne Werbung"],
       "sideA": [
         "Die 500 häufigsten englischen Wörter, 10 neue pro Tag in 50 Tagen",
         "Jedes Wort mit aufgenommener Stimme und einem Beispielsatz",
         "Wiederholungen kommen genau dann, wenn du ein Wort zu vergessen beginnst",
-        "Sechs Übungsarten: Karteikarten, Quiz, Paare finden, Hören, Tippen und ein freihändiger Sprachmodus",
+        "Sechs Übungsarten: Wörter mit Audio, Quiz, Paare finden, Hören, Tippen und ein freihändiger Sprachmodus",
         "Eine Serie mit einem Gnadentag, XP, Level und Abzeichen"
       ],
       "sideB": [
         "Kein Konto nötig. Google-Anmeldung nur, wenn du Geräte synchronisieren willst",
         "Funktioniert offline",
-        "In den ersten 14 Tagen keine Werbung, danach Werbung nur mit deiner Einwilligung",
+        "In den ersten 3 Tagen keine Werbung, danach Werbung nur mit deiner Einwilligung",
         "Alle 500 Wörter sind kostenlos. Premium bringt mehr Tempo (20 oder 30 pro Tag), das größere Wörterbuch und keine Werbung",
         "Dunkelmodus, größerer Text, Unterstützung für Screenreader und Vibration als zusätzlicher Hinweis"
       ],
@@ -141,7 +141,7 @@
       ],
       "fine": "Die Preise werden vor dem Kauf in Google Play angezeigt. Premium monatlich und jährlich beginnt mit 7 kostenlosen Tagen; es gibt auch einen Einmalkauf.",
       "screens": [
-        { "caption": "Karteikarte", "alt": "Karteikarte in der App: das englische Wort „of“, auf Polnisch als Präposition gekennzeichnet, mit einer Schaltfläche Listen." },
+        { "caption": "Wort", "alt": "Wortbildschirm in der App: das englische Wort „of“, auf Polnisch als Präposition gekennzeichnet, mit einer Schaltfläche Listen." },
         { "caption": "Quiz", "alt": "Quiz: das englische Wort „be“ mit vier polnischen Übersetzungen zur Auswahl; die richtige, „być“, ist markiert und bringt 10 XP." },
         { "caption": "Fortschritt", "alt": "Statistikbildschirm: der Anteil der Alltagssprache, den du schon erkennst, Level und XP, die Serie aufeinanderfolgender Tage und die Zahl der gelernten Wörter." }
       ]

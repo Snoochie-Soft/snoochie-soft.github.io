@@ -109,29 +109,29 @@
   },
   "apps": {
     "ssnd": {
-      "name": "Szybciej Się Nie Da",
-      "short": "Szybciej",
-      "spine": "Szybciej",
-      "storeName": "Angielski bez gramatyki 50 dni",
-      "kind": "Inglês para falantes de polonês",
-      "line": "Inglês sem gramática para falantes de polonês: as 500 palavras mais comuns em 50 dias, 10 por dia.",
-      "title": "Szybciej Się Nie Da: 500 palavras em inglês em 50 dias",
-      "description": "App Android que ensina a falantes de polonês as 500 palavras mais comuns do inglês, 10 por dia durante 50 dias. Sem gramática, sem conta, offline.",
-      "languageNote": "O app está em polonês: foi feito para falantes de polonês que aprendem inglês.",
-      "appLanguage": "Polonês",
+      "name": "English Fast",
+      "short": "English Fast",
+      "spine": "English",
+      "storeName": "English Fast",
+      "kind": "Palavras em inglês, sem gramática",
+      "line": "Inglês sem gramática: as 500 palavras mais comuns em 50 dias, 10 por dia, com significados em 10 idiomas.",
+      "title": "English Fast: 500 palavras em inglês em 50 dias",
+      "description": "App Android que ensina as 500 palavras mais comuns do inglês, 10 por dia durante 50 dias, com significados em 10 idiomas. Sem gramática, sem conta, offline.",
+      "languageNote": "Os significados das palavras estão em português do Brasil e em outros 9 idiomas: polonês, alemão, francês, indonésio, japonês, coreano, tailandês, turco e vietnamita. Os menus do app estão em cerca de 44 idiomas.",
+      "appLanguage": "Cerca de 44 (significados em 10)",
       "sticker": "Sem conta",
-      "stamps": ["Sem conta", "Funciona offline", "14 dias sem anúncios"],
+      "stamps": ["Sem conta", "Funciona offline", "3 dias sem anúncios"],
       "sideA": [
         "As 500 palavras mais comuns do inglês, 10 novas por dia durante 50 dias",
         "Cada palavra com voz gravada e uma frase de exemplo",
         "As revisões voltam justo quando você começa a esquecer uma palavra",
-        "Seis jeitos de praticar: flashcards, quiz, pares, escuta, digitação e um modo de voz sem usar as mãos",
+        "Seis jeitos de praticar: palavras com áudio, quiz, pares, escuta, digitação e um modo de voz sem usar as mãos",
         "Uma sequência de dias com um dia de tolerância, XP, níveis e medalhas"
       ],
       "sideB": [
         "Não precisa de conta. Login com o Google só se você quiser sincronizar aparelhos",
         "Funciona offline",
-        "Sem anúncios nos primeiros 14 dias, depois anúncios só com o seu consentimento",
+        "Sem anúncios nos primeiros 3 dias, depois anúncios só com o seu consentimento",
         "As 500 palavras são gratuitas. O Premium acrescenta ritmo (20 ou 30 por dia), o dicionário ampliado e a ausência de anúncios",
         "Modo escuro, texto maior, suporte a leitor de tela e vibração como sinal extra"
       ],
@@ -141,7 +141,7 @@
       ],
       "fine": "Os preços aparecem no Google Play antes da compra. O Premium mensal e o anual começam com 7 dias grátis; também existe uma compra única.",
       "screens": [
-        { "caption": "Flashcard", "alt": "Flashcard no app: a palavra em inglês “of”, marcada como preposição em polonês, com um botão Ouvir." },
+        { "caption": "Palavra", "alt": "Tela da palavra no app: a palavra em inglês “of”, marcada como preposição em polonês, com um botão Ouvir." },
         { "caption": "Quiz", "alt": "Quiz: a palavra em inglês “be” com quatro traduções em polonês para escolher; a correta, “być”, está marcada e rende 10 XP." },
         { "caption": "Progresso", "alt": "Tela de estatísticas: a parcela da fala cotidiana que você já reconhece, nível e XP, a sequência de dias seguidos e o número de palavras aprendidas." }
       ]

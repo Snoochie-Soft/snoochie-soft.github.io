@@ -109,29 +109,29 @@
   },
   "apps": {
     "ssnd": {
-      "name": "Szybciej Się Nie Da",
-      "short": "Szybciej",
-      "spine": "Szybciej",
-      "storeName": "Angielski bez gramatyki 50 dni",
-      "kind": "Anglická slova pro polsky mluvící",
-      "line": "Angličtina bez gramatiky pro polsky mluvící: 500 nejběžnějších slov za 50 dní, 10 denně.",
-      "title": "Szybciej Się Nie Da: 500 anglických slov za 50 dní",
-      "description": "Aplikace pro Android, která učí polsky mluvící 500 nejběžnějších anglických slov, 10 denně po dobu 50 dní. Bez gramatických pravidel, bez účtu, funguje offline.",
-      "languageNote": "Aplikace je v polštině: je určena polsky mluvícím, kteří se učí anglicky.",
-      "appLanguage": "Polština",
+      "name": "English Fast",
+      "short": "English Fast",
+      "spine": "English",
+      "storeName": "English Fast",
+      "kind": "Anglická slova, bez gramatiky",
+      "line": "Angličtina bez gramatiky: 500 nejběžnějších slov za 50 dní, 10 denně, s významy v 10 jazycích.",
+      "title": "English Fast: 500 anglických slov za 50 dní",
+      "description": "Aplikace pro Android, která učí 500 nejběžnějších anglických slov, 10 denně po dobu 50 dní, s významy v 10 jazycích. Bez gramatických pravidel, bez účtu, funguje offline.",
+      "languageNote": "Významy slov jsou v 10 jazycích: polštině, němčině, francouzštině, indonéštině, japonštině, korejštině, brazilské portugalštině, thajštině, turečtině a vietnamštině. Nabídky aplikace jsou asi ve 44 jazycích.",
+      "appLanguage": "Asi 44 (významy slov v 10)",
       "sticker": "Bez účtu",
-      "stamps": ["Bez účtu", "Funguje offline", "14 dní bez reklam"],
+      "stamps": ["Bez účtu", "Funguje offline", "3 dny bez reklam"],
       "sideA": [
         "500 nejběžnějších anglických slov, 10 nových denně po dobu 50 dní",
         "U každého slova nahraný hlas a ukázková věta",
         "Opakování se vrací ve chvíli, kdy začínáte slovo zapomínat",
-        "Šest způsobů procvičování: kartičky, kvíz, hledání dvojic, poslech, psaní a hlasový režim bez použití rukou",
+        "Šest způsobů procvičování: slova s nahrávkou, kvíz, hledání dvojic, poslech, psaní a hlasový režim bez použití rukou",
         "Série dní, která vydrží jeden vynechaný den, XP, úrovně a odznaky"
       ],
       "sideB": [
         "Účet není potřeba. Přihlášení přes Google jen tehdy, když chcete synchronizovat zařízení",
         "Funguje offline",
-        "Prvních 14 dní bez reklam, potom reklamy jen s vaším souhlasem",
+        "První 3 dny bez reklam, potom reklamy jen s vaším souhlasem",
         "Všech 500 slov je zdarma. Premium přidává tempo (20 nebo 30 slov denně), širší slovník a žádné reklamy",
         "Tmavý režim, větší text, podpora čtečky obrazovky a vibrace jako doplňkový signál"
       ],
@@ -141,7 +141,7 @@
       ],
       "fine": "Ceny se zobrazí v Google Play před nákupem. Měsíční a roční Premium nabízí prvních 7 dní zdarma; k dispozici je také jednorázový nákup.",
       "screens": [
-        { "caption": "Kartička", "alt": "Kartička v aplikaci: anglické slovo „of“, v polštině označené jako předložka, s tlačítkem pro poslech." },
+        { "caption": "Slovo", "alt": "Obrazovka slova v aplikaci: anglické slovo „of“, v polštině označené jako předložka, s tlačítkem pro poslech." },
         { "caption": "Kvíz", "alt": "Kvíz: anglické slovo „be“ se čtyřmi polskými překlady na výběr; správný, „być“, je označen a získává 10 XP." },
         { "caption": "Pokrok", "alt": "Obrazovka statistik: podíl běžné řeči, kterému už rozumíte, úroveň a XP, série dní v řadě a počet naučených slov." }
       ]

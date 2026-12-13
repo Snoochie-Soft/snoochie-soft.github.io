@@ -9,7 +9,7 @@ New files were resized with `tools/make-images.mjs` (headless Chrome canvas); OG
 - `img/og/home-en.jpg`: rendered by `tools/og-home.mjs` from `img/art/bg-trails.jpg`, the site fonts and the app icons.
 - `img/og/{ssnd,mossy,fakechat,loopclass,transcriber,christianpray}-en.jpg`: rendered by `tools/og.mjs` (cover art is authored SVG, icons as below).
 
-## SNS-001 Szybciej Się Nie Da
+## SNS-001 English Fast
 - `szybciej-sie-nie-da/img/icon-192.png`, `fiszka-przod.webp`, `quiz.webp`, `statystyki.webp`: existing site files (in-app screenshots already on the old page), unchanged.
 
 ## SNS-002 Mossy

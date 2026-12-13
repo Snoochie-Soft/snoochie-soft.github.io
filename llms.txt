@@ -5,7 +5,7 @@
 ## Apps
 
 - [Nibbo](https://snoochiesoft.com/nibbo/): Reels, Shorts and TikTok blocker with a hamster; calm one-minute games and breathing instead of scrolling.
-- [Szybciej Się Nie Da](https://snoochiesoft.com/szybciej-sie-nie-da/): flashcards, quiz and statistics app (Polish).
+- [English Fast](https://snoochiesoft.com/szybciej-sie-nie-da/): English words, quiz and statistics app (word meanings in 10 languages).
 - [Mossy](https://snoochiesoft.com/mossy/): offline games.
 - [Fake Chat Maker](https://snoochiesoft.com/fakechat/): chat screenshot maker.
 - [Loopclass](https://snoochiesoft.com/loopclass/): student planner.

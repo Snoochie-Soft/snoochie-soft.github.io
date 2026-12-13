@@ -4,7 +4,7 @@ The copy lives in two places:
 
 1. `content/en.json`: the generated pages (Fake Chat, Loopclass, Audio Transcriber, Christian Pray
    app pages and the shared header and footer). A translation is a copy saved as `content/<lang>.json`.
-2. `content/pages/en/*.json`: the hand-made pages (home, Szybciej Się Nie Da, Pug Bubble Dig, /legal/)
+2. `content/pages/en/*.json`: the hand-made pages (home, English Fast, Pug Bubble Dig, /legal/)
    and every privacy policy and terms page, cut into strings by `tools/i18n-pages.mjs extract`.
    A translation is a copy saved as `content/pages/<lang>/<same name>.json` (see "Hand-made pages" below).
 
@@ -37,7 +37,7 @@ Spanish (tú, ustedes never vosotros, "celular", "app"). `pt-BR` is Brazilian Po
 
 ## What stays in English
 
-- App names: Szybciej Się Nie Da, Mossy, Fake Chat Maker & Text Message, Loopclass,
+- App names: English Fast, Mossy, Fake Chat Maker & Text Message, Loopclass,
   Offline Audio Transcriber, Christian Pray Everyday (`apps.*.name`, `apps.*.storeName`).
 - Catalogue numbers: SNS-001, SNS-002 … (they are data, not copy).
 - "Google Play", "Android", "Google Drive", "AdMob", file formats (MP3, SRT …).
@@ -121,7 +121,7 @@ Keys are a hash of the English text: never change them. Translate only the value
   in brackets after it).
 - A string that is already in another language than English on the English page (for example the
   Polish paragraph on the Pug Bubble Dig page, or Polish app names) stays exactly as it is.
-- Szybciej Się Nie Da teaches English to Polish speakers. Its page says so; keep that meaning
+- English Fast teaches English to Polish speakers. Its page says so; keep that meaning
   (do not turn it into "for speakers of <your language>").
 
 `node tools/i18n-pages.mjs check <lang>` reports missing keys, placeholder mismatches and empty strings.

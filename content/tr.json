@@ -109,29 +109,29 @@
   },
   "apps": {
     "ssnd": {
-      "name": "Szybciej Się Nie Da",
-      "short": "Szybciej",
-      "spine": "Szybciej",
-      "storeName": "Angielski bez gramatyki 50 dni",
-      "kind": "Lehçe konuşanlara İngilizce kelimeler",
-      "line": "Lehçe konuşanlar için dilbilgisi olmadan İngilizce: en yaygın 500 kelime, 50 günde, günde 10 kelime.",
-      "title": "Szybciej Się Nie Da: 50 günde 500 İngilizce kelime",
-      "description": "Lehçe konuşanlara en yaygın 500 İngilizce kelimeyi 50 gün boyunca günde 10 kelimeyle öğreten Android uygulaması. Dilbilgisi yok, hesap yok, çevrimdışı.",
-      "languageNote": "Uygulama Lehçedir: İngilizce öğrenen Lehçe konuşanlar için yapılmıştır.",
-      "appLanguage": "Lehçe",
+      "name": "English Fast",
+      "short": "English Fast",
+      "spine": "English",
+      "storeName": "English Fast",
+      "kind": "İngilizce kelimeler, dilbilgisiz",
+      "line": "Dilbilgisi olmadan İngilizce: en yaygın 500 kelime, 50 günde, günde 10 kelime, anlamları 10 dilde.",
+      "title": "English Fast: 50 günde 500 İngilizce kelime",
+      "description": "En yaygın 500 İngilizce kelimeyi 50 gün boyunca günde 10 kelimeyle, anlamları 10 dilde öğreten Android uygulaması. Dilbilgisi yok, hesap yok, çevrimdışı.",
+      "languageNote": "Kelime anlamları Türkçe ve 9 başka dilde sunulur: Lehçe, Almanca, Fransızca, Endonezce, Japonca, Korece, Brezilya Portekizcesi, Tayca ve Vietnamca. Uygulamanın menüleri yaklaşık 44 dildedir.",
+      "appLanguage": "Yaklaşık 44 (kelime anlamları 10 dilde)",
       "sticker": "Hesap yok",
-      "stamps": ["Hesap yok", "Çevrimdışı çalışır", "14 gün reklamsız"],
+      "stamps": ["Hesap yok", "Çevrimdışı çalışır", "3 gün reklamsız"],
       "sideA": [
         "En yaygın 500 İngilizce kelime, 50 gün boyunca günde 10 yeni kelime",
         "Her kelime için kayıtlı bir ses ve örnek bir cümle",
         "Tekrarlar, bir kelimeyi unutmaya başladığınız anda geri gelir",
-        "Çalışmanın altı yolu: bilgi kartları, test, eşleştirme, dinleme, yazma ve eller serbest sesli mod",
+        "Çalışmanın altı yolu: seslendirilmiş kelimeler, test, eşleştirme, dinleme, yazma ve eller serbest sesli mod",
         "Bir tolerans günü tanıyan seri, XP, seviyeler ve rozetler"
       ],
       "sideB": [
         "Hesap gerekmez. Google ile giriş yalnızca cihazlarınızı eşitlemek isterseniz",
         "Çevrimdışı çalışır",
-        "İlk 14 gün reklam yok, sonrasında reklamlar yalnızca onayınızla",
+        "İlk 3 gün reklam yok, sonrasında reklamlar yalnızca onayınızla",
         "500 kelimenin tamamı ücretsizdir. Premium; hızı (günde 20 veya 30), daha geniş sözlüğü ve reklamsız kullanımı ekler",
         "Koyu mod, daha büyük yazı, ekran okuyucu desteği ve ek bir ipucu olarak titreşim"
       ],
@@ -141,7 +141,7 @@
       ],
       "fine": "Fiyatlar, satın almadan önce Google Play'de gösterilir. Aylık ve yıllık Premium 7 gün ücretsiz başlar; tek seferlik bir satın alma seçeneği de vardır.",
       "screens": [
-        { "caption": "Bilgi kartı", "alt": "Uygulamada bir bilgi kartı: İngilizce “of” kelimesi, Lehçe olarak edat diye etiketlenmiş, yanında bir Dinle düğmesi." },
+        { "caption": "Kelime", "alt": "Uygulamada kelime ekranı: İngilizce “of” kelimesi, Lehçe olarak edat diye etiketlenmiş, yanında bir Dinle düğmesi." },
         { "caption": "Test", "alt": "Test: İngilizce “be” kelimesi ve aralarından seçilecek dört Lehçe karşılık; doğru olan “być” işaretlenmiş ve 10 XP kazandırıyor." },
         { "caption": "İlerleme", "alt": "İstatistik ekranı: günlük konuşmanın ne kadarını tanıdığınız, seviye ve XP, art arda gün serisi ve öğrenilen kelime sayısı." }
       ]

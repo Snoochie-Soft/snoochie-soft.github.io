@@ -109,29 +109,29 @@
   },
   "apps": {
     "ssnd": {
-      "name": "Szybciej Się Nie Da",
-      "short": "Szybciej",
-      "spine": "Szybciej",
-      "storeName": "Angielski bez gramatyki 50 dni",
-      "kind": "Mots anglais pour polonophones",
-      "line": "L’anglais sans grammaire pour les polonophones : les 500 mots les plus courants en 50 jours, 10 par jour.",
-      "title": "Szybciej Się Nie Da : 500 mots anglais en 50 jours",
-      "description": "Une appli Android qui apprend aux polonophones les 500 mots anglais les plus courants, 10 par jour pendant 50 jours. Sans grammaire, sans compte, hors ligne.",
-      "languageNote": "L’appli est en polonais : elle est faite pour les polonophones qui apprennent l’anglais.",
-      "appLanguage": "Polonais",
+      "name": "English Fast",
+      "short": "English Fast",
+      "spine": "English",
+      "storeName": "English Fast",
+      "kind": "Mots anglais, sans grammaire",
+      "line": "L’anglais sans grammaire : les 500 mots les plus courants en 50 jours, 10 par jour, avec le sens en 10 langues.",
+      "title": "English Fast : 500 mots anglais en 50 jours",
+      "description": "Une appli Android qui apprend les 500 mots anglais les plus courants, 10 par jour pendant 50 jours, avec le sens en 10 langues. Sans grammaire, sans compte, hors ligne.",
+      "languageNote": "Le sens des mots est disponible en français et en 9 autres langues : polonais, allemand, indonésien, japonais, coréen, portugais (Brésil), thaï, turc et vietnamien. Les menus de l’appli existent en environ 44 langues.",
+      "appLanguage": "Environ 44 (sens des mots en 10)",
       "sticker": "Pas de compte",
-      "stamps": ["Pas de compte", "Fonctionne hors ligne", "14 jours sans pub"],
+      "stamps": ["Pas de compte", "Fonctionne hors ligne", "3 jours sans pub"],
       "sideA": [
         "Les 500 mots anglais les plus courants, 10 nouveaux par jour pendant 50 jours",
         "Chaque mot avec une voix enregistrée et une phrase d’exemple",
         "Les révisions reviennent juste au moment où vous commencez à oublier un mot",
-        "Six façons de s’entraîner : cartes mémoire, quiz, paires à associer, écoute, saisie et un mode vocal mains libres",
+        "Six façons de s’entraîner : mots avec audio, quiz, paires à associer, écoute, saisie et un mode vocal mains libres",
         "Une série avec un jour de grâce, de l’XP, des niveaux et des badges"
       ],
       "sideB": [
         "Aucun compte requis. Connexion Google seulement si vous voulez synchroniser vos appareils",
         "Fonctionne hors ligne",
-        "Pas de pub pendant les 14 premiers jours, puis des pubs seulement avec votre consentement",
+        "Pas de pub pendant les 3 premiers jours, puis des pubs seulement avec votre consentement",
         "Les 500 mots sont gratuits. Premium ajoute un rythme plus soutenu (20 ou 30 par jour), le dictionnaire élargi et la suppression des pubs",
         "Mode sombre, texte plus grand, prise en charge des lecteurs d’écran et vibration comme signal supplémentaire"
       ],
@@ -141,7 +141,7 @@
       ],
       "fine": "Les prix sont affichés dans Google Play avant l’achat. Premium mensuel et annuel commencent par 7 jours gratuits ; il existe aussi un achat unique.",
       "screens": [
-        { "caption": "Carte mémoire", "alt": "Carte mémoire dans l’appli : le mot anglais « of », indiqué comme préposition en polonais, avec un bouton Écouter." },
+        { "caption": "Le mot", "alt": "Écran du mot dans l’appli : le mot anglais « of », indiqué comme préposition en polonais, avec un bouton Écouter." },
         { "caption": "Quiz", "alt": "Quiz : le mot anglais « be » avec quatre traductions polonaises au choix ; la bonne, « być », est marquée et rapporte 10 XP." },
         { "caption": "Progression", "alt": "Écran de statistiques : la part du langage courant que vous reconnaissez déjà, le niveau et l’XP, la série de jours consécutifs et le nombre de mots appris." }
       ]

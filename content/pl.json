@@ -109,29 +109,29 @@
   },
   "apps": {
     "ssnd": {
-      "name": "Szybciej Się Nie Da",
-      "short": "Szybciej",
-      "spine": "Szybciej",
-      "storeName": "Angielski bez gramatyki 50 dni",
-      "kind": "Angielskie słówka dla Polaków",
-      "line": "Angielski bez gramatyki dla Polaków: 500 najczęstszych słów w 50 dni, po 10 dziennie.",
-      "title": "Szybciej Się Nie Da: 500 angielskich słów w 50 dni",
-      "description": "Aplikacja na Androida, która uczy Polaków 500 najczęstszych angielskich słów: po 10 dziennie przez 50 dni. Bez gramatyki, bez konta, działa offline.",
-      "languageNote": "Aplikacja jest po polsku: powstała dla Polaków uczących się angielskiego.",
-      "appLanguage": "Polski",
+      "name": "English Fast",
+      "short": "English Fast",
+      "spine": "English",
+      "storeName": "English Fast",
+      "kind": "Angielskie słówka, bez gramatyki",
+      "line": "Angielski bez gramatyki: 500 najczęstszych słów w 50 dni, po 10 dziennie, ze znaczeniami w 10 językach.",
+      "title": "English Fast (Szybciej Się Nie Da): 500 angielskich słów w 50 dni",
+      "description": "Aplikacja na Androida, która uczy 500 najczęstszych angielskich słów: po 10 dziennie przez 50 dni, ze znaczeniami w 10 językach. Bez gramatyki, bez konta, działa offline.",
+      "languageNote": "Znaczenia słów są w 10 językach: polskim, niemieckim, francuskim, indonezyjskim, japońskim, koreańskim, portugalskim (brazylijskim), tajskim, tureckim i wietnamskim. Menu aplikacji jest w ok. 44 językach.",
+      "appLanguage": "Ok. 44 (znaczenia słów w 10)",
       "sticker": "Bez konta",
-      "stamps": ["Bez konta", "Działa offline", "14 dni bez reklam"],
+      "stamps": ["Bez konta", "Działa offline", "3 dni bez reklam"],
       "sideA": [
         "500 najczęstszych angielskich słów, po 10 nowych dziennie przez 50 dni",
         "Przy każdym słowie nagrany głos i zdanie przykładowe",
         "Powtórki wracają dokładnie wtedy, gdy zaczynasz zapominać słowo",
-        "Sześć sposobów nauki: fiszki, quiz, łączenie par, słuchanie, pisanie i tryb głosowy bez użycia rąk",
+        "Sześć sposobów nauki: słowo z lektorem, quiz, łączenie par, słuchanie, pisanie i tryb głosowy bez użycia rąk",
         "Seria dni z jednym dniem zapasowym, punkty XP, poziomy i odznaki"
       ],
       "sideB": [
         "Konto niepotrzebne. Logowanie przez Google tylko po to, by synchronizować urządzenia",
         "Działa offline",
-        "Bez reklam przez pierwsze 14 dni, potem reklamy tylko za Twoją zgodą",
+        "Bez reklam przez pierwsze 3 dni, potem reklamy tylko za Twoją zgodą",
         "Wszystkie 500 słów jest za darmo. Premium daje szybsze tempo (20 lub 30 dziennie), szerszy słownik i brak reklam",
         "Tryb ciemny, większy tekst, obsługa czytnika ekranu i wibracja jako dodatkowy sygnał"
       ],
@@ -141,7 +141,7 @@
       ],
       "fine": "Ceny są pokazane w Google Play przed zakupem. Premium miesięczne i roczne zaczyna się od 7 dni za darmo; jest też zakup jednorazowy.",
       "screens": [
-        { "caption": "Fiszka", "alt": "Fiszka w aplikacji: angielskie słowo „of”, oznaczone po polsku jako przyimek, z przyciskiem do odsłuchania." },
+        { "caption": "Słowo", "alt": "Ekran słowa w aplikacji: angielskie słowo „of”, oznaczone po polsku jako przyimek, z przyciskiem do odsłuchania." },
         { "caption": "Quiz", "alt": "Quiz: angielskie słowo „be” i cztery polskie tłumaczenia do wyboru; poprawne, „być”, jest zaznaczone i daje 10 XP." },
         { "caption": "Postępy", "alt": "Ekran statystyk: jaką część codziennej mowy już rozpoznajesz, poziom i XP, seria dni z rzędu oraz liczba poznanych słów." }
       ]
