@@ -130,7 +130,27 @@ const hasWords = (s) => /\p{L}{2,}/u.test(s) && !FROZEN.has(s.trim()) && !/^[A-Z
 // A page's own language menu (<details class="lang">, Audio Transcriber legal pages) is replaced by ours in place.
 // pages are read with LF line ends: git on Windows checks files out with CRLF, and the patterns below expect "\n"
 const readText = (p) => readFileSync(p, "utf8").replace(/\r\n?/g, "\n");
-const load = (src) => readText(resolve(ROOT, src))
+// Pages without their own JSON-LD (privacy, terms, /legal/) get a WebPage block built from the final page:
+// its <title>, meta description, canonical URL and lang. Marked data-auto, so load() strips it and every
+// build writes it again in the page's language. Skipped for noindex pages and pages whose canonical is elsewhere.
+const AUTO_LD = /<script type="application\/ld\+json" data-auto="webpage">[\s\S]*?<\/script>\n?/g;
+const stripAutoLd = (html) => html.replace(AUTO_LD, "");
+function addAutoLd(html, rel) {
+  html = stripAutoLd(html);
+  if (html.includes("application/ld+json") || /<meta name="robots" content="[^"]*noindex/i.test(html)) return html;
+  const canon = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1];
+  if (!canon || canon !== ORIGIN + "/" + rel.replace(/\\/g, "/").replace(/index\.html$/, "")) return html;
+  const title = decode(((html.match(/<title>([^<]*)<\/title>/) || [])[1] || "").trim());
+  const desc = decode((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "");
+  const lang = (html.match(/<html[^>]*\blang="([^"]+)"/) || [])[1] || "en";
+  const site = { "@type": "Organization", name: "Snoochie Soft", url: ORIGIN + "/" };
+  const ld = { "@context": "https://schema.org", "@type": "WebPage", name: title };
+  if (desc) ld.description = desc;
+  Object.assign(ld, { url: canon, inLanguage: lang, isPartOf: { "@type": "WebSite", name: "Snoochie Soft", url: ORIGIN + "/" }, publisher: site });
+  const tag = `<script type="application/ld+json" data-auto="webpage">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n`;
+  return html.replace(/([ \t]*)<\/head>/, (all, ind) => ind + tag + all);
+}
+const load = (src) => stripAutoLd(readText(resolve(ROOT, src)))
   .replace(/<!--i18n-langs-->[\s\S]*?<!--\/i18n-langs-->\n?/g, "").replace(/<link rel="stylesheet" href="\/css\/i18n\.css">\n?/g, "")
   .replace(/<!--i18n-dd--><details class="lang i18n-dd"[\s\S]*?<!--\/i18n-dd-->/g, "<!--i18n-dd-slot-->")
   .replace(/<!--i18n-dd-->[\s\S]*?<!--\/i18n-dd-->\n?/g, "")
@@ -473,7 +493,7 @@ function build() {
     const langsWithPage = langs.filter((l) => l === "en" || readPageJson(l, p.id));
     for (const l of langsWithPage) {
       const tr = l === "en" ? {} : readPageJson(l, p.id);
-      const { out, missing } = render(html, p, l, tr, langsWithPage);
+      const r = render(html, p, l, tr, langsWithPage), missing = r.missing, out = addAutoLd(r.out, outPath(l, p.src));
       if (missing.length) { missingTotal += missing.length; console.log(`${p.id} [${l}]: ${missing.length} untranslated, e.g. "${missing[0].slice(0, 60)}"`); }
       const dest = resolve(ROOT, outPath(l, p.src));
       mkdirSync(dirname(dest), { recursive: true });
@@ -565,5 +585,11 @@ else
 if (cmd === "extract") extract();
 else if (cmd === "check") process.exit(check(arg1) ? 1 : 0);
 else if (cmd === "build") build();
+else if (cmd === "ld") { // add the WebPage JSON-LD to pages outside PAGES (e.g. nibbo/privacy): node tools/i18n-pages.mjs ld <file>...
+  for (const rel of process.argv.slice(3)) {
+    const f = resolve(ROOT, rel), html = readText(f), out = addAutoLd(html, rel);
+    if (out !== html) { writeFileSync(f, out); console.log("ld: " + rel); }
+  }
+}
 else if (cmd === "segments") for (const s of segments(readFileSync(resolve(ROOT, arg1), "utf8"))) console.log(s.kind.padEnd(5), JSON.stringify(s.text));
 else console.log("usage: node tools/i18n-pages.mjs extract | check <lang> | build | segments <file>");
