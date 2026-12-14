@@ -216,10 +216,10 @@ function segments(html) {
       } else visit(c);
     }
   };
-  // JSON-LD: translate "description" values in place, and the questions and answers of a FAQPage
+  // JSON-LD: translate "description" values in place, the questions and answers of a FAQPage and video names
   const ldjson = (el) => {
     const c = el.children[0], src = html.slice(c.start, c.end);
-    for (const re of [/"description"\s*:\s*"((?:[^"\\]|\\.)*)"/g, /"@type"\s*:\s*"(?:Question|Answer)"\s*,\s*"(?:name|text)"\s*:\s*"((?:[^"\\]|\\.)*)"/g]) {
+    for (const re of [/"description"\s*:\s*"((?:[^"\\]|\\.)*)"/g, /"@type"\s*:\s*"(?:Question|Answer|VideoObject)"\s*,\s*"(?:name|text)"\s*:\s*"((?:[^"\\]|\\.)*)"/g]) {
       let m;
       while ((m = re.exec(src))) {
         const vs = c.start + m.index + m[0].length - m[1].length - 1;
