@@ -33,7 +33,8 @@ Commit the generated HTML: GitHub Pages serves the files as they are.
 |---|---|
 | `/` | HAND-PORTED static page (bento-aurora redesign): `index.html` + `css/page-home.css` + `js/page-home.js`. The generator skips it |
 | `/szybciej-sie-nie-da/`, `/mossy/`, `/pug-bubble-dig/` | HAND-PORTED static pages (redesign series C: ssnd-clock, mossy-mo, pug-shaft) with `css/page-<x>.css` + `js/page-<x>.js`. The generator skips them (`HANDMADE` in `tools/build.mjs`) |
-| `/fakechat/`, `/loopclass/`, `/audio-transcriber/`, `/christian-pray/` | generated app pages |
+| `/christian-pray/` | HAND-MADE page (a walk through a 3D cathedral): `index.html` + `css/page-cathedral.css` + `js/walk.js` (stops, texts) + `js/nave.js` (three.js scene). The generator skips it; texts are translated through `content/pages/<lang>/christianpray.json` |
+| `/fakechat/`, `/loopclass/`, `/audio-transcriber/` | generated app pages |
 | `*/privacy/`, `*/terms/`, `audio-transcriber/support/`, `audio-transcriber/licenses/` | hand-written legal pages, do not regenerate |
 | `audio-transcriber/{pl,de,fr,es,pt-br}/` | older translated Transcriber pages, hand-written |
 | `404.html` | generated |

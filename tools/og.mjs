@@ -53,6 +53,7 @@ try {
     for (const a of cat.apps) {
       if (a.id === "fakechat") continue; // hand-made: node tools/og-fakechat.mjs
       if (a.id === "transcriber") continue; // hand-made in the page's own look: node tools/og-transcriber.mjs
+      if (a.id === "christianpray") continue; // hand-made in the page's own look: node tools/og-christianpray.mjs
       const at = t.apps[a.id];
       jobs.push([a.id, `<div class="og app"><div class="mark"><img src="/${cat.site.studioMark}" alt="">${esc(t.site.studio)}</div>
         <h1>${esc(at.name)}</h1><p>${esc(at.kind)}</p>
