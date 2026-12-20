@@ -50,9 +50,6 @@ English is at the site root. Other languages (PL, DE, ES, JA, PT-BR, FR, KO, ID;
 go to `/<lang>/` once `content/<lang>.json` exists and the code is added to `LANGS_BUILT`.
 The language switcher stays hidden while only one language is built.
 
-Before publishing Stage 1, read `_stage2/README.md` (kept out of git): the old Polish home and
-Szybciej pages are indexed and must not be replaced by English without the `/pl/` build.
-
 ## Local preview
 
 ```

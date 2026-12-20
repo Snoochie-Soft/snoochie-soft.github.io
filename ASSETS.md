@@ -4,7 +4,7 @@ One line per raster shipped by the label redesign (home, six app pages, 404).
 New files were resized with `tools/make-images.mjs` (headless Chrome canvas); OG cards come from `tools/og.mjs`.
 
 ## Studio
-- `apple-touch-icon.png` (studio mark, 180x180): existing site file, unchanged; same bytes as `_proto/assets/studio-mark.png`.
+- `apple-touch-icon.png` (studio mark, 180x180): existing site file, unchanged.
 - `img/badges/play-en.png`: existing Google Play badge, unchanged.
 - `img/og/home-en.jpg`: rendered by `tools/og-home.mjs` from `img/art/bg-trails.jpg`, the site fonts and the app icons.
 - `img/og/{ssnd,mossy,fakechat,loopclass,transcriber}-en.jpg`: rendered by `tools/og.mjs` (cover art is authored SVG, icons as below).
