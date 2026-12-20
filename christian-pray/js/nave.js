@@ -4,7 +4,7 @@ const B=8,NB=7,XW=7.6,SPR=12,WB=2.1,WH=9.4,WW=4.7,END=-(B*NB+7),CELLS=8;
 const order=["act-of-faith","the-memorare","hail-mary","guardian-angel-prayer","our-father","the-magnificat","prayer-to-st-michael-the-archangel","glory-be"];
 
 (async()=>{
-const imgs=await Promise.all(order.map(n=>loadImg(`img/glass/${n}.webp`))),storyImg=await loadImg("img/stories.webp");
+const imgs=await Promise.all(order.map(n=>loadImg(`img/glass/${n}.webp`))),[storyImg,candleImg,flameImg]=await Promise.all(["stories","candles","flame"].map(n=>loadImg(`img/${n}.webp`)));
 /* atlas of the windows: 4 x 2 cells */
 const ac=document.createElement("canvas");ac.width=1536;ac.height=1536;const ax=ac.getContext("2d",{willReadFrequently:true});
 imgs.forEach((im,i)=>ax.drawImage(im,(i%4)*384,(i>>2)*768,384,768));
@@ -107,19 +107,34 @@ const shaft=new THREE.Mesh(sg,new THREE.ShaderMaterial({uniforms:{...U,uN:{value
 const ND=mob()?500:1300,dg=new THREE.BufferGeometry();{const p=new Float32Array(ND*3),r=new Float32Array(ND);for(let i=0;i<ND;i++){p[i*3]=(Math.random()*2-1)*XW*.95;p[i*3+1]=Math.random()*11;p[i*3+2]=-Math.random()*B*NB;r[i]=Math.random()}dg.setAttribute("position",new THREE.BufferAttribute(p,3));dg.setAttribute("aR",new THREE.BufferAttribute(r,1))}
 const dust=new THREE.Points(dg,new THREE.ShaderMaterial({uniforms:{...U,uPx:{value:1}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:COMMON+`attribute float aR;uniform float uPx;varying vec3 vC;void main(){vec3 p=position;p.y=mod(p.y+uT*.12*(aR-.3),11.);p.x+=sin(uT*.2+aR*40.)*.5;p.z+=cos(uT*.16+aR*70.)*.5;vC=beam(p,3.,.1)*(.6+.4*sin(uT*1.6+aR*90.))+vec3(.02);vec4 m=viewMatrix*vec4(p,1.);gl_PointSize=uPx*(14.+26.*aR)/-m.z;gl_Position=projectionMatrix*m;}`,fragmentShader:`varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vC+vC*vC,smoothstep(.5,.05,d)*.8);}`}));dust.frustumCulled=false;dust.renderOrder=3;sc.add(dust);
 
-/* candles on the altar steps */
-const cs=[];[[1.52,1.3,13,3.8],[1.02,2.35,17,5.2],[.52,3.3,21,6.6]].forEach(([y,dz,n,w],r)=>{for(let i=0;i<n;i++)cs.push([(i/(n-1)-.5)*w,y,END+3.2+dz-.02,.34+.3*Math.abs(Math.sin(i*3.1+r*1.7))])});
-const wax=new THREE.ShaderMaterial({uniforms:U,vertexShader:VS,fragmentShader:COMMON+`varying vec3 vP,vN;varying vec2 vU;void main(){vec3 c=mix(vec3(.2,.15,.12),vec3(1.,.8,.5),clamp(uAltar*.55,0.,1.)*(.35+.65*vU.y));gl_FragColor=vec4(tone(fogc(c,distance(uCam,vP))),1.);}`});
-sc.add(inst(new THREE.CylinderGeometry(.055,.06,1,8),wax,cs.map(([x,y,z,h])=>M(x,y+h/2,z,0,1,h,1))));
-const fg=new THREE.BufferGeometry(),lit=new Float32Array(cs.length);fg.setAttribute("position",new THREE.BufferAttribute(new Float32Array(cs.flatMap(([x,y,z,h])=>[x,y+h+.1,z])),3));const la=new THREE.BufferAttribute(lit,1);fg.setAttribute("aL",la);
-const fm=new THREE.ShaderMaterial({uniforms:{...U,uPx:{value:1}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:`attribute float aL;uniform float uPx,uT;varying float vL,vF;void main(){vL=aL;vF=sin(uT*8.+position.x*31.)*.5+sin(uT*13.+position.x*17.)*.5;vec4 m=viewMatrix*vec4(position,1.);gl_PointSize=uPx*1150.*aL/-m.z;gl_Position=projectionMatrix*m;}`,fragmentShader:`varying float vL,vF;void main(){vec2 p=(gl_PointCoord-.5)*2.;p.y=-p.y;float g=exp(-dot(p,p)*7.)*.34;vec2 q=p*vec2(13.+vF,5.4-vF*.3);q.x*=1.+max(q.y,0.)*1.1;float f=smoothstep(1.,.2,length(q));gl_FragColor=vec4(vec3(1.,.55,.18)*g+mix(vec3(1.,.5,.1),vec3(1.,.95,.75),f)*f,vL);}`});
-const flames=new THREE.Points(fg,fm);flames.frustumCulled=false;flames.renderOrder=4;sc.add(flames);
-const queue=cs.map((_,i)=>i).sort((a,b)=>Math.sin(a*91.7)-Math.sin(b*91.7));let nl=0,tAlt=.22;const tg=new Float32Array(cs.length);const light=n=>{while(n--&&nl<queue.length)tg[queue[nl++]]=1;tAlt=.22+nl*.06};light(5+pend);lightOne=light;
+/* candles on the altar steps: cut-out photographs that turn towards the visitor. [x from the middle, height] of every wick, in parts of its picture */
+const WICK=[[-.013,.715],[.022,.506],[-.008,.621],[-.052,.918],[.03,.762],[-.001,.619],[-.035,.893],[-.01,.48]],CW=.43,cs=[];
+/* rows from the back to the front: top of the step, its front edge (from the middle of the altar), how many, how wide */
+[[1.5,1.4,8,3.5],[1,2.2,11,4.95],[.5,3,14,6.4]].forEach(([y,edge,n,w],r)=>{for(let i=0;i<n;i++){const k=(i*3+r*5+(i>>2))%8,s=.94+.12*Math.abs(Math.sin(i*2.3+r)),fx=(i+r)%2?1:-1;
+ cs.push({x:(i/(n-1)-.5)*w+Math.sin(i*5.1+r*2)*.03,y,z:END+3.2+edge-.1-.16*Math.abs(Math.sin(i*1.9+r*1.3)),k,s,fx,wx:WICK[k][0]*fx*CW*s,wy:WICK[k][1]*CW*2*s})}});
+const lit=new Float32Array(cs.length),la=new THREE.InstancedBufferAttribute(lit,1),ia=(n,fn)=>new THREE.InstancedBufferAttribute(new Float32Array(cs.flatMap(fn)),n);
+const cg=new THREE.InstancedBufferGeometry();{const q=new THREE.PlaneGeometry(1,1);cg.index=q.index;cg.setAttribute("position",q.attributes.position);cg.setAttribute("uv",q.attributes.uv);cg.setAttribute("iP",ia(3,c=>[c.x,c.y,c.z]));cg.setAttribute("iK",ia(3,c=>[c.k,c.s,c.fx]));cg.setAttribute("iW",ia(2,c=>[c.wx,c.wy]));cg.setAttribute("aL",la);cg.instanceCount=cs.length}
+const CU={...U,uC:{value:tex(candleImg)},uF:{value:tex(flameImg)}},CA=`attribute vec3 iP,iK;attribute vec2 iW;attribute float aL;varying vec3 vP;varying vec2 vU,vQ;varying float vL,vS;
+vec3 side(){return normalize(vec3(viewMatrix[0][0],0.,viewMatrix[2][0]));}`;
+const cmesh=(o,order)=>{const m=new THREE.Mesh(cg,new THREE.ShaderMaterial({uniforms:CU,transparent:true,depthWrite:false,...o}));m.frustumCulled=false;m.renderOrder=order;sc.add(m)};
+/* under each candle: its shadow on the stone and, when lit, the warm light around it */
+cmesh({blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,vertexShader:CA+`void main(){vL=aL;vQ=position.xy*2.;vP=iP+vec3(position.x*1.1,.006,-.19+position.y*1.1);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+ fragmentShader:COMMON+`varying vec3 vP;varying vec2 vQ;varying float vL;void main(){if(vP.z>ZE+3.2+(vP.y<.9?3.:vP.y<1.4?2.2:1.4))discard;float r=length(vQ);float s=smoothstep(.72,.3,r)*.66;float g=exp(-r*r*5.)*smoothstep(1.,.7,r)*vL*(.9+.1*sin(uT*9.+vP.y*7.));gl_FragColor=vec4(vec3(1.,.5,.16)*g*.34,s);}`},1.1);
+cmesh({depthWrite:true,vertexShader:CA+`void main(){vL=aL;vS=iW.y;float w=${CW}*iK.y;vU=vec2((iK.x+.5+(uv.x-.5)*iK.z)/8.,1.-uv.y);vQ=vec2(position.x*w-iW.x,uv.y*w*2.);vP=iP+side()*position.x*w+vec3(0.,uv.y*w*2.-.004,0.);gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+ fragmentShader:COMMON+LIT+`uniform sampler2D uC;varying vec3 vP;varying vec2 vU,vQ;varying float vL,vS;void main(){vec4 t=texture2D(uC,vU);if(t.a<.15)discard;float wx=smoothstep(.42,.72,t.r),d=vS-vQ.y;vec3 a=mix(pow(t.rgb,vec3(1.05))*1.35,mix(pow(t.rgb,vec3(1.25)),dot(t.rgb,vec3(.45,.45,.1))*vec3(1.06,.97,.82),.5),wx);
+  float fl=.93+.07*sin(uT*9.+vP.z*9.+floor(vS*90.));vec3 c=a*(light(vP,normalize(vec3(uCam.x-vP.x,0.,uCam.z-vP.z)))*1.25+vec3(.05,.045,.05))*mix(.75,1.,smoothstep(0.,.13,vQ.y));
+  c+=a*vec3(1.,.6,.24)*vL*fl*(2.3*exp(-max(d,0.)*7.)*wx+.35);gl_FragColor=vec4(tone(fogc(c,distance(uCam,vP))),t.a);}`},1.2);
+/* the flame, a photograph too: it sways from the wick up */
+cmesh({blending:THREE.AdditiveBlending,vertexShader:CA+`void main(){vL=aL;vS=iP.x*31.+iP.y*17.;vQ=position.xy*1.2;vP=iP+vec3(0.,iW.y-.004,.02)+side()*(iW.x+vQ.x)+vec3(0.,vQ.y+.08,0.);vQ.y+=.08;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);if(aL<.004)gl_Position=vec4(2.,2.,2.,1.);}`,
+ fragmentShader:`uniform sampler2D uF;uniform float uT;varying vec2 vQ;varying float vL,vS;void main(){float w=sin(uT*7.+vS)*.5+sin(uT*11.3+vS*1.7)*.5,h=.235*(1.+.07*w)*(.35+.65*vL);vec2 q=vec2(vQ.x/(.14*(.6+.4*vL)),(vQ.y+.026)/h);q.x+=(sin(uT*2.3+vS)*.1+w*.05)*q.y*q.y;
+  vec3 c=vec3(0.);if(abs(q.x)<.5&&q.y>0.&&q.y<1.)c=texture2D(uF,vec2(q.x+.5,1.-q.y)).rgb*1.25;vec2 g=vQ-vec2(0.,.08);float r=length(g);c+=vec3(1.,.5,.15)*(exp(-r*r*55.)*.36+exp(-r*r*14.)*.1)*smoothstep(.6,.4,r)*(1.+.08*w);gl_FragColor=vec4(c,vL);}`},4);
+/* the next candle to light is always one the visitor can see, also on a narrow phone */
+const far=c=>innerWidth<innerHeight&&Math.abs(c.x)>2,queue=cs.map((_,i)=>i).sort((a,b)=>far(cs[a])-far(cs[b])||Math.sin(a*91.7)-Math.sin(b*91.7));let nl=0,tAlt=.22;const tg=new Float32Array(cs.length);const light=n=>{while(n--&&nl<queue.length)tg[queue[nl++]]=1;tAlt=.22+nl*.06};light(7+pend);lightOne=light;
 /* the walk */
 const K=[{p:[0,3.4,10],l:[0,8.2,-40],s:[0,0]},{p:[-4.6,3.1,-9.2],l:[7.6,6.5,-13.4],s:[.2,0]},{p:[4.6,3.1,-17.2],l:[-7.6,6.5,-21.4],s:[-.2,0]},{p:[-4.6,3.1,-33.2],l:[7.6,6.5,-37.4],s:[.2,0]},{p:[0,5.2,-41],l:[0,10.4,END],s:[0,0]},{p:[0,2.9,END+13.5],l:[0,4.2,END],s:[0,.1]}];
 
 let W,H,q=1,cur=null,mx=0,my=0,sx=0,sy=0,last=0,slow=0,nf=0;const lerp=(a,b,t)=>a+(b-a)*t;
-function size(){W=innerWidth;H=innerHeight;rd.setPixelRatio(Math.min(devicePixelRatio||1,mob()?1.4:1.6)*q);rd.setSize(W,H,false);cam.aspect=W/H;cam.fov=W/H<1?76:56;cam.updateProjectionMatrix();dust.material.uniforms.uPx.value=fm.uniforms.uPx.value=H/900*rd.getPixelRatio()}size();addEventListener("resize",size);
+function size(){W=innerWidth;H=innerHeight;rd.setPixelRatio(Math.min(devicePixelRatio||1,mob()?1.4:1.6)*q);rd.setSize(W,H,false);cam.aspect=W/H;cam.fov=W/H<1?76:56;cam.updateProjectionMatrix();dust.material.uniforms.uPx.value=H/900*rd.getPixelRatio()}size();addEventListener("resize",size);
 addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){mx=e.clientX/W*2-1;my=e.clientY/H*2-1}});
 cv.addEventListener("webglcontextlost",()=>{draw=null;cv.classList.remove("on")});
 draw=ms=>{if(scrollY>stops[LAST]+440)return;const dt=Math.min(100,ms-last||16.7),t=RM?0:ms/1000;last=ms;

@@ -35,6 +35,7 @@ New files were resized with `tools/make-images.mjs` (headless Chrome canvas); OG
 - `christian-pray/img/screen-prayers.webp`: store screenshot `.../phoneScreenshots/3_pray.png`, 600 px.
 - `christian-pray/img/icon-192.png`: store icon `.../images/icon.png`, resized.
 - `christian-pray/img/glass/*.webp`: eight prayer pictures from the app, redrawn as stained glass by script; `img/stories.webp`: the 215 story covers from the app in one sheet (the rose window).
+- `christian-pray/img/candles.webp`, `flame.webp`: eight altar candles and a flame, generated locally with Flux Klein, cut out and packed into one sheet; `js/nave.js` stands them on the steps and lights them (wick positions in `WICK`).
 - `christian-pray/img/nave.webp`, `nave-tall.webp`: stills of the page's own 3D scene (shown until it loads, and without WebGL).
 - `christian-pray/img/screens/*.webp`: screenshots of the app. `christian-pray/audio/our-father.m4a`: the app's English recording of the Our Father.
 - `christian-pray/fonts/`: Grenze, Grenze Gotisch, Bona Nova, Cabin (@fontsource, SIL OFL, licences next to them). `js/three-r160.min.js`: three.js r160 (MIT) without its deprecation warning.
