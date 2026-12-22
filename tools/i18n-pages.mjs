@@ -47,6 +47,7 @@ export const PAGES = [
   { id: "fakechat-terms", src: "fakechat/terms/index.html", legal: true },
   { id: "loopclass-privacy", src: "loopclass/privacy/index.html", legal: true },
   { id: "loopclass-terms", src: "loopclass/terms/index.html", legal: true },
+  { id: "ssnd-privacy", src: "szybciej-sie-nie-da/privacy/index.html", legal: true },
   { id: "ssnd-terms", src: "szybciej-sie-nie-da/terms/index.html", legal: true },
   { id: "pug-privacy", src: "pug-bubble-dig/privacy/index.html", legal: true },
   { id: "pug-terms", src: "pug-bubble-dig/terms/index.html", legal: true },
