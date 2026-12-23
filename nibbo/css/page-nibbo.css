@@ -366,3 +366,6 @@ html:not(:lang(en)) .steps figure{padding-top:350px}
 }
 @media(max-width:400px){.nav{gap:6px;padding-left:10px;padding-right:10px}.nav :is(.gone,.get).gone,.nav .get{font-size:14px;padding-left:11px;padding-right:11px}}
 footer .i18n-langs.i18n-langs :is(a,.i18n-l){opacity:1}
+/* a short clip under the three steps */
+.how .clipv{width:min(100%,330px);margin:clamp(70px,8vw,120px) auto 0;border-radius:44px;border:10px solid #1d2b27}
+footer .soc{gap:6px 26px}

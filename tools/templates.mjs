@@ -212,6 +212,7 @@ export function footer(ctx) {
   <div class="foot-bar">
     <a href="mailto:${cat.site.email}">${esc(t.site.footer.contact)}</a>
     <span>${esc(t.site.footer.line)}</span>
+    <span class="soc" translate="no">${SOCIAL.map(([n, u]) => `<a href="${u}" rel="me noopener">${n}</a>`).join("")}</span>
     <span class="mono">${esc(t.site.footer.copyright)}</span>
   </div>
 </footer>`;
@@ -227,10 +228,15 @@ export function cover(ctx, app, { full = false, sticker = false, lazy = true } =
   </div>`;
 }
 
+// Links to Google Play carry the source, so Play Console shows installs that came from this site (not in JSON-LD).
+export const PLAY_REF = "referrer=utm_source%3Dsnoochiesoft.com%26utm_medium%3Dweb";
+const playHref = (u) => `${u}&amp;${PLAY_REF}`;
+const SOCIAL = [["TikTok", "https://www.tiktok.com/@snoochiesoft"], ["YouTube", "https://www.youtube.com/@SnoochieSoft"], ["Instagram", "https://www.instagram.com/snoochiesoft/"], ["Facebook", "https://www.facebook.com/profile.php?id=61597495176942"]];
+
 const playBadge = (ctx, app, cls = "play", eager = false) => {
   const at = appT(ctx, app);
   const badge = ctx.cat.playBadge[ctx.lang] || ctx.cat.playBadge.en;
-  return `<a class="${cls}" href="${app.play}" rel="noopener"><img src="${href(ctx, badge)}" alt="${esc(fmt(ctx.t.site.playAlt, { name: at.name }))}" width="188" height="56"${eager ? "" : ' loading="lazy"'}></a>`;
+  return `<a class="${cls}" href="${playHref(app.play)}" rel="noopener"><img src="${href(ctx, badge)}" alt="${esc(fmt(ctx.t.site.playAlt, { name: at.name }))}" width="188" height="56"${eager ? "" : ' loading="lazy"'}></a>`;
 };
 
 function phones(ctx, app, { lazy = true } = {}) {
@@ -289,7 +295,7 @@ export function homePage(ctx) {
         <img class="i" src="${href(ctx, a.icon)}" alt="" width="56" height="56" loading="lazy">
         <h3><a href="${href(ctx, pageDir(cat, ctx.lang, a.id))}">${esc(at.name)}</a></h3>
         <p class="k">${esc(at.kind)}</p>
-        <p class="l"><a href="${a.play}" rel="noopener">${ICON.play}Google Play</a>${legal.length ? legal.join("") : ""}</p>
+        <p class="l"><a href="${playHref(a.play)}" rel="noopener">${ICON.play}Google Play</a>${legal.length ? legal.join("") : ""}</p>
       </li>`;
   }).join("\n      ") + `\n      <li class="open"><span class="n">${cat.site.nextNo}</span><p>${esc(h.catOpen)}</p></li>`;
   const rules = h.rules.map((r) => `<li><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p></li>`).join("");
@@ -445,7 +451,7 @@ ${header(ctx)}
 
   <section class="screens" aria-labelledby="screensTitle">
     <h2 id="screensTitle">${esc(a.screensTitle)}</h2>
-    <div class="phones">${phones(ctx, app)}</div>
+    <div class="phones">${phones(ctx, app)}${app.clip ? `<figure class="clipv" translate="no"><video src="${href(ctx, app.clip)}" poster="${href(ctx, app.clip.replace(".mp4", ".webp"))}" controls playsinline preload="none" width="608" height="1080" aria-label="${esc(a.name)} video"></video></figure>` : ""}</div>
   </section>
 
   <section class="sides" aria-label="${esc(a.sideA)} / ${esc(a.sideB)}">

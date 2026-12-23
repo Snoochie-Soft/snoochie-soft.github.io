@@ -27,3 +27,7 @@ header .i18n-dd:not(.lang){margin-right:.7rem}
 nav:has(>.i18n-dd)>a{white-space:nowrap}
 /* Long words in the headings of legal documents (German "Datenschutzerklaerung" and the like) must not push the page wider than a phone screen */
 main.doc :is(h1,h2,h3){overflow-wrap:break-word;hyphens:auto}
+/* Short clip on an app page and the row of our profiles in the footer */
+.clipv{display:block;width:min(100%,19rem);margin:clamp(2.5rem,6vw,5rem) auto;aspect-ratio:9/16;border-radius:1.4rem;overflow:hidden;background:#0d0f0a;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.clipv video{display:block;width:100%;height:100%;object-fit:cover}
+.soc{display:flex;flex-wrap:wrap;align-items:center;gap:inherit}

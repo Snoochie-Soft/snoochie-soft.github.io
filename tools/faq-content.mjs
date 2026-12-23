@@ -20,7 +20,7 @@ export const FAQ = {
         ["What happens if I skip a few days?", ["Nothing bad. There are no streaks to lose and no shame screens. Moss doesn't die when you forget it; it just waits, and your garden will still be there when you come back."]],
         ["Which games are in Mossy?", ["Pour Decisions, Tab Storm, Time Blind, Impulse Gate, Squirrel!, Where Did I Put It?, Brain Dump Sorter, Boss Fight: The Email, Dishes Can Wait, Doom Scroll Dodger, Follow the Firefly, Pachinko Calm, Packing Window, Plan vs. Reality, Pulse Tap and Sort Shift. Each game has its own plant on the shelf, and it grows as you play."]],
         ["Is Mossy accessible?", ["Yes: there is a reduced motion setting, a colour-blind mode and adjustable haptics. Sound is soft and the trailer on this page plays only once you press play."]],
-        ["Where can I get Mossy?", ["Mossy is an Android app on <a href=\"https://play.google.com/store/apps/details?id=com.mossyapp.mossy\" rel=\"noopener\">Google Play</a>."]],
+        ["Where can I get Mossy?", ["Mossy is an Android app on <a href=\"https://play.google.com/store/apps/details?id=com.mossyapp.mossy&amp;referrer=utm_source%3Dsnoochiesoft.com%26utm_medium%3Dweb\" rel=\"noopener\">Google Play</a>."]],
       ],
     },
     pl: {
@@ -40,7 +40,7 @@ export const FAQ = {
         ["Co się stanie, jeśli zrobię kilka dni przerwy?", ["Nic złego. Nie ma passy do stracenia ani ekranów, które zawstydzają. Mech nie usycha, gdy o nim zapomnisz, tylko czeka, a ogródek będzie na miejscu, kiedy wrócisz."]],
         ["Jakie gry są w Mossy?", ["Pour Decisions, Tab Storm, Time Blind, Impulse Gate, Squirrel!, Where Did I Put It?, Brain Dump Sorter, Boss Fight: The Email, Dishes Can Wait, Doom Scroll Dodger, Follow the Firefly, Pachinko Calm, Packing Window, Plan vs. Reality, Pulse Tap i Sort Shift. Każda gra ma na półce własną roślinę, która rośnie, gdy grasz."]],
         ["Czy Mossy jest dostępne dla wszystkich?", ["Tak: jest ograniczenie ruchu, tryb dla osób z zaburzeniami widzenia barw i regulowane wibracje. Dźwięk jest delikatny, a zwiastun na tej stronie gra dopiero po naciśnięciu przycisku."]],
-        ["Gdzie pobrać Mossy?", ["Mossy to aplikacja na Androida w <a href=\"https://play.google.com/store/apps/details?id=com.mossyapp.mossy\" rel=\"noopener\">Google Play</a>."]],
+        ["Gdzie pobrać Mossy?", ["Mossy to aplikacja na Androida w <a href=\"https://play.google.com/store/apps/details?id=com.mossyapp.mossy&amp;referrer=utm_source%3Dsnoochiesoft.com%26utm_medium%3Dweb\" rel=\"noopener\">Google Play</a>."]],
       ],
     },
   },

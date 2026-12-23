@@ -234,6 +234,7 @@
       "package": "app.loopclass.planner",
       "play": "https://play.google.com/store/apps/details?id=app.loopclass.planner",
       "icon": "loopclass/img/icon-192.png",
+      "clip": "loopclass/img/clip.mp4",
       "category": "EducationalApplication",
       "colors": {
         "c1": "#ffc21a",

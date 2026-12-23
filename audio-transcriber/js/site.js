@@ -9,7 +9,7 @@
  * When the app is live in the store, change the one line below to `true` and push.
  */
 const APP_LIVE = true;
-const PLAY_URL = "https://play.google.com/store/apps/details?id=pl.snoochiesoft.audiotranscriber";
+const PLAY_URL = "https://play.google.com/store/apps/details?id=pl.snoochiesoft.audiotranscriber&referrer=utm_source%3Dsnoochiesoft.com%26utm_medium%3Dweb";
 
 (function () {
   "use strict";

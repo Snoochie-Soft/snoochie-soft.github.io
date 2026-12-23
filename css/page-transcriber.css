@@ -186,3 +186,5 @@ h1,h2,h3,p{margin:0}
   .top .btn{padding:8px 13px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.foot .soc{grid-column:1/-1;gap:4px 22px}
+main>.clipv{width:min(calc(100% - 2*var(--gut)),330px);margin-block:clamp(20px,4vw,50px) clamp(60px,8vw,110px)}

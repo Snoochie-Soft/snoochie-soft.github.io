@@ -8,7 +8,7 @@
  * Po publikacji aplikacji w sklepie zmień jedną linijkę poniżej na `true` i wypchnij.
  */
 const APP_LIVE = true;
-const PLAY_URL = "https://play.google.com/store/apps/details?id=pl.snoochiesoft.szybciej";
+const PLAY_URL = "https://play.google.com/store/apps/details?id=pl.snoochiesoft.szybciej&referrer=utm_source%3Dsnoochiesoft.com%26utm_medium%3Dweb";
 
 (function () {
   "use strict";

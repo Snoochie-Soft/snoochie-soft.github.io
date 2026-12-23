@@ -280,3 +280,5 @@ footer .i18n-langs a[aria-current]{box-shadow:inset 0 0 0 1px var(--np)}
   .strip .i18n-dd>summary{padding:12px 10px}
 }
 .fc[data-style=velvet] .fc-m.me small{opacity:.92}
+/* a short clip between the articles and the small print */
+main .clipv{width:min(100%,320px);margin:26px auto 34px;border-radius:0;border:1px solid var(--ink);outline:6px solid #fff;outline-offset:0;box-shadow:0 0 0 7px var(--ink)}

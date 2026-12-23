@@ -111,3 +111,6 @@ footer{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:cente
 /* long words of other languages: the smallest phones and a phone held sideways */
 @media (max-width:820px) and (max-height:700px){html:is(:lang(de),:lang(id),:lang(tr)) h1{font-size:min(20vw,12.5vh)}}
 @media (min-width:500px) and (max-height:500px){.topics~.verse{font-size:20px;line-height:1.22;margin-top:8px}.topics~p:last-child{font-size:15px;margin-top:6px}html:not(:lang(en)) #h3{font-size:38px}html:is(:lang(ja),:lang(ko)) #h3{font-size:32px}html:is(:lang(ja),:lang(ko)) .topics~.verse{font-size:17px;line-height:1.4}}
+
+.phs .clipv{flex:1;min-width:0;width:auto;margin:0;border:8px solid #16130f;border-radius:clamp(22px,2.6vw,42px);box-shadow:none;box-sizing:border-box}footer .soc{gap:0 26px}
+@media(max-width:760px){.phs .clipv{flex:0 0 66vw;scroll-snap-align:center;border-radius:34px}}
